@@ -1,0 +1,60 @@
+/* The moving scene lives below the application; only surface fills transmit it. */
+.cinematic-surface {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  background: transparent;
+  --ambient-paper: color-mix(in srgb, var(--card) 94%, transparent);
+}
+.cinematic-surface-content {
+  position: relative;
+  z-index: 1;
+  min-height: 100svh;
+}
+.cinematic-surface [data-slot='sidebar-wrapper'],
+.cinematic-surface [data-slot='sidebar'] {
+  background: transparent;
+}
+.cinematic-surface [data-slot='sidebar-inset'] {
+  background: transparent;
+}
+.cinematic-surface [data-slot='app-header'],
+.cinematic-surface .auth-masthead {
+  background: transparent;
+  border-bottom-color: transparent;
+}
+.cinematic-surface [data-slot='sidebar-inner'] {
+  border-inline-end: 1px solid var(--sidebar-border);
+  background: transparent;
+}
+.cinematic-surface [data-slot='card'],
+.cinematic-surface .auth-panel {
+  background: var(--ambient-paper);
+}
+/* Dense rows always have a stable base: stars never pass through values. */
+.cinematic-surface [data-slot='table'] {
+  background: var(--card);
+}
+.cinematic-surface .operations-screen-host,
+.cinematic-surface .operations-screen {
+  background: transparent;
+}
+.cinematic-surface .operations-screen .ops-filter-console,
+.cinematic-surface .operations-screen .ops-chart-panel,
+.cinematic-surface .operations-screen .ops-details-console,
+.cinematic-surface .operations-screen .ops-hud-pending {
+  background: var(--ambient-paper);
+}
+.cinematic-surface .operations-screen:fullscreen,
+.operations-screen::backdrop {
+  background: var(--background);
+}
+.operations-screen:fullscreen > .ops-screen-layer {
+  z-index: 1;
+}
+.ops-controls .ambient-motion-toggle {
+  display: none;
+}
+.operations-screen:fullscreen .ops-controls .ambient-motion-toggle {
+  display: inline-flex;
+}

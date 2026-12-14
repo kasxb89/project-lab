@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "zenstory-short-drama-storyboard",
+  "upstreamRepo": "zenstory-ai/drama-skills",
+  "url": "https://github.com/zenstory-ai/drama-skills/tree/fdb7b7c58017e3eae64eca382c2a85ede368dab0/skills/short-drama-storyboard",
+  "ref": "fdb7b7c58017e3eae64eca382c2a85ede368dab0",
+  "license": "MIT",
+  "sha256": "fec0a090c48b8939cdd5302937446faf2ffbbca26bf596e69e2b32dd8153067e",
+  "starsObserved": 3424,
+  "observedAt": "2026-10-27T15:19:46.017622+00:00",
+  "adaptation": "Planning-only application adapter; original upstream documents retained under skills/vendor/short-drama-storyboard. No upstream scripts, tools or model integrations executed."
+}

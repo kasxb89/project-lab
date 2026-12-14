@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "updatedAt": "2026-10-26T19:12:01.343Z",
+  "page": "http://127.0.0.1:4181/models/web",
+  "api": {
+    "method": "GET",
+    "path": "/api/yunshu-video/model-catalog",
+    "mode": "YUNSHU_VIDEO_MODE=1",
+    "auth": "Admin browser session only; PAT and ordinary users denied",
+    "envelope": "{success:true,message:\"\",data:<fixed snapshot>} ",
+    "role": "read-only admin mirror; sourceMode is generator evidence, not an API runtime field"
+  },
+  "count": 62,
+  "models": {
+    "webId": "ycapi- + upstream source model.id",
+    "name": "Web contract counterpart name",
+    "catalogName": "original supplier catalog display_name",
+    "paramSchema": "full native schema, no flattening",
+    "linkages": "full native linkages",
+    "frameReferenceExclusive": "preserve missing/false/true distinction",
+    "catalogBillingMode": "directory declaration only; never actual quote.billingMode"
+  },
+  "pricing": {
+    "authority": "Node",
+    "applyMarkupHere": false,
+    "currency": "CNY",
+    "image": "whole procurement order cost +0.10 per output image",
+    "video": "whole procurement cost including reference fees +0.10 per total generated output second",
+    "concat": "no additional markup",
+    "quoteApiHere": null,
+    "submitApiHere": null,
+    "unknownCost": null
+  },
+  "nodeRoutes": {
+    "models": "GET /api/models",
+    "query": "GET /api/creative/jobs/:id",
+    "quote": "POST /api/creative/quote",
+    "submit": "POST /api/creative/jobs"
+  },
+  "sources": {
+    "catalog": {
+      "checkedAt": "2026-10-26T16:28:47.197Z",
+      "file": "shared/ycapi-catalog.json",
+      "sha256": "0297c376904cc34860af362948e14baa1ee0281cf423bc2fbda4d3b3a2daef49",
+      "upstreamSha256": "74132db98d0074cdb28a4f811766919d28dcdf2d51ddf5841d76af347a2a4024",
+      "url": "https://ycapi.token6688.com/v1/logical-models",
+      "version": 1
+    },
+    "contract": {
+      "file": "docs/backend/ycapi-web-contract.json",
+      "sha256": "8675ecbb790bd2876079d9b0063b1ca8d83e8a78dbd09da7991e5da27fe69004",
+      "updatedAt": "2026-10-26T18:35:58.498Z",
+      "version": 1
+    }
+  },
+  "snapshot": "backend/ecommerce-api/yunshu/catalog/model-catalog.json"
+}

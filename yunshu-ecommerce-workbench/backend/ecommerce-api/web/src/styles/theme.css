@@ -1,0 +1,212 @@
+/*
+Copyright (C) 2023-2026 QuantumNous
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as
+published by the Free Software Foundation, either version 3 of the
+License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+For commercial licensing, please contact support@quantumnous.com
+*/
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-ui-sans);
+  --shadow-sm: 0 1px 3px rgb(10 10 10 / 0.04), 0 1px 2px rgb(10 10 10 / 0.03);
+  --font-public-sans: 'Public Sans Variable', 'Public Sans', sans-serif;
+  /* Editorial serif token — the body face used by the `serif` font axis
+   * and by presets that opt in (currently Anthropic). Lora carries only
+   * Latin glyphs, so the stack walks through CJK serifs (Noto / Source Han
+   * / Songti / SimSun) before the generic `serif` fallback. Without these
+   * explicit CJK fonts the browser's generic-serif pick on Windows is
+   * non-deterministic at small sizes and often appears sans-like. */
+  --font-serif:
+    'Lora Variable', 'Lora', 'Source Serif Pro', 'Source Serif 4',
+    'Noto Serif SC', 'Noto Serif TC', 'Noto Serif JP', 'Noto Serif KR',
+    'Source Han Serif SC', 'Source Han Serif TC', 'Source Han Serif',
+    'Songti SC', 'STSong', 'STSongti-SC-Regular', 'PingFang SC', 'SimSun',
+    'NSimSun', '宋体', 'FangSong', '仿宋', 'KaiTi', '楷体', Georgia,
+    'Times New Roman', Cambria, 'Liberation Serif', serif;
+  --font-inter:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu',
+    'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  --font-manrope:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu',
+    'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-neutral: var(--neutral);
+  --color-neutral-foreground: var(--neutral-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-overview-accent-1: var(--overview-accent-1);
+  --color-overview-accent-2: var(--overview-accent-2);
+  --color-overview-accent-3: var(--overview-accent-3);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --radius-sm: calc(var(--radius) / 3);
+  --radius-md: calc(var(--radius) * 5 / 9);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 4 / 3);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  color-scheme: light;
+  --radius: 1.125rem;
+  --app-header-height: 3.5rem;
+  --app-rev: '2k6e8r7p';
+  --font-ui-sans:
+    'Geist Variable', 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-body: var(--font-ui-sans);
+  --background: #f5f5f5;
+  --foreground: #0a0a0a;
+  --card: #ffffff;
+  --card-foreground: #0a0a0a;
+  --popover: #ffffff;
+  --popover-foreground: #0a0a0a;
+  --primary: #171717;
+  --primary-foreground: #fafafa;
+  --secondary: #f5f5f5;
+  --secondary-foreground: #171717;
+  --muted: #f5f5f5;
+  --muted-foreground: #707070;
+  --accent: #ededed;
+  --accent-foreground: #0a0a0a;
+  --destructive: #e7000b;
+  --destructive-foreground: #ffffff;
+  --success: #404040;
+  --success-foreground: #ffffff;
+  --warning: #525252;
+  --warning-foreground: #ffffff;
+  --info: #404040;
+  --info-foreground: #ffffff;
+  --neutral: #737373;
+  --neutral-foreground: #ffffff;
+  --border: #e5e5e5;
+  --input: #e5e5e5;
+  --ring: #171717;
+  --chart-1: #171717;
+  --chart-2: #525252;
+  --chart-3: #737373;
+  --chart-4: #a3a3a3;
+  --chart-5: #d4d4d4;
+  --overview-accent-1: #171717;
+  --overview-accent-2: #737373;
+  --overview-accent-3: #a3a3a3;
+  --sidebar: #fafafa;
+  --sidebar-foreground: #171717;
+  --sidebar-primary: #171717;
+  --sidebar-primary-foreground: #fafafa;
+  --sidebar-accent: #ededed;
+  --sidebar-accent-foreground: #0a0a0a;
+  --sidebar-border: #e5e5e5;
+  --sidebar-ring: #171717;
+  --skeleton-base: #ededed;
+  --skeleton-highlight: #fafafa;
+  --table-row: #ffffff;
+  --table-header: #fafafa;
+  --table-header-hover: #f5f5f5;
+  --table-disabled: #fafafa;
+  --table-disabled-hover: #f5f5f5;
+  --table-disabled-border: #e5e5e5;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #040914;
+  --foreground: #edf3fc;
+  --card: #0c1626;
+  --card-foreground: #edf3fc;
+  --popover: #101c2e;
+  --popover-foreground: #edf3fc;
+  --primary: #e0edfc;
+  --primary-foreground: #09111f;
+  --secondary: #19283d;
+  --secondary-foreground: #edf3fc;
+  --muted: #18273b;
+  --muted-foreground: #acbdd3;
+  --accent: #22354e;
+  --accent-foreground: #f5f8ff;
+  --destructive: #ff858b;
+  --destructive-foreground: #16090c;
+  --success: #bce4d7;
+  --success-foreground: #09231b;
+  --warning: #eddaa9;
+  --warning-foreground: #29200b;
+  --info: #b5d7fa;
+  --info-foreground: #0b2037;
+  --neutral: #b2c1d6;
+  --neutral-foreground: #0c1626;
+  --border: #2b3d56;
+  --input: #354b67;
+  --ring: #b5d7fa;
+  --chart-1: #e7f3ff;
+  --chart-2: #b9d6f2;
+  --chart-3: #8ab0d6;
+  --chart-4: #6488ad;
+  --chart-5: #436184;
+  --overview-accent-1: #e7f3ff;
+  --overview-accent-2: #b9d6f2;
+  --overview-accent-3: #8ab0d6;
+  --sidebar: #091321;
+  --sidebar-foreground: #dce8f7;
+  --sidebar-primary: #e0edfc;
+  --sidebar-primary-foreground: #09111f;
+  --sidebar-accent: #1b2b42;
+  --sidebar-accent-foreground: #f5f8ff;
+  --sidebar-border: #293c55;
+  --sidebar-ring: #b5d7fa;
+  --skeleton-base: #19283d;
+  --skeleton-highlight: #2b405d;
+  --table-row: #0c1626;
+  --table-header: #152238;
+  --table-header-hover: #1c2e47;
+  --table-disabled: #121f31;
+  --table-disabled-hover: #19283d;
+  --table-disabled-border: #2b3d56;
+}

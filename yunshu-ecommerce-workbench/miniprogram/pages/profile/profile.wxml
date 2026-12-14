@@ -1,0 +1,21 @@
+<view class="page profile-page motion-page {{reduceMotion ? 'motion-reduced' : ''}}">
+  <view class="title">我的</view>
+  <view wx:if="{{authenticated}}" class="identity">
+    <view class="avatar">枢</view><view class="identity-copy"><view class="nickname">{{nickname}}</view><view class="identity-state"><text class="status-dot {{wechatBound ? 'bound' : ''}}"></text>微信{{wechatBound ? '已绑定' : '未绑定'}}</view></view><view class="identity-action" bindtap="toggleAccount">{{showAccount ? '收起 −' : '账号 ＋'}}</view>
+  </view>
+  <view wx:elif="{{checking}}" class="signed-out"><view class="muted">正在连接账号</view></view>
+  <view wx:else class="signed-out"><view class="signed-out-title">登录云枢视频</view><button class="primary spaced" bindtap="login">微信登录 / 已有账号</button></view>
+  <view wx:if="{{authenticated && accountMotion.mounted}}" class="account-detail phase-{{accountMotion.phase}}"><view class="account-id">{{ownerId}}</view><view class="row spaced"><text class="muted">手机号</text><text>{{profile.contacts.phone.bound ? profile.contacts.phone.masked : '未绑定'}}</text></view><view class="row spaced"><text class="muted">邮箱</text><text>{{profile.contacts.email.bound ? profile.contacts.email.masked : '未绑定'}}</text></view></view>
+  <view wx:if="{{authenticated}}" class="menu-group"><view class="menu-row" data-target="account" bindtap="workspace"><text>账户与积分</text><text class="menu-end">账单 · 订单 <text>↗</text></text></view><view class="menu-row" data-target="roles" bindtap="workspace"><text>角色档案</text><text class="menu-arrow">↗</text></view><view class="menu-row" data-target="library" bindtap="workspace"><text>创作资料</text><text class="menu-arrow">↗</text></view></view>
+  <view wx:if="{{authenticated && !wechatBound}}" class="binding-section">
+    <view class="binding-title">绑定当前微信</view><view class="muted spaced">已绑定其他账号的微信不能合并。</view>
+    <checkbox-group class="binding-consent spaced" bindchange="changeAgreement"><label><checkbox value="agreed" checked="{{bindingAgreed}}" color="#234e40" disabled="{{busy || !legalReady}}" /><text>同意将当前微信绑定到此账号</text></label></checkbox-group>
+    <view class="policy-links"><text class="link" data-kind="agreement" bindtap="openPolicy">用户协议</text><text class="link" data-kind="privacy" bindtap="openPolicy">隐私政策</text></view>
+    <button class="secondary spaced" bindtap="bindWechat" loading="{{busy}}" disabled="{{busy || !wechatConfigured || !legalReady || !bindingAgreed}}">绑定微信</button><view wx:if="{{!wechatConfigured}}" class="hint">微信绑定暂未开通</view>
+  </view>
+  <view class="menu-group support-group"><button class="menu-row feedback" open-type="feedback"><text>意见反馈</text><text class="menu-arrow">↗</text></button><view class="menu-row" data-kind="agreement" bindtap="openPolicy"><text>用户协议</text><text class="menu-arrow">↗</text></view><view class="menu-row" data-kind="privacy" bindtap="openPolicy"><text>隐私政策</text><text class="menu-arrow">↗</text></view></view>
+  <view class="motion-setting"><text>减少动态效果</text><switch checked="{{reduceMotion}}" color="#234e40" bindchange="changeMotion" /></view>
+  <view wx:if="{{error}}" class="error">{{error}}<text class="retry" bindtap="retry">重新检查</text></view>
+  <button wx:if="{{authenticated}}" class="logout" bindtap="logout" loading="{{busy}}" disabled="{{busy}}">退出登录</button>
+  <view class="operator">云枢视频</view>
+</view>

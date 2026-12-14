@@ -1,0 +1,43 @@
+<view class="page clone-page motion-page {{reduceMotion ? 'motion-reduced' : ''}}">
+  <view class="page-heading"><view><view class="title">深度复刻</view></view><text class="link" bindtap="openTasks">任务中心</text></view>
+  <view class="card" wx:if="{{!authenticated}}"><view class="subtitle">登录后开始复刻</view><button class="primary spaced" bindtap="login" disabled="{{checking}}">{{checking ? '正在检查账号' : '登录 / 注册'}}</button></view>
+  <block wx:else>
+    <view class="card"><view class="section-title">角色引用 · {{boundRoleNames}}</view><view class="small-muted spaced-small">引用已授权形象，不包含参考录音。</view><picker wx:if="{{roles.length}}" range="{{roleNames}}" bindchange="chooseRole" disabled="{{busy || loading || submissionState}}"><view class="setting-row"><text>选择角色形象</text><text>选择 ›</text></view></picker><button class="link" bindtap="clearRoles" disabled="{{busy || loading || submissionState}}">解除角色引用 · 保留图片</button></view>
+    <view class="card">
+      <button wx:if="{{draft.requireModelSelection || !draft.modelId}}" class="secondary spaced" bindtap="useCurrentModel" disabled="{{busy || loading || submissionState}}">使用所选模型</button>
+      <view class="row"><text class="section-title">原参考视频</text><text class="link" bindtap="selectMaterials">选择素材 ＋</text></view>
+      <view class="small-muted spaced-small">参考视频每段及总时长为2–120秒。</view>
+      <view wx:if="{{!references.length}}" class="empty-material">选择参考视频</view>
+      <view wx:for="{{references}}" wx:key="id" class="material-row"><view class="material-icon">影</view><view class="material-info"><view class="material-name">{{item.name}}</view><text class="small-muted">原参考 · {{item.duration}}</text></view><text class="remove" data-id="{{item.id}}" bindtap="removeMaterial">×</text></view>
+      <view class="source-summary spaced-small">{{sourceSummary}}</view>
+    </view>
+    <view class="card">
+      <view class="row"><text class="section-title">替换素材与声音</text><text class="link" bindtap="selectMaterials">添加或调整 ＋</text></view>
+      <view class="small-muted spaced-small"></view>
+      <view wx:if="{{!materials.length}}" class="empty-material">添加人物、商品或背景</view>
+      <view wx:for="{{materials}}" wx:key="id" class="material-row"><view class="material-icon">{{item.kind}}</view><view class="material-info"><view class="material-name">{{item.name}}</view><text class="small-muted">{{item.role}}</text></view><text class="remove" data-id="{{item.id}}" bindtap="removeMaterial">×</text></view>
+      <view class="small-muted spaced-small">{{referenceHint}}</view>
+    </view>
+    <view class="card"><view class="row"><text class="section-title">补充指令 · 可选</text><text class="small-muted">{{draft.prompt.length}} / 16000</text></view><textarea class="prompt" value="{{draft.prompt}}" bindinput="changePrompt" maxlength="16000" placeholder="例如保持镜头节奏，换成所选商品，保留口播内容…" disabled="{{busy || loading || !!submissionState}}" /></view>
+    <view class="card settings-card">
+      <view class="row"><text class="section-title">复刻设置</text><text class="state {{modelState === '本地模拟' ? 'mock' : ''}}">{{modelState}}</text></view>
+      <picker range="{{modelNames}}" value="{{modelIndex}}" bindchange="changeModel" disabled="{{busy || loading || !!submissionState}}"><view class="setting-row"><text class="muted">视频模型</text><text class="setting-value">{{modelName}} ⌄</text></view></picker>
+      <view class="setting-grid">
+        <picker range="{{ratioLabels}}" value="{{ratioIndex}}" bindchange="changeRatio" disabled="{{busy || loading || !!submissionState}}"><view class="setting-cell"><text class="small-muted">画面比例</text><view>{{draft.ratio === 'auto' ? '自动' : draft.ratio || '—'}} ⌄</view></view></picker>
+        <picker range="{{resolutions}}" value="{{resolutionIndex}}" bindchange="changeResolution" disabled="{{busy || loading || !!submissionState}}"><view class="setting-cell"><text class="small-muted">清晰度</text><view>{{draft.resolution || '—'}} ⌄</view></view></picker>
+        <picker range="{{durationLabels}}" value="{{durationIndex}}" bindchange="changeDuration" disabled="{{busy || loading || !!submissionState}}"><view class="setting-cell"><text class="small-muted">目标成片时长</text><view>{{draft.duration}} 秒 ⌄</view></view></picker>
+        <view class="setting-cell audio-cell"><text class="small-muted">生成声音</text><switch color="#234e40" checked="{{draft.audio}}" bindchange="changeAudio" disabled="{{busy || loading || !!submissionState}}" /></view>
+        <picker range="{{languages}}" value="{{languageIndex}}" bindchange="changeLanguage" disabled="{{busy || loading || !!submissionState}}"><view class="setting-cell"><text class="small-muted">文案语言</text><view>{{languages[languageIndex]}} ⌄</view></view></picker>
+      </view>
+      <view class="small-muted spaced-small">{{durationHint}}</view>
+      <view wx:if="{{parameterError}}" class="error spaced-small">{{parameterError}}</view>
+      <button wx:if="{{parameterError && parameterRefreshable}}" class="secondary spaced" bindtap="reselectParameters" disabled="{{busy || loading || !!submissionState}}">应用当前模型支持的参数</button>
+      <view wx:if="{{modelState === '本地模拟'}}" class="mock-note spaced-small">模拟模式，不生成真实成片。</view>
+    </view>
+    <view wx:if="{{submissionState}}" class="receipt"><view class="section-title">{{taskId ? '复刻任务已提交' : '提交结果待核对'}}</view><view class="muted spaced-small">{{taskId ? '查看进度与成片。' : '结果待核对，请查看原任务，勿重复提交。'}}</view><button class="secondary spaced" bindtap="openTask">{{taskId ? '查看原任务' : '前往任务中心'}}</button><button class="plain-button spaced-small" bindtap="newCreation">新建复刻</button></view>
+    <button wx:else class="primary generate-button" bindtap="submit" loading="{{busy || loading}}" disabled="{{busy || loading || checking || unavailable || !references.length}}">{{busy ? '正在确认与提交' : loading ? '正在载入复刻设置' : '报价并复刻'}}</button>
+    <view wx:if="{{unavailable && !parameterError && !loading}}" class="hint">当前模型不可用，请更换已连接模型。</view>
+    <view class="card"><view class="section-title">逐镜分析与编辑</view><view class="small-muted spaced-small">1段参考视频，最多18项替换素材。</view><button class="secondary spaced" bindtap="openWorkbench" disabled="{{busy || loading || checking || !references.length}}">进入分镜工作台</button></view>
+  </block>
+  <view wx:if="{{error}}" class="error">{{error}}<text wx:if="{{!busy}}" class="link retry" bindtap="load">重新加载</text></view>
+</view>

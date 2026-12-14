@@ -1,0 +1,16 @@
+.creation-model-parameters .creation-model-parameter{border:0;margin:0 0 18px;padding:0;min-width:0}
+.creation-model-parameters .creation-model-parameter legend{padding:0;margin-bottom:8px;color:#303034;font-size:13px;font-weight:600}
+.creation-model-parameters .creation-model-parameter>input,.creation-model-parameters .creation-model-parameter>select,.creation-model-parameters .creation-model-parameter>textarea{display:block;box-sizing:border-box;width:100%;min-height:38px;padding:9px 11px;border:1px solid #e4e4e7;border-radius:8px;background:#fff;color:#27272a;font:inherit;font-size:13px}
+.creation-model-parameters .creation-model-parameter>textarea{resize:vertical}
+.creation-model-parameters .creation-model-parameter small,.creation-model-parameters .creation-model-material-requirements small{display:block;margin-top:7px;color:#777780;font-size:11px;line-height:1.6}
+.creation-model-parameters .creation-model-parameter [aria-invalid=true]{border-color:#dc6a65}
+.creation-model-parameters .creation-model-parameter [role=alert]{margin:7px 0 0;color:#b42318;font-size:12px;line-height:1.5}
+.creation-model-parameters .creation-model-parameter>p[role=status]{margin:0;padding:9px 11px;border-radius:8px;background:#f5f5f7;color:#61616b;font-size:13px}
+.creation-model-parameters .creation-model-material-requirements{padding-top:4px;border-top:1px solid #eeeef0;color:#62626b;font-size:12px;line-height:1.65}
+.creation-model-parameters .creation-model-material-requirements p{margin:10px 0}
+.vm-frame-order{display:flex;align-items:center;gap:12px;padding:8px 0;color:#71717a;font-size:12px}
+.vm-frame-order button{border:1px solid #e4e4e7;border-radius:6px;background:#fff;padding:5px 9px;color:#444;font:inherit;cursor:pointer}
+
+.creation-workspace .replica-popover.creation-native-settings-menu{box-sizing:border-box;max-height:calc(100dvh - 164px);overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:14px}
+.creation-workspace .replica-popover.creation-native-settings-menu>.replica-close{display:grid;position:sticky;top:0;right:0;margin-left:auto;z-index:1;background:white;border-radius:6px}
+@media(max-width:900px){.creation-workspace .replica-popover.creation-native-settings-menu{max-height:calc(100dvh - 108px)}}

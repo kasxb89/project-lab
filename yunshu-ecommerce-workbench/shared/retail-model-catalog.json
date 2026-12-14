@@ -1,0 +1,5578 @@
+{
+  "metadata": {
+    "version": 2,
+    "source": "https://ycapi.token6688.com/v1/logical-models",
+    "checkedAt": "2026-10-29T16:31:18.204Z",
+    "modelCount": 66,
+    "sha256": "5a2b0637d7ac16b3c579f86f5a8d5bfa055b8856fa2a68a230debcf975d944dc",
+    "knownIssues": [],
+    "generationVerification": "Account rate cards and free pinned quotes; no new paid generation verification"
+  },
+  "models": [
+    {
+      "id": "claude-fable-5",
+      "type": "text",
+      "category": "text",
+      "display_name": "CL Fable 5",
+      "display_name_zh": "CL Fable 5",
+      "provider": "ANT",
+      "description_zh": "CL 5 家族首发旗舰（Mythos 级），编程、知识工作与视觉理解全面顶级，原生 1M 上下文。",
+      "description": "CL 5 家族首发旗舰（Mythos 级），编程、知识工作与视觉理解全面顶级，原生 1M 上下文。",
+      "billing_mode": "token_metered",
+      "billing_unit": "token",
+      "param_schema": {
+        "max_tokens": {
+          "type": "enum",
+          "required": true,
+          "default": "4096",
+          "label": {
+            "zh": "最多输出 Token"
+          },
+          "enum": [
+            "1024",
+            "2048",
+            "4096",
+            "8192"
+          ],
+          "options": [
+            {
+              "value": "1024",
+              "label": "1024"
+            },
+            {
+              "value": "2048",
+              "label": "2048"
+            },
+            {
+              "value": "4096",
+              "label": "4096"
+            },
+            {
+              "value": "8192",
+              "label": "8192"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "chat",
+        "anthropic",
+        "reasoning",
+        "long-context"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "tokens",
+          "params": {},
+          "unit": "million_tokens",
+          "rates": {
+            "input": 33.3055,
+            "output": 166.5275
+          }
+        }
+      ]
+    },
+    {
+      "id": "claude-fable-5-1",
+      "type": "text",
+      "category": "text",
+      "display_name": "CL Fable 5.1",
+      "display_name_zh": "CL Fable 5.1",
+      "provider": "ANT",
+      "description_zh": "CL 5 家族最新旗舰（Mythos 级）5.1 版，复杂编码、长程 Agent、深度研究与企业知识工作全面顶级，原生 1M 上下文、128K 最大输出，默认自适应思考。",
+      "description": "CL 5 家族最新旗舰（Mythos 级）5.1 版，复杂编码、长程 Agent、深度研究与企业知识工作全面顶级，原生 1M 上下文、128K 最大输出，默认自适应思考。",
+      "billing_mode": "token_metered",
+      "billing_unit": "token",
+      "param_schema": {
+        "max_tokens": {
+          "type": "enum",
+          "required": true,
+          "default": "4096",
+          "label": {
+            "zh": "最多输出 Token"
+          },
+          "enum": [
+            "1024",
+            "2048",
+            "4096",
+            "8192"
+          ],
+          "options": [
+            {
+              "value": "1024",
+              "label": "1024"
+            },
+            {
+              "value": "2048",
+              "label": "2048"
+            },
+            {
+              "value": "4096",
+              "label": "4096"
+            },
+            {
+              "value": "8192",
+              "label": "8192"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "chat",
+        "anthropic",
+        "reasoning",
+        "long-context"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "tokens",
+          "params": {},
+          "unit": "million_tokens",
+          "rates": {
+            "input": 33.3055,
+            "output": 166.5275
+          }
+        }
+      ]
+    },
+    {
+      "id": "claude-haiku-4-5",
+      "type": "text",
+      "category": "text",
+      "display_name": "CL Haiku 4.5",
+      "display_name_zh": "CL Haiku 4.5",
+      "provider": "ANT",
+      "description_zh": "CL 系列轻量模型，响应快、成本低，适合日常对话、内容摘要与轻量推理。",
+      "description": "CL 系列轻量模型，响应快、成本低，适合日常对话、内容摘要与轻量推理。",
+      "billing_mode": "token_metered",
+      "billing_unit": "token",
+      "param_schema": {
+        "max_tokens": {
+          "type": "enum",
+          "required": true,
+          "default": "4096",
+          "label": {
+            "zh": "最多输出 Token"
+          },
+          "enum": [
+            "1024",
+            "2048",
+            "4096",
+            "8192"
+          ],
+          "options": [
+            {
+              "value": "1024",
+              "label": "1024"
+            },
+            {
+              "value": "2048",
+              "label": "2048"
+            },
+            {
+              "value": "4096",
+              "label": "4096"
+            },
+            {
+              "value": "8192",
+              "label": "8192"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "chat",
+        "anthropic",
+        "reasoning"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "tokens",
+          "params": {},
+          "unit": "million_tokens",
+          "rates": {
+            "input": 3.3306,
+            "output": 16.6528
+          }
+        }
+      ]
+    },
+    {
+      "id": "claude-opus-4-6",
+      "type": "text",
+      "category": "text",
+      "display_name": "CL Opus 4.6",
+      "display_name_zh": "CL Opus 4.6",
+      "provider": "ANT",
+      "description_zh": "CL Opus 4.6 顶级模型，擅长高难度推理、高质量写作与长上下文专家任务，原生 1M 上下文。",
+      "description": "CL Opus 4.6 顶级模型，擅长高难度推理、高质量写作与长上下文专家任务，原生 1M 上下文。",
+      "billing_mode": "token_metered",
+      "billing_unit": "token",
+      "param_schema": {
+        "max_tokens": {
+          "type": "enum",
+          "required": true,
+          "default": "4096",
+          "label": {
+            "zh": "最多输出 Token"
+          },
+          "enum": [
+            "1024",
+            "2048",
+            "4096",
+            "8192"
+          ],
+          "options": [
+            {
+              "value": "1024",
+              "label": "1024"
+            },
+            {
+              "value": "2048",
+              "label": "2048"
+            },
+            {
+              "value": "4096",
+              "label": "4096"
+            },
+            {
+              "value": "8192",
+              "label": "8192"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "chat",
+        "anthropic",
+        "reasoning",
+        "long-context"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "tokens",
+          "params": {},
+          "unit": "million_tokens",
+          "rates": {
+            "input": 16.6528,
+            "output": 83.2638
+          }
+        }
+      ]
+    },
+    {
+      "id": "claude-opus-4-7",
+      "type": "text",
+      "category": "text",
+      "display_name": "CL Opus 4.7",
+      "display_name_zh": "CL Opus 4.7",
+      "provider": "ANT",
+      "description_zh": "CL 系列顶级模型，擅长高难度推理、高质量写作与长上下文专家任务，原生 1M 上下文。",
+      "description": "CL 系列顶级模型，擅长高难度推理、高质量写作与长上下文专家任务，原生 1M 上下文。",
+      "billing_mode": "token_metered",
+      "billing_unit": "token",
+      "param_schema": {
+        "max_tokens": {
+          "type": "enum",
+          "required": true,
+          "default": "4096",
+          "label": {
+            "zh": "最多输出 Token"
+          },
+          "enum": [
+            "1024",
+            "2048",
+            "4096",
+            "8192"
+          ],
+          "options": [
+            {
+              "value": "1024",
+              "label": "1024"
+            },
+            {
+              "value": "2048",
+              "label": "2048"
+            },
+            {
+              "value": "4096",
+              "label": "4096"
+            },
+            {
+              "value": "8192",
+              "label": "8192"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "chat",
+        "anthropic",
+        "reasoning",
+        "long-context"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "tokens",
+          "params": {},
+          "unit": "million_tokens",
+          "rates": {
+            "input": 16.6528,
+            "output": 83.2638
+          }
+        }
+      ]
+    },
+    {
+      "id": "claude-opus-4-8",
+      "type": "text",
+      "category": "text",
+      "display_name": "CL Opus 4.8",
+      "display_name_zh": "CL Opus 4.8",
+      "provider": "ANT",
+      "description_zh": "CL 系列最新顶级模型，推理深度与写作质量再升级，胜任最高难度任务，原生 1M 上下文。",
+      "description": "CL 系列最新顶级模型，推理深度与写作质量再升级，胜任最高难度任务，原生 1M 上下文。",
+      "billing_mode": "token_metered",
+      "billing_unit": "token",
+      "param_schema": {
+        "max_tokens": {
+          "type": "enum",
+          "required": true,
+          "default": "4096",
+          "label": {
+            "zh": "最多输出 Token"
+          },
+          "enum": [
+            "1024",
+            "2048",
+            "4096",
+            "8192"
+          ],
+          "options": [
+            {
+              "value": "1024",
+              "label": "1024"
+            },
+            {
+              "value": "2048",
+              "label": "2048"
+            },
+            {
+              "value": "4096",
+              "label": "4096"
+            },
+            {
+              "value": "8192",
+              "label": "8192"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "chat",
+        "anthropic",
+        "reasoning",
+        "long-context"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "tokens",
+          "params": {},
+          "unit": "million_tokens",
+          "rates": {
+            "input": 16.6528,
+            "output": 83.2638
+          }
+        }
+      ]
+    },
+    {
+      "id": "claude-opus-5",
+      "type": "text",
+      "category": "text",
+      "display_name": "CL Opus 5",
+      "display_name_zh": "CL Opus 5",
+      "provider": "ANT",
+      "description_zh": "CL 系列最新一代旗舰模型，推理、写作与 Agentic 能力全面升级，胜任最高难度任务，原生 1M 上下文。",
+      "description": "CL 系列最新一代旗舰模型，推理、写作与 Agentic 能力全面升级，胜任最高难度任务，原生 1M 上下文。",
+      "billing_mode": "token_metered",
+      "billing_unit": "token",
+      "param_schema": {
+        "max_tokens": {
+          "type": "enum",
+          "required": true,
+          "default": "4096",
+          "label": {
+            "zh": "最多输出 Token"
+          },
+          "enum": [
+            "1024",
+            "2048",
+            "4096",
+            "8192"
+          ],
+          "options": [
+            {
+              "value": "1024",
+              "label": "1024"
+            },
+            {
+              "value": "2048",
+              "label": "2048"
+            },
+            {
+              "value": "4096",
+              "label": "4096"
+            },
+            {
+              "value": "8192",
+              "label": "8192"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "chat",
+        "anthropic",
+        "reasoning",
+        "long-context"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "tokens",
+          "params": {},
+          "unit": "million_tokens",
+          "rates": {
+            "input": 16.6528,
+            "output": 83.2638
+          }
+        }
+      ]
+    },
+    {
+      "id": "claude-opus-5-5",
+      "type": "text",
+      "category": "text",
+      "display_name": "CL Opus 5.5",
+      "display_name_zh": "CL Opus 5.5",
+      "provider": "ANT",
+      "description_zh": "CL 系列全新旗舰，自适应思考常开，Agent 与编码能力突出，速度更快、价格低于 Opus 5，原生 1M 上下文。",
+      "description": "CL 系列全新旗舰，自适应思考常开，Agent 与编码能力突出，速度更快、价格低于 Opus 5，原生 1M 上下文。",
+      "billing_mode": "token_metered",
+      "billing_unit": "token",
+      "param_schema": {
+        "max_tokens": {
+          "type": "enum",
+          "required": true,
+          "default": "4096",
+          "label": {
+            "zh": "最多输出 Token"
+          },
+          "enum": [
+            "1024",
+            "2048",
+            "4096",
+            "8192"
+          ],
+          "options": [
+            {
+              "value": "1024",
+              "label": "1024"
+            },
+            {
+              "value": "2048",
+              "label": "2048"
+            },
+            {
+              "value": "4096",
+              "label": "4096"
+            },
+            {
+              "value": "8192",
+              "label": "8192"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "chat",
+        "anthropic",
+        "reasoning",
+        "long-context"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "tokens",
+          "params": {},
+          "unit": "million_tokens",
+          "rates": {
+            "input": 13.3222,
+            "output": 66.611
+          }
+        }
+      ]
+    },
+    {
+      "id": "claude-sonnet-4-6",
+      "type": "text",
+      "category": "text",
+      "display_name": "CL Sonnet 4.6",
+      "display_name_zh": "CL Sonnet 4.6",
+      "provider": "ANT",
+      "description_zh": "均衡的 CL 模型，在编程、Agent 工作流和商业任务中表现出色。",
+      "description": "均衡的 CL 模型，在编程、Agent 工作流和商业任务中表现出色。",
+      "billing_mode": "token_metered",
+      "billing_unit": "token",
+      "param_schema": {
+        "max_tokens": {
+          "type": "enum",
+          "required": true,
+          "default": "4096",
+          "label": {
+            "zh": "最多输出 Token"
+          },
+          "enum": [
+            "1024",
+            "2048",
+            "4096",
+            "8192"
+          ],
+          "options": [
+            {
+              "value": "1024",
+              "label": "1024"
+            },
+            {
+              "value": "2048",
+              "label": "2048"
+            },
+            {
+              "value": "4096",
+              "label": "4096"
+            },
+            {
+              "value": "8192",
+              "label": "8192"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "chat",
+        "anthropic",
+        "reasoning"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "tokens",
+          "params": {},
+          "unit": "million_tokens",
+          "rates": {
+            "input": 9.9917,
+            "output": 49.9583
+          }
+        }
+      ]
+    },
+    {
+      "id": "claude-sonnet-5",
+      "type": "text",
+      "category": "text",
+      "display_name": "CL Sonnet 5",
+      "display_name_zh": "CL Sonnet 5",
+      "provider": "ANT",
+      "description_zh": "CL 5 家族均衡旗舰，编程、Agent 工作流与视觉理解全面顶级，原生 1M 上下文，自适应扩展思维。",
+      "description": "CL 5 家族均衡旗舰，编程、Agent 工作流与视觉理解全面顶级，原生 1M 上下文，自适应扩展思维。",
+      "billing_mode": "token_metered",
+      "billing_unit": "token",
+      "param_schema": {
+        "max_tokens": {
+          "type": "enum",
+          "required": true,
+          "default": "4096",
+          "label": {
+            "zh": "最多输出 Token"
+          },
+          "enum": [
+            "1024",
+            "2048",
+            "4096",
+            "8192"
+          ],
+          "options": [
+            {
+              "value": "1024",
+              "label": "1024"
+            },
+            {
+              "value": "2048",
+              "label": "2048"
+            },
+            {
+              "value": "4096",
+              "label": "4096"
+            },
+            {
+              "value": "8192",
+              "label": "8192"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "chat",
+        "anthropic",
+        "reasoning",
+        "long-context"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "tokens",
+          "params": {},
+          "unit": "million_tokens",
+          "rates": {
+            "input": 6.6611,
+            "output": 33.3055
+          }
+        }
+      ]
+    },
+    {
+      "id": "claude-sonnet-5-5",
+      "type": "text",
+      "category": "text",
+      "display_name": "CL Sonnet 5.5",
+      "display_name_zh": "CL Sonnet 5.5",
+      "provider": "ANT",
+      "description_zh": "CL Sonnet 系列新一代，编程、Agent 任务与视觉理解兼顾速度和成本，自适应思考，原生 1M 上下文。",
+      "description": "CL Sonnet 系列新一代，编程、Agent 任务与视觉理解兼顾速度和成本，自适应思考，原生 1M 上下文。",
+      "billing_mode": "token_metered",
+      "billing_unit": "token",
+      "param_schema": {
+        "max_tokens": {
+          "type": "enum",
+          "required": true,
+          "default": "4096",
+          "label": {
+            "zh": "最多输出 Token"
+          },
+          "enum": [
+            "1024",
+            "2048",
+            "4096",
+            "8192"
+          ],
+          "options": [
+            {
+              "value": "1024",
+              "label": "1024"
+            },
+            {
+              "value": "2048",
+              "label": "2048"
+            },
+            {
+              "value": "4096",
+              "label": "4096"
+            },
+            {
+              "value": "8192",
+              "label": "8192"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "chat",
+        "anthropic",
+        "reasoning",
+        "long-context"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "tokens",
+          "params": {},
+          "unit": "million_tokens",
+          "rates": {
+            "input": 6.6611,
+            "output": 33.3055
+          }
+        }
+      ]
+    },
+    {
+      "id": "doubao-seedream-5-0-pro",
+      "type": "image",
+      "category": "image",
+      "display_name": "Doubao Seedream 5.0 Pro",
+      "display_name_zh": "豆包 Seedream 5.0 Pro",
+      "provider": "BYT",
+      "description_zh": "字节跳动 Seedream 5.0 Pro 图像生成模型，支持文生图、图生图编辑与最多 10 张参考图的多图融合，9 档画幅比例，人物与细节还原出色。",
+      "description": "字节跳动 Seedream 5.0 Pro 图像生成模型，支持文生图、图生图编辑与最多 10 张参考图的多图融合，9 档画幅比例，人物与细节还原出色。",
+      "billing_mode": "fixed_amount",
+      "billing_unit": "image",
+      "param_schema": {
+        "retail_spec": {
+          "type": "enum",
+          "required": true,
+          "default": "54646ea3fa521240",
+          "label": {
+            "zh": "生成规格"
+          },
+          "enum": [
+            "54646ea3fa521240",
+            "2b5e714abc9ffe6b"
+          ],
+          "options": [
+            {
+              "value": "54646ea3fa521240",
+              "label": "1k"
+            },
+            {
+              "value": "2b5e714abc9ffe6b",
+              "label": "2k"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "image",
+        "doubao",
+        "jimeng",
+        "bytedance"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "54646ea3fa521240",
+          "params": {
+            "count": 1,
+            "mode": "text-to-image",
+            "resolution": "1k",
+            "size": "1:1"
+          },
+          "retailCny": 0.19912,
+          "retailTotalCny": 0.19912,
+          "unit": "image",
+          "nativeQuantity": 1
+        },
+        {
+          "id": "2b5e714abc9ffe6b",
+          "params": {
+            "count": 1,
+            "mode": "text-to-image",
+            "resolution": "2k",
+            "size": "1:1"
+          },
+          "retailCny": 0.19912,
+          "retailTotalCny": 0.19912,
+          "unit": "image",
+          "nativeQuantity": 1
+        }
+      ]
+    },
+    {
+      "id": "flux-2",
+      "type": "image",
+      "category": "image",
+      "display_name": "FX-2.0 Pro",
+      "display_name_zh": "FX-2.0 Pro",
+      "provider": "BFL",
+      "description_zh": "FX-2.0 Pro —— 高质量图像生成，细节与光影表现出色，支持文生图与图生图（≤8 张参考图），多种画面比例。",
+      "description": "FX-2.0 Pro —— 高质量图像生成，细节与光影表现出色，支持文生图与图生图（≤8 张参考图），多种画面比例。",
+      "billing_mode": "fixed_amount",
+      "billing_unit": "image",
+      "param_schema": {
+        "retail_spec": {
+          "type": "enum",
+          "required": true,
+          "default": "b1d163f04add7327",
+          "label": {
+            "zh": "生成规格"
+          },
+          "enum": [
+            "b1d163f04add7327"
+          ],
+          "options": [
+            {
+              "value": "b1d163f04add7327",
+              "label": "1:1"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "image",
+        "flux",
+        "bfl"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "b1d163f04add7327",
+          "params": {
+            "count": 1,
+            "mode": "text-to-image",
+            "size": "1:1"
+          },
+          "retailCny": 0.13717,
+          "retailTotalCny": 0.13717,
+          "unit": "image",
+          "nativeQuantity": 1
+        }
+      ]
+    },
+    {
+      "id": "flux-kontext",
+      "type": "image",
+      "category": "image",
+      "display_name": "FX Kontext",
+      "display_name_zh": "FX Kontext 编辑",
+      "provider": "BFL",
+      "description_zh": "FX Kontext —— 图像编辑特化模型：上传参考图 + 文字指令进行编辑改写，不传图则为文生图。Max 档质量更高。",
+      "description": "FX Kontext —— 图像编辑特化模型：上传参考图 + 文字指令进行编辑改写，不传图则为文生图。Max 档质量更高。",
+      "billing_mode": "fixed_amount",
+      "billing_unit": "image",
+      "param_schema": {
+        "retail_spec": {
+          "type": "enum",
+          "required": true,
+          "default": "d55a007e9c829202",
+          "label": {
+            "zh": "生成规格"
+          },
+          "enum": [
+            "d55a007e9c829202",
+            "e03303c81ccc3dc7"
+          ],
+          "options": [
+            {
+              "value": "d55a007e9c829202",
+              "label": "max · 1:1"
+            },
+            {
+              "value": "e03303c81ccc3dc7",
+              "label": "pro · 1:1"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "image",
+        "flux",
+        "编辑",
+        "bfl"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "d55a007e9c829202",
+          "params": {
+            "count": 1,
+            "mode": "text-to-image",
+            "quality": "max",
+            "size": "1:1"
+          },
+          "retailCny": 0.19912,
+          "retailTotalCny": 0.19912,
+          "unit": "image",
+          "nativeQuantity": 1
+        },
+        {
+          "id": "e03303c81ccc3dc7",
+          "params": {
+            "count": 1,
+            "mode": "text-to-image",
+            "quality": "pro",
+            "size": "1:1"
+          },
+          "retailCny": 0.14543,
+          "retailTotalCny": 0.14543,
+          "unit": "image",
+          "nativeQuantity": 1
+        }
+      ]
+    },
+    {
+      "id": "gemini-2.5-pro-tts",
+      "type": "audio",
+      "category": "audio",
+      "display_name": "GM-2.5 Pro TTS",
+      "display_name_zh": "GM-2.5 Pro TTS",
+      "provider": "GOO",
+      "description_zh": "GM-2.5 Pro 原生文字转语音模型，支持 30 种预置音色与 24 种语言，可双人对话朗读，并支持用自然语言描述语气与情绪。适合有声小说、长文本朗读与多角色配音。",
+      "description": "GM-2.5 Pro 原生文字转语音模型，支持 30 种预置音色与 24 种语言，可双人对话朗读，并支持用自然语言描述语气与情绪。适合有声小说、长文本朗读与多角色配音。",
+      "billing_mode": "token_metered",
+      "billing_unit": "token",
+      "param_schema": {
+        "voice": {
+          "affects_l2": false,
+          "default": "Zephyr",
+          "description": "GM 30 种预置音色 (中性/男声/女声/特色), 详见官方文档.",
+          "enum": [
+            "Zephyr",
+            "Puck",
+            "Charon",
+            "Kore",
+            "Fenrir",
+            "Leda",
+            "Orus",
+            "Aoede",
+            "Callirrhoe",
+            "Autonoe",
+            "Enceladus",
+            "Iapetus",
+            "Umbriel",
+            "Algieba",
+            "Despina",
+            "Erinome",
+            "Algenib",
+            "Rasalgethi",
+            "Laomedeia",
+            "Achernar",
+            "Alnilam",
+            "Schedar",
+            "Gacrux",
+            "Pulcherrima",
+            "Achird",
+            "Zubenelgenubi",
+            "Vindemiatrix",
+            "Sadachbia",
+            "Sadaltager",
+            "Sulafat"
+          ],
+          "label": {
+            "zh": "音色"
+          },
+          "options": [
+            {
+              "description": "明亮 / Bright",
+              "is_default": true,
+              "label": "Zephyr",
+              "value": "Zephyr"
+            },
+            {
+              "description": "活泼 / Upbeat",
+              "label": "Puck",
+              "value": "Puck"
+            },
+            {
+              "description": "信息量大 / Informative",
+              "label": "Charon",
+              "value": "Charon"
+            },
+            {
+              "description": "坚定 / Firm",
+              "label": "Kore",
+              "value": "Kore"
+            },
+            {
+              "description": "激动 / Excitable",
+              "label": "Fenrir",
+              "value": "Fenrir"
+            },
+            {
+              "description": "年轻 / Youthful",
+              "label": "Leda",
+              "value": "Leda"
+            },
+            {
+              "description": "坚定 / Firm",
+              "label": "Orus",
+              "value": "Orus"
+            },
+            {
+              "description": "轻盈 / Breezy",
+              "label": "Aoede",
+              "value": "Aoede"
+            },
+            {
+              "description": "随和 / Easy-going",
+              "label": "Callirrhoe",
+              "value": "Callirrhoe"
+            },
+            {
+              "description": "明亮 / Bright",
+              "label": "Autonoe",
+              "value": "Autonoe"
+            },
+            {
+              "description": "呼吸感 / Breathy",
+              "label": "Enceladus",
+              "value": "Enceladus"
+            },
+            {
+              "description": "清晰 / Clear",
+              "label": "Iapetus",
+              "value": "Iapetus"
+            },
+            {
+              "description": "随和 / Easy-going",
+              "label": "Umbriel",
+              "value": "Umbriel"
+            },
+            {
+              "description": "流畅 / Smooth",
+              "label": "Algieba",
+              "value": "Algieba"
+            },
+            {
+              "description": "流畅 / Smooth",
+              "label": "Despina",
+              "value": "Despina"
+            },
+            {
+              "description": "清晰 / Clear",
+              "label": "Erinome",
+              "value": "Erinome"
+            },
+            {
+              "description": "沙哑 / Gravelly",
+              "label": "Algenib",
+              "value": "Algenib"
+            },
+            {
+              "description": "信息量大 / Informative",
+              "label": "Rasalgethi",
+              "value": "Rasalgethi"
+            },
+            {
+              "description": "活泼 / Upbeat",
+              "label": "Laomedeia",
+              "value": "Laomedeia"
+            },
+            {
+              "description": "柔和 / Soft",
+              "label": "Achernar",
+              "value": "Achernar"
+            },
+            {
+              "description": "坚定 / Firm",
+              "label": "Alnilam",
+              "value": "Alnilam"
+            },
+            {
+              "description": "稳重 / Even",
+              "label": "Schedar",
+              "value": "Schedar"
+            },
+            {
+              "description": "成熟 / Mature",
+              "label": "Gacrux",
+              "value": "Gacrux"
+            },
+            {
+              "description": "前进 / Forward",
+              "label": "Pulcherrima",
+              "value": "Pulcherrima"
+            },
+            {
+              "description": "友好 / Friendly",
+              "label": "Achird",
+              "value": "Achird"
+            },
+            {
+              "description": "随性 / Casual",
+              "label": "Zubenelgenubi",
+              "value": "Zubenelgenubi"
+            },
+            {
+              "description": "温柔 / Gentle",
+              "label": "Vindemiatrix",
+              "value": "Vindemiatrix"
+            },
+            {
+              "description": "活泼 / Lively",
+              "label": "Sadachbia",
+              "value": "Sadachbia"
+            },
+            {
+              "description": "博学 / Knowledgeable",
+              "label": "Sadaltager",
+              "value": "Sadaltager"
+            },
+            {
+              "description": "温暖 / Warm",
+              "label": "Sulafat",
+              "value": "Sulafat"
+            }
+          ],
+          "required": true,
+          "type": "enum",
+          "ui_widget": "dropdown"
+        },
+        "response_format": {
+          "affects_l2": false,
+          "default": "wav",
+          "enum": [
+            "wav"
+          ],
+          "label": {
+            "zh": "响应格式"
+          },
+          "options": [
+            {
+              "description": "GM 原生 PCM 无损",
+              "is_default": true,
+              "label": "wav",
+              "value": "wav"
+            }
+          ],
+          "required": false,
+          "type": "enum",
+          "ui_widget": "dropdown"
+        },
+        "instructions": {
+          "affects_l2": false,
+          "description": "自然语言描述语气 / 情绪 / 速度, 例: \"以温柔耳语朗读\" / \"快速兴奋\" / \"沉稳低音\".",
+          "label": {
+            "zh": "风格指令"
+          },
+          "required": false,
+          "type": "string",
+          "ui_widget": "textarea",
+          "max_length": 2000
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "audio",
+        "tts",
+        "google",
+        "gemini",
+        "pro"
+      ],
+      "max_prompt_chars": 2000,
+      "retail_offers": [
+        {
+          "id": "tokens",
+          "params": {},
+          "unit": "million_tokens",
+          "rates": {
+            "input": 5.859,
+            "output": 117.1795
+          }
+        }
+      ]
+    },
+    {
+      "id": "gemini-3-pro-image",
+      "type": "image",
+      "category": "image",
+      "display_name": "GM-3 Pro Image",
+      "display_name_zh": "GM-3 Pro Image",
+      "provider": "GOO",
+      "description_zh": "GM 系列2025年最新超高清图像模型，拥有目前最强的文字渲染能力，擅长生成8K分辨率的微距摄影、皮肤质感与复杂排版设计。",
+      "description": "GM 系列2025年最新超高清图像模型，拥有目前最强的文字渲染能力，擅长生成8K分辨率的微距摄影、皮肤质感与复杂排版设计。",
+      "billing_mode": "fixed_amount",
+      "billing_unit": "image",
+      "param_schema": {
+        "retail_spec": {
+          "type": "enum",
+          "required": true,
+          "default": "ed67fe2877e5345e",
+          "label": {
+            "zh": "生成规格"
+          },
+          "enum": [
+            "ed67fe2877e5345e",
+            "7cffccab262c7e46",
+            "049ea0991d21bf4c"
+          ],
+          "options": [
+            {
+              "value": "ed67fe2877e5345e",
+              "label": "1K"
+            },
+            {
+              "value": "7cffccab262c7e46",
+              "label": "2K"
+            },
+            {
+              "value": "049ea0991d21bf4c",
+              "label": "4K"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "image",
+        "google",
+        "gemini",
+        "multimodal",
+        "4k"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "ed67fe2877e5345e",
+          "params": {
+            "aspect_ratio": "1:1",
+            "count": 1,
+            "mode": "text-to-image",
+            "size": "1K"
+          },
+          "retailCny": 0.19912,
+          "retailTotalCny": 0.19912,
+          "unit": "image",
+          "nativeQuantity": 1
+        },
+        {
+          "id": "7cffccab262c7e46",
+          "params": {
+            "aspect_ratio": "1:1",
+            "count": 1,
+            "mode": "text-to-image",
+            "size": "2K"
+          },
+          "retailCny": 0.205728,
+          "retailTotalCny": 0.205728,
+          "unit": "image",
+          "nativeQuantity": 1
+        },
+        {
+          "id": "049ea0991d21bf4c",
+          "params": {
+            "aspect_ratio": "1:1",
+            "count": 1,
+            "mode": "text-to-image",
+            "size": "4K"
+          },
+          "retailCny": 0.23216,
+          "retailTotalCny": 0.23216,
+          "unit": "image",
+          "nativeQuantity": 1
+        }
+      ]
+    },
+    {
+      "id": "gemini-3.1-flash-image",
+      "type": "image",
+      "category": "image",
+      "display_name": "GM-3.1 Flash Image",
+      "display_name_zh": "GM-3.1 Flash Image",
+      "provider": "GOO",
+      "description_zh": "GM 系列最新高效图像模型（又名 NB 2），是 NB Pro 的高速版本，针对速度和高用量场景优化。支持联网搜索生图、联网图片搜索接地、512px 快速预览，新增 1:4/4:1/1:8/8:1 超宽比例。",
+      "description": "GM 系列最新高效图像模型（又名 NB 2），是 NB Pro 的高速版本，针对速度和高用量场景优化。支持联网搜索生图、联网图片搜索接地、512px 快速预览，新增 1:4/4:1/1:8/8:1 超宽比例。",
+      "billing_mode": "fixed_amount",
+      "billing_unit": "image",
+      "param_schema": {
+        "retail_spec": {
+          "type": "enum",
+          "required": true,
+          "default": "525bdaf69296d706",
+          "label": {
+            "zh": "生成规格"
+          },
+          "enum": [
+            "525bdaf69296d706",
+            "c67045cd5f46d2af",
+            "0cb3d9c5b6638eed",
+            "47166f6d306fb0c4"
+          ],
+          "options": [
+            {
+              "value": "525bdaf69296d706",
+              "label": "0.5K"
+            },
+            {
+              "value": "c67045cd5f46d2af",
+              "label": "1K"
+            },
+            {
+              "value": "0cb3d9c5b6638eed",
+              "label": "2K"
+            },
+            {
+              "value": "47166f6d306fb0c4",
+              "label": "4K"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "image",
+        "google",
+        "gemini",
+        "multimodal"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "525bdaf69296d706",
+          "params": {
+            "aspect_ratio": "1:1",
+            "count": 1,
+            "mode": "text-to-image",
+            "size": "0.5K",
+            "thinking_level": "minimal"
+          },
+          "retailCny": 0.191182,
+          "retailTotalCny": 0.191182,
+          "unit": "image",
+          "nativeQuantity": 1
+        },
+        {
+          "id": "c67045cd5f46d2af",
+          "params": {
+            "aspect_ratio": "1:1",
+            "count": 1,
+            "mode": "text-to-image",
+            "size": "1K",
+            "thinking_level": "minimal"
+          },
+          "retailCny": 0.16608,
+          "retailTotalCny": 0.16608,
+          "unit": "image",
+          "nativeQuantity": 1
+        },
+        {
+          "id": "0cb3d9c5b6638eed",
+          "params": {
+            "aspect_ratio": "1:1",
+            "count": 1,
+            "mode": "text-to-image",
+            "size": "2K",
+            "thinking_level": "minimal"
+          },
+          "retailCny": 0.16608,
+          "retailTotalCny": 0.16608,
+          "unit": "image",
+          "nativeQuantity": 1
+        },
+        {
+          "id": "47166f6d306fb0c4",
+          "params": {
+            "aspect_ratio": "1:1",
+            "count": 1,
+            "mode": "text-to-image",
+            "size": "4K",
+            "thinking_level": "minimal"
+          },
+          "retailCny": 0.19912,
+          "retailTotalCny": 0.19912,
+          "unit": "image",
+          "nativeQuantity": 1
+        }
+      ]
+    },
+    {
+      "id": "gemini-3.1-flash-lite",
+      "type": "text",
+      "category": "text",
+      "display_name": "GM-3.1 Flash Lite",
+      "display_name_zh": "GM-3.1 Flash Lite",
+      "provider": "GOO",
+      "description_zh": "轻量 GM 模型，适合高频使用、低延迟请求和简单助手流程。",
+      "description": "轻量 GM 模型，适合高频使用、低延迟请求和简单助手流程。",
+      "billing_mode": "token_metered",
+      "billing_unit": "token",
+      "param_schema": {
+        "max_tokens": {
+          "type": "enum",
+          "required": true,
+          "default": "4096",
+          "label": {
+            "zh": "最多输出 Token"
+          },
+          "enum": [
+            "1024",
+            "2048",
+            "4096",
+            "8192"
+          ],
+          "options": [
+            {
+              "value": "1024",
+              "label": "1024"
+            },
+            {
+              "value": "2048",
+              "label": "2048"
+            },
+            {
+              "value": "4096",
+              "label": "4096"
+            },
+            {
+              "value": "8192",
+              "label": "8192"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "chat",
+        "gemini",
+        "google",
+        "flash"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "tokens",
+          "params": {},
+          "unit": "million_tokens",
+          "rates": {
+            "input": 0.8327,
+            "output": 4.9959
+          }
+        }
+      ]
+    },
+    {
+      "id": "gemini-3.1-flash-lite-image",
+      "type": "image",
+      "category": "image",
+      "display_name": "GM-3.1 Flash Lite Image",
+      "display_name_zh": "GM-3.1 Flash Lite Image",
+      "provider": "GOO",
+      "description_zh": "GM 系列 NB Lite 图像效率专家，NB 系列的超低延迟经济版，针对速度和高用量场景优化，支持文生图与图片修改（仅 1K 分辨率）。",
+      "description": "GM 系列 NB Lite 图像效率专家，NB 系列的超低延迟经济版，针对速度和高用量场景优化，支持文生图与图片修改（仅 1K 分辨率）。",
+      "billing_mode": "fixed_amount",
+      "billing_unit": "image",
+      "param_schema": {
+        "retail_spec": {
+          "type": "enum",
+          "required": true,
+          "default": "ed67fe2877e5345e",
+          "label": {
+            "zh": "生成规格"
+          },
+          "enum": [
+            "ed67fe2877e5345e"
+          ],
+          "options": [
+            {
+              "value": "ed67fe2877e5345e",
+              "label": "1K"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "image",
+        "google",
+        "gemini",
+        "multimodal"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "ed67fe2877e5345e",
+          "params": {
+            "aspect_ratio": "1:1",
+            "count": 1,
+            "mode": "text-to-image",
+            "size": "1K"
+          },
+          "retailCny": 0.14956,
+          "retailTotalCny": 0.14956,
+          "unit": "image",
+          "nativeQuantity": 1
+        }
+      ]
+    },
+    {
+      "id": "gemini-3.1-flash-tts",
+      "type": "audio",
+      "category": "audio",
+      "display_name": "GM-3.1 Flash TTS",
+      "display_name_zh": "GM-3.1 Flash TTS",
+      "provider": "GOO",
+      "description_zh": "GM-3.1 Flash 原生文字转语音模型，30 种预置音色、24 种语言，支持双人对话与自然语言语气控制，速度更快、价格更优。适合有声小说、长文本朗读与多角色配音。",
+      "description": "GM-3.1 Flash 原生文字转语音模型，30 种预置音色、24 种语言，支持双人对话与自然语言语气控制，速度更快、价格更优。适合有声小说、长文本朗读与多角色配音。",
+      "billing_mode": "token_metered",
+      "billing_unit": "token",
+      "param_schema": {
+        "voice": {
+          "affects_l2": false,
+          "default": "Zephyr",
+          "description": "GM 30 种预置音色 (中性/男声/女声/特色), 详见官方文档.",
+          "enum": [
+            "Zephyr",
+            "Puck",
+            "Charon",
+            "Kore",
+            "Fenrir",
+            "Leda",
+            "Orus",
+            "Aoede",
+            "Callirrhoe",
+            "Autonoe",
+            "Enceladus",
+            "Iapetus",
+            "Umbriel",
+            "Algieba",
+            "Despina",
+            "Erinome",
+            "Algenib",
+            "Rasalgethi",
+            "Laomedeia",
+            "Achernar",
+            "Alnilam",
+            "Schedar",
+            "Gacrux",
+            "Pulcherrima",
+            "Achird",
+            "Zubenelgenubi",
+            "Vindemiatrix",
+            "Sadachbia",
+            "Sadaltager",
+            "Sulafat"
+          ],
+          "label": {
+            "zh": "音色"
+          },
+          "options": [
+            {
+              "description": "明亮 / Bright",
+              "is_default": true,
+              "label": "Zephyr",
+              "value": "Zephyr"
+            },
+            {
+              "description": "活泼 / Upbeat",
+              "label": "Puck",
+              "value": "Puck"
+            },
+            {
+              "description": "信息量大 / Informative",
+              "label": "Charon",
+              "value": "Charon"
+            },
+            {
+              "description": "坚定 / Firm",
+              "label": "Kore",
+              "value": "Kore"
+            },
+            {
+              "description": "激动 / Excitable",
+              "label": "Fenrir",
+              "value": "Fenrir"
+            },
+            {
+              "description": "年轻 / Youthful",
+              "label": "Leda",
+              "value": "Leda"
+            },
+            {
+              "description": "坚定 / Firm",
+              "label": "Orus",
+              "value": "Orus"
+            },
+            {
+              "description": "轻盈 / Breezy",
+              "label": "Aoede",
+              "value": "Aoede"
+            },
+            {
+              "description": "随和 / Easy-going",
+              "label": "Callirrhoe",
+              "value": "Callirrhoe"
+            },
+            {
+              "description": "明亮 / Bright",
+              "label": "Autonoe",
+              "value": "Autonoe"
+            },
+            {
+              "description": "呼吸感 / Breathy",
+              "label": "Enceladus",
+              "value": "Enceladus"
+            },
+            {
+              "description": "清晰 / Clear",
+              "label": "Iapetus",
+              "value": "Iapetus"
+            },
+            {
+              "description": "随和 / Easy-going",
+              "label": "Umbriel",
+              "value": "Umbriel"
+            },
+            {
+              "description": "流畅 / Smooth",
+              "label": "Algieba",
+              "value": "Algieba"
+            },
+            {
+              "description": "流畅 / Smooth",
+              "label": "Despina",
+              "value": "Despina"
+            },
+            {
+              "description": "清晰 / Clear",
+              "label": "Erinome",
+              "value": "Erinome"
+            },
+            {
+              "description": "沙哑 / Gravelly",
+              "label": "Algenib",
+              "value": "Algenib"
+            },
+            {
+              "description": "信息量大 / Informative",
+              "label": "Rasalgethi",
+              "value": "Rasalgethi"
+            },
+            {
+              "description": "活泼 / Upbeat",
+              "label": "Laomedeia",
+              "value": "Laomedeia"
+            },
+            {
+              "description": "柔和 / Soft",
+              "label": "Achernar",
+              "value": "Achernar"
+            },
+            {
+              "description": "坚定 / Firm",
+              "label": "Alnilam",
+              "value": "Alnilam"
+            },
+            {
+              "description": "稳重 / Even",
+              "label": "Schedar",
+              "value": "Schedar"
+            },
+            {
+              "description": "成熟 / Mature",
+              "label": "Gacrux",
+              "value": "Gacrux"
+            },
+            {
+              "description": "前进 / Forward",
+              "label": "Pulcherrima",
+              "value": "Pulcherrima"
+            },
+            {
+              "description": "友好 / Friendly",
+              "label": "Achird",
+              "value": "Achird"
+            },
+            {
+              "description": "随性 / Casual",
+              "label": "Zubenelgenubi",
+              "value": "Zubenelgenubi"
+            },
+            {
+              "description": "温柔 / Gentle",
+              "label": "Vindemiatrix",
+              "value": "Vindemiatrix"
+            },
+            {
+              "description": "活泼 / Lively",
+              "label": "Sadachbia",
+              "value": "Sadachbia"
+            },
+            {
+              "description": "博学 / Knowledgeable",
+              "label": "Sadaltager",
+              "value": "Sadaltager"
+            },
+            {
+              "description": "温暖 / Warm",
+              "label": "Sulafat",
+              "value": "Sulafat"
+            }
+          ],
+          "required": true,
+          "type": "enum",
+          "ui_widget": "dropdown"
+        },
+        "response_format": {
+          "affects_l2": false,
+          "default": "wav",
+          "enum": [
+            "wav"
+          ],
+          "label": {
+            "zh": "响应格式"
+          },
+          "options": [
+            {
+              "description": "GM 原生 PCM 无损",
+              "is_default": true,
+              "label": "wav",
+              "value": "wav"
+            }
+          ],
+          "required": false,
+          "type": "enum",
+          "ui_widget": "dropdown"
+        },
+        "instructions": {
+          "affects_l2": false,
+          "description": "自然语言描述语气 / 情绪 / 速度, 例: \"以温柔耳语朗读\" / \"快速兴奋\" / \"沉稳低音\".",
+          "label": {
+            "zh": "风格指令"
+          },
+          "required": false,
+          "type": "string",
+          "ui_widget": "textarea",
+          "max_length": 2000
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "audio",
+        "tts",
+        "google",
+        "gemini"
+      ],
+      "max_prompt_chars": 2000,
+      "retail_offers": [
+        {
+          "id": "tokens",
+          "params": {},
+          "unit": "million_tokens",
+          "rates": {
+            "input": 3.3306,
+            "output": 66.611
+          }
+        }
+      ]
+    },
+    {
+      "id": "gemini-3.5-flash",
+      "type": "text",
+      "category": "text",
+      "display_name": "GM-3.5 Flash",
+      "display_name_zh": "GM-3.5 Flash",
+      "provider": "GOO",
+      "description_zh": "GM-3.5 Flash 多模态模型，兼顾速度与质量，适合高频对话、多模态理解与助手流程。",
+      "description": "GM-3.5 Flash 多模态模型，兼顾速度与质量，适合高频对话、多模态理解与助手流程。",
+      "billing_mode": "token_metered",
+      "billing_unit": "token",
+      "param_schema": {
+        "max_tokens": {
+          "type": "enum",
+          "required": true,
+          "default": "4096",
+          "label": {
+            "zh": "最多输出 Token"
+          },
+          "enum": [
+            "1024",
+            "2048",
+            "4096",
+            "8192"
+          ],
+          "options": [
+            {
+              "value": "1024",
+              "label": "1024"
+            },
+            {
+              "value": "2048",
+              "label": "2048"
+            },
+            {
+              "value": "4096",
+              "label": "4096"
+            },
+            {
+              "value": "8192",
+              "label": "8192"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "chat",
+        "gemini",
+        "google",
+        "flash"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "tokens",
+          "params": {},
+          "unit": "million_tokens",
+          "rates": {
+            "input": 4.9959,
+            "output": 29.975
+          }
+        }
+      ]
+    },
+    {
+      "id": "gemini-3.5-flash-lite",
+      "type": "text",
+      "category": "text",
+      "display_name": "GM-3.5 Flash Lite",
+      "display_name_zh": "GM-3.5 Flash Lite",
+      "provider": "GOO",
+      "description_zh": "轻量高性价比 GM 模型，适合高频智能体子任务、文档解析与简单信息抽取，低延迟，支持文本、图片、视频、音频与 PDF 输入。",
+      "description": "轻量高性价比 GM 模型，适合高频智能体子任务、文档解析与简单信息抽取，低延迟，支持文本、图片、视频、音频与 PDF 输入。",
+      "billing_mode": "token_metered",
+      "billing_unit": "token",
+      "param_schema": {
+        "max_tokens": {
+          "type": "enum",
+          "required": true,
+          "default": "4096",
+          "label": {
+            "zh": "最多输出 Token"
+          },
+          "enum": [
+            "1024",
+            "2048",
+            "4096",
+            "8192"
+          ],
+          "options": [
+            {
+              "value": "1024",
+              "label": "1024"
+            },
+            {
+              "value": "2048",
+              "label": "2048"
+            },
+            {
+              "value": "4096",
+              "label": "4096"
+            },
+            {
+              "value": "8192",
+              "label": "8192"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "chat",
+        "gemini",
+        "google",
+        "flash"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "tokens",
+          "params": {},
+          "unit": "million_tokens",
+          "rates": {
+            "input": 0.9992,
+            "output": 8.3264
+          }
+        }
+      ]
+    },
+    {
+      "id": "gemini-3.6-flash",
+      "type": "text",
+      "category": "text",
+      "display_name": "GM-3.6 Flash",
+      "display_name_zh": "GM-3.6 Flash",
+      "provider": "GOO",
+      "description_zh": "GM-3.6 Flash 多模态模型，兼顾速度与质量，适合高频对话、多模态理解与助手流程。",
+      "description": "GM-3.6 Flash 多模态模型，兼顾速度与质量，适合高频对话、多模态理解与助手流程。",
+      "billing_mode": "token_metered",
+      "billing_unit": "token",
+      "param_schema": {
+        "max_tokens": {
+          "type": "enum",
+          "required": true,
+          "default": "4096",
+          "label": {
+            "zh": "最多输出 Token"
+          },
+          "enum": [
+            "1024",
+            "2048",
+            "4096",
+            "8192"
+          ],
+          "options": [
+            {
+              "value": "1024",
+              "label": "1024"
+            },
+            {
+              "value": "2048",
+              "label": "2048"
+            },
+            {
+              "value": "4096",
+              "label": "4096"
+            },
+            {
+              "value": "8192",
+              "label": "8192"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "chat",
+        "gemini",
+        "google",
+        "flash"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "tokens",
+          "params": {},
+          "unit": "million_tokens",
+          "rates": {
+            "input": 2.498,
+            "output": 12.4896
+          }
+        }
+      ]
+    },
+    {
+      "id": "gemini-3.7-flash",
+      "type": "text",
+      "category": "text",
+      "display_name": "GM-3.7 Flash",
+      "display_name_zh": "GM-3.7 Flash",
+      "provider": "GOO",
+      "description_zh": "GM-3.7 Flash 多模态模型，速度与质量兼顾的新一代 Flash，适合高频对话、多模态理解与助手流程。",
+      "description": "GM-3.7 Flash 多模态模型，速度与质量兼顾的新一代 Flash，适合高频对话、多模态理解与助手流程。",
+      "billing_mode": "token_metered",
+      "billing_unit": "token",
+      "param_schema": {
+        "max_tokens": {
+          "type": "enum",
+          "required": true,
+          "default": "4096",
+          "label": {
+            "zh": "最多输出 Token"
+          },
+          "enum": [
+            "1024",
+            "2048",
+            "4096",
+            "8192"
+          ],
+          "options": [
+            {
+              "value": "1024",
+              "label": "1024"
+            },
+            {
+              "value": "2048",
+              "label": "2048"
+            },
+            {
+              "value": "4096",
+              "label": "4096"
+            },
+            {
+              "value": "8192",
+              "label": "8192"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "chat",
+        "gemini",
+        "google",
+        "flash"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "tokens",
+          "params": {},
+          "unit": "million_tokens",
+          "rates": {
+            "input": 2.498,
+            "output": 12.4896
+          }
+        }
+      ]
+    },
+    {
+      "id": "gemini-3.8-flash",
+      "type": "text",
+      "category": "text",
+      "display_name": "GM-3.8 Flash",
+      "display_name_zh": "GM-3.8 Flash",
+      "provider": "GOO",
+      "description_zh": "GM-3.8 Flash 多模态模型，最新一代 Flash，速度更快、推理更强，适合高频对话、多模态理解与助手流程。",
+      "description": "GM-3.8 Flash 多模态模型，最新一代 Flash，速度更快、推理更强，适合高频对话、多模态理解与助手流程。",
+      "billing_mode": "token_metered",
+      "billing_unit": "token",
+      "param_schema": {
+        "max_tokens": {
+          "type": "enum",
+          "required": true,
+          "default": "4096",
+          "label": {
+            "zh": "最多输出 Token"
+          },
+          "enum": [
+            "1024",
+            "2048",
+            "4096",
+            "8192"
+          ],
+          "options": [
+            {
+              "value": "1024",
+              "label": "1024"
+            },
+            {
+              "value": "2048",
+              "label": "2048"
+            },
+            {
+              "value": "4096",
+              "label": "4096"
+            },
+            {
+              "value": "8192",
+              "label": "8192"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "chat",
+        "gemini",
+        "google",
+        "flash"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "tokens",
+          "params": {},
+          "unit": "million_tokens",
+          "rates": {
+            "input": 2.498,
+            "output": 12.4896
+          }
+        }
+      ]
+    },
+    {
+      "id": "gemini-4-argon",
+      "type": "text",
+      "category": "text",
+      "display_name": "GM-4 Argon",
+      "display_name_zh": "GM-4 Argon",
+      "provider": "GOO",
+      "description_zh": "GM-4 Argon 旗舰推理模型，擅长复杂软件工程、深度数理推理与长链路智能体任务，支持图片理解与 1M 上下文。",
+      "description": "GM-4 Argon 旗舰推理模型，擅长复杂软件工程、深度数理推理与长链路智能体任务，支持图片理解与 1M 上下文。",
+      "billing_mode": "token_metered",
+      "billing_unit": "token",
+      "param_schema": {
+        "max_tokens": {
+          "type": "enum",
+          "required": true,
+          "default": "4096",
+          "label": {
+            "zh": "最多输出 Token"
+          },
+          "enum": [
+            "1024",
+            "2048",
+            "4096",
+            "8192"
+          ],
+          "options": [
+            {
+              "value": "1024",
+              "label": "1024"
+            },
+            {
+              "value": "2048",
+              "label": "2048"
+            },
+            {
+              "value": "4096",
+              "label": "4096"
+            },
+            {
+              "value": "8192",
+              "label": "8192"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "chat",
+        "gemini",
+        "google",
+        "reasoning",
+        "long-context"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "tokens",
+          "params": {},
+          "unit": "million_tokens",
+          "rates": {
+            "input": 6.6611,
+            "output": 33.3055
+          }
+        }
+      ]
+    },
+    {
+      "id": "gemini-nano-banana-2.1-image",
+      "type": "image",
+      "category": "image",
+      "display_name": "GM NB 2.1 Image",
+      "display_name_zh": "GM NB 2.1 Image",
+      "provider": "GOO",
+      "description_zh": "GM 系列 NB 2 的更新版本（NB 2.1），保持 Flash 级速度与成本，画质、提示词遵循、多轮主体一致性与文字渲染明显提升，支持 1:4 / 4:1 / 8:1 超宽幅与 1K/2K/4K 输出。",
+      "description": "GM 系列 NB 2 的更新版本（NB 2.1），保持 Flash 级速度与成本，画质、提示词遵循、多轮主体一致性与文字渲染明显提升，支持 1:4 / 4:1 / 8:1 超宽幅与 1K/2K/4K 输出。",
+      "billing_mode": "fixed_amount",
+      "billing_unit": "image",
+      "param_schema": {
+        "retail_spec": {
+          "type": "enum",
+          "required": true,
+          "default": "ed67fe2877e5345e",
+          "label": {
+            "zh": "生成规格"
+          },
+          "enum": [
+            "ed67fe2877e5345e",
+            "7cffccab262c7e46",
+            "049ea0991d21bf4c"
+          ],
+          "options": [
+            {
+              "value": "ed67fe2877e5345e",
+              "label": "1K"
+            },
+            {
+              "value": "7cffccab262c7e46",
+              "label": "2K"
+            },
+            {
+              "value": "049ea0991d21bf4c",
+              "label": "4K"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "image",
+        "google",
+        "gemini",
+        "multimodal"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "ed67fe2877e5345e",
+          "params": {
+            "aspect_ratio": "1:1",
+            "count": 1,
+            "mode": "text-to-image",
+            "size": "1K"
+          },
+          "retailCny": 0.179296,
+          "retailTotalCny": 0.179296,
+          "unit": "image",
+          "nativeQuantity": 1
+        },
+        {
+          "id": "7cffccab262c7e46",
+          "params": {
+            "aspect_ratio": "1:1",
+            "count": 1,
+            "mode": "text-to-image",
+            "size": "2K"
+          },
+          "retailCny": 0.179296,
+          "retailTotalCny": 0.179296,
+          "unit": "image",
+          "nativeQuantity": 1
+        },
+        {
+          "id": "049ea0991d21bf4c",
+          "params": {
+            "aspect_ratio": "1:1",
+            "count": 1,
+            "mode": "text-to-image",
+            "size": "4K"
+          },
+          "retailCny": 0.179296,
+          "retailTotalCny": 0.179296,
+          "unit": "image",
+          "nativeQuantity": 1
+        }
+      ]
+    },
+    {
+      "id": "glm-5.2",
+      "type": "text",
+      "category": "text",
+      "display_name": "GLM-5.2",
+      "display_name_zh": "GLM-5.2",
+      "provider": "ZHI",
+      "description_zh": "智谱 GLM-5.2 旗舰，当前最强开源级模型之一，长程编码与 Agentic 任务接近顶级闭源模型，中文与工具调用尤为出色，原生 1M 上下文。",
+      "description": "智谱 GLM-5.2 旗舰，当前最强开源级模型之一，长程编码与 Agentic 任务接近顶级闭源模型，中文与工具调用尤为出色，原生 1M 上下文。",
+      "billing_mode": "token_metered",
+      "billing_unit": "token",
+      "param_schema": {
+        "max_tokens": {
+          "type": "enum",
+          "required": true,
+          "default": "4096",
+          "label": {
+            "zh": "最多输出 Token"
+          },
+          "enum": [
+            "1024",
+            "2048",
+            "4096",
+            "8192"
+          ],
+          "options": [
+            {
+              "value": "1024",
+              "label": "1024"
+            },
+            {
+              "value": "2048",
+              "label": "2048"
+            },
+            {
+              "value": "4096",
+              "label": "4096"
+            },
+            {
+              "value": "8192",
+              "label": "8192"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "chat",
+        "glm",
+        "zhipu",
+        "reasoning",
+        "coding"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "tokens",
+          "params": {},
+          "unit": "million_tokens",
+          "rates": {
+            "input": 6.6357,
+            "output": 23.2247
+          }
+        }
+      ]
+    },
+    {
+      "id": "glm-5.3",
+      "type": "text",
+      "category": "text",
+      "display_name": "GLM-5.3",
+      "display_name_zh": "GLM-5.3",
+      "provider": "ZHI",
+      "description_zh": "智谱 GLM-5.3 旗舰，GLM-5.2 的后继版本，长程编码、Agentic 任务与中文表达进一步提升，原生 1M 上下文、最大 128K 输出。",
+      "description": "智谱 GLM-5.3 旗舰，GLM-5.2 的后继版本，长程编码、Agentic 任务与中文表达进一步提升，原生 1M 上下文、最大 128K 输出。",
+      "billing_mode": "token_metered",
+      "billing_unit": "token",
+      "param_schema": {
+        "max_tokens": {
+          "type": "enum",
+          "required": true,
+          "default": "4096",
+          "label": {
+            "zh": "最多输出 Token"
+          },
+          "enum": [
+            "1024",
+            "2048",
+            "4096",
+            "8192"
+          ],
+          "options": [
+            {
+              "value": "1024",
+              "label": "1024"
+            },
+            {
+              "value": "2048",
+              "label": "2048"
+            },
+            {
+              "value": "4096",
+              "label": "4096"
+            },
+            {
+              "value": "8192",
+              "label": "8192"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "chat",
+        "glm",
+        "zhipu",
+        "reasoning",
+        "coding"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "tokens",
+          "params": {},
+          "unit": "million_tokens",
+          "rates": {
+            "input": 7.1293,
+            "output": 24.9525
+          }
+        }
+      ]
+    },
+    {
+      "id": "glm-5.3-flash",
+      "type": "text",
+      "category": "text",
+      "display_name": "GLM-5.3 Flash",
+      "display_name_zh": "GLM-5.3 Flash",
+      "provider": "ZHI",
+      "description_zh": "智谱 GLM-5.3 Flash，GLM-5.3 旗舰的高速轻量版，中文对话、代码补全与 Agent 工具调用的高性价比选择。",
+      "description": "智谱 GLM-5.3 Flash，GLM-5.3 旗舰的高速轻量版，中文对话、代码补全与 Agent 工具调用的高性价比选择。",
+      "billing_mode": "token_metered",
+      "billing_unit": "token",
+      "param_schema": {
+        "max_tokens": {
+          "type": "enum",
+          "required": true,
+          "default": "4096",
+          "label": {
+            "zh": "最多输出 Token"
+          },
+          "enum": [
+            "1024",
+            "2048",
+            "4096",
+            "8192"
+          ],
+          "options": [
+            {
+              "value": "1024",
+              "label": "1024"
+            },
+            {
+              "value": "2048",
+              "label": "2048"
+            },
+            {
+              "value": "4096",
+              "label": "4096"
+            },
+            {
+              "value": "8192",
+              "label": "8192"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "chat",
+        "glm",
+        "zhipu",
+        "flash"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "tokens",
+          "params": {},
+          "unit": "million_tokens",
+          "rates": {
+            "input": 0.4,
+            "output": 1.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "gpt-4o-mini-tts",
+      "type": "audio",
+      "category": "audio",
+      "display_name": "GT-4o Mini TTS",
+      "display_name_zh": "GT-4o Mini TTS",
+      "provider": "OPE",
+      "description_zh": "GT-4o mini 新一代文字转语音模型，支持用自然语言指令调节情感、口音与语速，价格约为标准 TTS 的 1/24，适合高频语音合成场景。",
+      "description": "GT-4o mini 新一代文字转语音模型，支持用自然语言指令调节情感、口音与语速，价格约为标准 TTS 的 1/24，适合高频语音合成场景。",
+      "billing_mode": "token_metered",
+      "billing_unit": "token",
+      "param_schema": {
+        "voice": {
+          "affects_l2": false,
+          "default": "alloy",
+          "description": "选择音色, GT 系列提供 6 种预置.",
+          "enum": [
+            "alloy",
+            "echo",
+            "fable",
+            "onyx",
+            "nova",
+            "shimmer"
+          ],
+          "label": {
+            "zh": "音色"
+          },
+          "options": [
+            {
+              "description": "中性平衡",
+              "is_default": true,
+              "label": "Alloy",
+              "value": "alloy"
+            },
+            {
+              "description": "男声",
+              "label": "Echo",
+              "value": "echo"
+            },
+            {
+              "description": "英伦男声",
+              "label": "Fable",
+              "value": "fable"
+            },
+            {
+              "description": "深沉男声",
+              "label": "Onyx",
+              "value": "onyx"
+            },
+            {
+              "description": "女声",
+              "label": "Nova",
+              "value": "nova"
+            },
+            {
+              "description": "女声 — 温柔",
+              "label": "Shimmer",
+              "value": "shimmer"
+            }
+          ],
+          "required": true,
+          "type": "enum",
+          "ui_widget": "dropdown"
+        },
+        "response_format": {
+          "affects_l2": false,
+          "default": "mp3",
+          "enum": [
+            "mp3",
+            "wav"
+          ],
+          "label": {
+            "zh": "响应格式"
+          },
+          "options": [
+            {
+              "description": "默认",
+              "is_default": true,
+              "label": "mp3",
+              "value": "mp3"
+            },
+            {
+              "description": "无压缩",
+              "label": "wav",
+              "value": "wav"
+            }
+          ],
+          "required": false,
+          "type": "enum",
+          "ui_widget": "dropdown"
+        },
+        "speed": {
+          "affects_l2": false,
+          "default": 1,
+          "description": "语速 0.25–4.0，默认 1.0",
+          "label": {
+            "zh": "语速"
+          },
+          "required": false,
+          "type": "number",
+          "ui_widget": "input",
+          "min": 0.25,
+          "max": 4,
+          "step": 0.05
+        },
+        "instructions": {
+          "affects_l2": false,
+          "description": "自然语言指令调情感 / 口音 / 语速 (gpt-4o-mini-tts 独有 feature, tts-1 不支持). 例: \"以法国口音兴奋朗读\" / \"低沉缓慢\" / \"愤怒咆哮\".",
+          "label": {
+            "zh": "风格指令"
+          },
+          "required": false,
+          "type": "string",
+          "ui_widget": "textarea",
+          "max_length": 2000
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "audio",
+        "tts",
+        "openai",
+        "gpt-4o"
+      ],
+      "max_prompt_chars": 2000,
+      "retail_offers": [
+        {
+          "id": "tokens",
+          "params": {},
+          "unit": "million_tokens",
+          "rates": {
+            "input": 3.4143,
+            "output": 39.9666
+          }
+        }
+      ]
+    },
+    {
+      "id": "gpt-5.3-codex",
+      "type": "text",
+      "category": "text",
+      "display_name": "GT-5.3 Codex",
+      "display_name_zh": "GT-5.3 Codex",
+      "provider": "OPE",
+      "description_zh": "面向工程的编程模型，擅长代码编写、调试、重构和全栈开发。",
+      "description": "面向工程的编程模型，擅长代码编写、调试、重构和全栈开发。",
+      "billing_mode": "token_metered",
+      "billing_unit": "token",
+      "param_schema": {
+        "max_tokens": {
+          "type": "enum",
+          "required": true,
+          "default": "4096",
+          "label": {
+            "zh": "最多输出 Token"
+          },
+          "enum": [
+            "1024",
+            "2048",
+            "4096",
+            "8192"
+          ],
+          "options": [
+            {
+              "value": "1024",
+              "label": "1024"
+            },
+            {
+              "value": "2048",
+              "label": "2048"
+            },
+            {
+              "value": "4096",
+              "label": "4096"
+            },
+            {
+              "value": "8192",
+              "label": "8192"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "chat",
+        "openai",
+        "codex",
+        "code",
+        "reasoning"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "tokens",
+          "params": {},
+          "unit": "million_tokens",
+          "rates": {
+            "input": 5.8285,
+            "output": 46.6277
+          }
+        }
+      ]
+    },
+    {
+      "id": "gpt-5.4",
+      "type": "text",
+      "category": "text",
+      "display_name": "GT-5.4",
+      "display_name_zh": "GT-5.4",
+      "provider": "OPE",
+      "description_zh": "GT 系列旗舰推理模型，专注于专业工作、深度分析和高质量文稿撰写。",
+      "description": "GT 系列旗舰推理模型，专注于专业工作、深度分析和高质量文稿撰写。",
+      "billing_mode": "token_metered",
+      "billing_unit": "token",
+      "param_schema": {
+        "max_tokens": {
+          "type": "enum",
+          "required": true,
+          "default": "4096",
+          "label": {
+            "zh": "最多输出 Token"
+          },
+          "enum": [
+            "1024",
+            "2048",
+            "4096",
+            "8192"
+          ],
+          "options": [
+            {
+              "value": "1024",
+              "label": "1024"
+            },
+            {
+              "value": "2048",
+              "label": "2048"
+            },
+            {
+              "value": "4096",
+              "label": "4096"
+            },
+            {
+              "value": "8192",
+              "label": "8192"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "chat",
+        "reasoning",
+        "openai"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "tokens",
+          "params": {},
+          "unit": "million_tokens",
+          "rates": {
+            "input": 8.3264,
+            "output": 49.9583
+          }
+        }
+      ]
+    },
+    {
+      "id": "gpt-5.4-mini",
+      "type": "text",
+      "category": "text",
+      "display_name": "GT-5.4 Mini",
+      "display_name_zh": "GT-5.4 Mini",
+      "provider": "OPE",
+      "description_zh": "低成本 GT-5.4 轻量版，适合快速通用对话、轻量分析与高频日常任务。",
+      "description": "低成本 GT-5.4 轻量版，适合快速通用对话、轻量分析与高频日常任务。",
+      "billing_mode": "token_metered",
+      "billing_unit": "token",
+      "param_schema": {
+        "max_tokens": {
+          "type": "enum",
+          "required": true,
+          "default": "4096",
+          "label": {
+            "zh": "最多输出 Token"
+          },
+          "enum": [
+            "1024",
+            "2048",
+            "4096",
+            "8192"
+          ],
+          "options": [
+            {
+              "value": "1024",
+              "label": "1024"
+            },
+            {
+              "value": "2048",
+              "label": "2048"
+            },
+            {
+              "value": "4096",
+              "label": "4096"
+            },
+            {
+              "value": "8192",
+              "label": "8192"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "chat",
+        "openai",
+        "mini"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "tokens",
+          "params": {},
+          "unit": "million_tokens",
+          "rates": {
+            "input": 2.498,
+            "output": 14.9875
+          }
+        }
+      ]
+    },
+    {
+      "id": "gpt-5.4-nano",
+      "type": "text",
+      "category": "text",
+      "display_name": "GT-5.4 Nano",
+      "display_name_zh": "GT-5.4 Nano",
+      "provider": "OPE",
+      "description_zh": "超轻量 GT-5.4 版本，响应极快、成本极低，适合高频低延迟的助手型交互。",
+      "description": "超轻量 GT-5.4 版本，响应极快、成本极低，适合高频低延迟的助手型交互。",
+      "billing_mode": "token_metered",
+      "billing_unit": "token",
+      "param_schema": {
+        "max_tokens": {
+          "type": "enum",
+          "required": true,
+          "default": "4096",
+          "label": {
+            "zh": "最多输出 Token"
+          },
+          "enum": [
+            "1024",
+            "2048",
+            "4096",
+            "8192"
+          ],
+          "options": [
+            {
+              "value": "1024",
+              "label": "1024"
+            },
+            {
+              "value": "2048",
+              "label": "2048"
+            },
+            {
+              "value": "4096",
+              "label": "4096"
+            },
+            {
+              "value": "8192",
+              "label": "8192"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "chat",
+        "openai",
+        "nano"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "tokens",
+          "params": {},
+          "unit": "million_tokens",
+          "rates": {
+            "input": 0.6662,
+            "output": 4.1632
+          }
+        }
+      ]
+    },
+    {
+      "id": "gpt-5.5",
+      "type": "text",
+      "category": "text",
+      "display_name": "GT-5.5",
+      "display_name_zh": "GT-5.5",
+      "provider": "OPE",
+      "description_zh": "GT 系列新一代旗舰对话模型，推理与写作能力全面升级，支持可调节的思考深度。",
+      "description": "GT 系列新一代旗舰对话模型，推理与写作能力全面升级，支持可调节的思考深度。",
+      "billing_mode": "token_metered",
+      "billing_unit": "token",
+      "param_schema": {
+        "max_tokens": {
+          "type": "enum",
+          "required": true,
+          "default": "4096",
+          "label": {
+            "zh": "最多输出 Token"
+          },
+          "enum": [
+            "1024",
+            "2048",
+            "4096",
+            "8192"
+          ],
+          "options": [
+            {
+              "value": "1024",
+              "label": "1024"
+            },
+            {
+              "value": "2048",
+              "label": "2048"
+            },
+            {
+              "value": "4096",
+              "label": "4096"
+            },
+            {
+              "value": "8192",
+              "label": "8192"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "chat",
+        "reasoning",
+        "openai"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "tokens",
+          "params": {},
+          "unit": "million_tokens",
+          "rates": {
+            "input": 16.6528,
+            "output": 99.9165
+          }
+        }
+      ]
+    },
+    {
+      "id": "gpt-5.6-luna",
+      "type": "text",
+      "category": "text",
+      "display_name": "GT-5.6 Luna",
+      "display_name_zh": "GT-5.6 Luna",
+      "provider": "OPE",
+      "description_zh": "GT-5.6 轻量版（Luna），极低成本、高速响应，适合高并发场景。",
+      "description": "GT-5.6 轻量版（Luna），极低成本、高速响应，适合高并发场景。",
+      "billing_mode": "token_metered",
+      "billing_unit": "token",
+      "param_schema": {
+        "max_tokens": {
+          "type": "enum",
+          "required": true,
+          "default": "4096",
+          "label": {
+            "zh": "最多输出 Token"
+          },
+          "enum": [
+            "1024",
+            "2048",
+            "4096",
+            "8192"
+          ],
+          "options": [
+            {
+              "value": "1024",
+              "label": "1024"
+            },
+            {
+              "value": "2048",
+              "label": "2048"
+            },
+            {
+              "value": "4096",
+              "label": "4096"
+            },
+            {
+              "value": "8192",
+              "label": "8192"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "chat",
+        "reasoning",
+        "openai"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "tokens",
+          "params": {},
+          "unit": "million_tokens",
+          "rates": {
+            "input": 0.6662,
+            "output": 3.9967
+          }
+        }
+      ]
+    },
+    {
+      "id": "gpt-5.6-sol",
+      "type": "text",
+      "category": "text",
+      "display_name": "GT-5.6 Sol",
+      "display_name_zh": "GT-5.6 Sol",
+      "provider": "OPE",
+      "description_zh": "GT 系列新一代旗舰对话模型（Sol 旗舰版），推理、编程与复杂任务性能最强。",
+      "description": "GT 系列新一代旗舰对话模型（Sol 旗舰版），推理、编程与复杂任务性能最强。",
+      "billing_mode": "token_metered",
+      "billing_unit": "token",
+      "param_schema": {
+        "max_tokens": {
+          "type": "enum",
+          "required": true,
+          "default": "4096",
+          "label": {
+            "zh": "最多输出 Token"
+          },
+          "enum": [
+            "1024",
+            "2048",
+            "4096",
+            "8192"
+          ],
+          "options": [
+            {
+              "value": "1024",
+              "label": "1024"
+            },
+            {
+              "value": "2048",
+              "label": "2048"
+            },
+            {
+              "value": "4096",
+              "label": "4096"
+            },
+            {
+              "value": "8192",
+              "label": "8192"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "chat",
+        "reasoning",
+        "openai"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "tokens",
+          "params": {},
+          "unit": "million_tokens",
+          "rates": {
+            "input": 13.3222,
+            "output": 66.611
+          }
+        }
+      ]
+    },
+    {
+      "id": "gpt-5.6-terra",
+      "type": "text",
+      "category": "text",
+      "display_name": "GT-5.6 Terra",
+      "display_name_zh": "GT-5.6 Terra",
+      "provider": "OPE",
+      "description_zh": "GT-5.6 均衡版（Terra），智能与成本兼顾，高性能低价，日常最常用。",
+      "description": "GT-5.6 均衡版（Terra），智能与成本兼顾，高性能低价，日常最常用。",
+      "billing_mode": "token_metered",
+      "billing_unit": "token",
+      "param_schema": {
+        "max_tokens": {
+          "type": "enum",
+          "required": true,
+          "default": "4096",
+          "label": {
+            "zh": "最多输出 Token"
+          },
+          "enum": [
+            "1024",
+            "2048",
+            "4096",
+            "8192"
+          ],
+          "options": [
+            {
+              "value": "1024",
+              "label": "1024"
+            },
+            {
+              "value": "2048",
+              "label": "2048"
+            },
+            {
+              "value": "4096",
+              "label": "4096"
+            },
+            {
+              "value": "8192",
+              "label": "8192"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "chat",
+        "reasoning",
+        "openai"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "tokens",
+          "params": {},
+          "unit": "million_tokens",
+          "rates": {
+            "input": 6.6611,
+            "output": 39.9666
+          }
+        }
+      ]
+    },
+    {
+      "id": "gpt-6-astra",
+      "type": "text",
+      "category": "text",
+      "display_name": "GT-6 Astra",
+      "display_name_zh": "GT-6 Astra",
+      "provider": "OPE",
+      "description_zh": "GT 6 首发旗舰（Astra），文本与视觉多模态推理，计算机操作、软件工程、深度研究与专业工作能力领先，可自主执行浏览网页、写测代码、产出文档表格演示等多步骤任务，1.05M 上下文。",
+      "description": "GT 6 首发旗舰（Astra），文本与视觉多模态推理，计算机操作、软件工程、深度研究与专业工作能力领先，可自主执行浏览网页、写测代码、产出文档表格演示等多步骤任务，1.05M 上下文。",
+      "billing_mode": "token_metered",
+      "billing_unit": "token",
+      "param_schema": {
+        "max_tokens": {
+          "type": "enum",
+          "required": true,
+          "default": "4096",
+          "label": {
+            "zh": "最多输出 Token"
+          },
+          "enum": [
+            "1024",
+            "2048",
+            "4096",
+            "8192"
+          ],
+          "options": [
+            {
+              "value": "1024",
+              "label": "1024"
+            },
+            {
+              "value": "2048",
+              "label": "2048"
+            },
+            {
+              "value": "4096",
+              "label": "4096"
+            },
+            {
+              "value": "8192",
+              "label": "8192"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "chat",
+        "reasoning",
+        "openai",
+        "long-context"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "tokens",
+          "params": {},
+          "unit": "million_tokens",
+          "rates": {
+            "input": 33.3055,
+            "output": 166.5275
+          }
+        }
+      ]
+    },
+    {
+      "id": "gpt-6-sol",
+      "type": "text",
+      "category": "text",
+      "display_name": "GT-6 Sol",
+      "display_name_zh": "GT-6 Sol",
+      "provider": "OPE",
+      "description_zh": "GT 6 系列中端主力（Sol），继承 Astra 的前沿能力，主打 Agent 与复杂编码，推理强度可调，105 万上下文，性价比突出，支持图片输入。",
+      "description": "GT 6 系列中端主力（Sol），继承 Astra 的前沿能力，主打 Agent 与复杂编码，推理强度可调，105 万上下文，性价比突出，支持图片输入。",
+      "billing_mode": "token_metered",
+      "billing_unit": "token",
+      "param_schema": {
+        "max_tokens": {
+          "type": "enum",
+          "required": true,
+          "default": "4096",
+          "label": {
+            "zh": "最多输出 Token"
+          },
+          "enum": [
+            "1024",
+            "2048",
+            "4096",
+            "8192"
+          ],
+          "options": [
+            {
+              "value": "1024",
+              "label": "1024"
+            },
+            {
+              "value": "2048",
+              "label": "2048"
+            },
+            {
+              "value": "4096",
+              "label": "4096"
+            },
+            {
+              "value": "8192",
+              "label": "8192"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "chat",
+        "reasoning",
+        "openai",
+        "long-context"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "tokens",
+          "params": {},
+          "unit": "million_tokens",
+          "rates": {
+            "input": 6.6611,
+            "output": 33.3055
+          }
+        }
+      ]
+    },
+    {
+      "id": "gpt-6.1-sol",
+      "type": "text",
+      "category": "text",
+      "display_name": "GT-6.1 Sol",
+      "display_name_zh": "GT-6.1 Sol",
+      "provider": "OPE",
+      "description_zh": "GT 6 Sol 升级版推理模型，智能体编程、计算机操作与专业复杂任务能力贴近旗舰 Astra，推理强度可调，支持图片输入。",
+      "description": "GT 6 Sol 升级版推理模型，智能体编程、计算机操作与专业复杂任务能力贴近旗舰 Astra，推理强度可调，支持图片输入。",
+      "billing_mode": "token_metered",
+      "billing_unit": "token",
+      "param_schema": {
+        "max_tokens": {
+          "type": "enum",
+          "required": true,
+          "default": "4096",
+          "label": {
+            "zh": "最多输出 Token"
+          },
+          "enum": [
+            "1024",
+            "2048",
+            "4096",
+            "8192"
+          ],
+          "options": [
+            {
+              "value": "1024",
+              "label": "1024"
+            },
+            {
+              "value": "2048",
+              "label": "2048"
+            },
+            {
+              "value": "4096",
+              "label": "4096"
+            },
+            {
+              "value": "8192",
+              "label": "8192"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "chat",
+        "reasoning",
+        "openai",
+        "long-context"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "tokens",
+          "params": {},
+          "unit": "million_tokens",
+          "rates": {
+            "input": 6.6611,
+            "output": 33.3055
+          }
+        }
+      ]
+    },
+    {
+      "id": "grok-4.5",
+      "type": "text",
+      "category": "text",
+      "display_name": "GK-4.5",
+      "display_name_zh": "GK-4.5",
+      "provider": "XAI",
+      "description_zh": "GK-4.5 旗舰，Opus 级能力但 token 效率大幅领先（同任务 token 消耗约为竞品 1/4），工具调用与 Agentic 自动化表现顶尖，性价比突出。",
+      "description": "GK-4.5 旗舰，Opus 级能力但 token 效率大幅领先（同任务 token 消耗约为竞品 1/4），工具调用与 Agentic 自动化表现顶尖，性价比突出。",
+      "billing_mode": "token_metered",
+      "billing_unit": "token",
+      "param_schema": {
+        "max_tokens": {
+          "type": "enum",
+          "required": true,
+          "default": "4096",
+          "label": {
+            "zh": "最多输出 Token"
+          },
+          "enum": [
+            "1024",
+            "2048",
+            "4096",
+            "8192"
+          ],
+          "options": [
+            {
+              "value": "1024",
+              "label": "1024"
+            },
+            {
+              "value": "2048",
+              "label": "2048"
+            },
+            {
+              "value": "4096",
+              "label": "4096"
+            },
+            {
+              "value": "8192",
+              "label": "8192"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "chat",
+        "grok",
+        "xai",
+        "reasoning",
+        "agentic"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "tokens",
+          "params": {},
+          "unit": "million_tokens",
+          "rates": {
+            "input": 6.6611,
+            "output": 19.9833
+          }
+        }
+      ]
+    },
+    {
+      "id": "grok-4.6",
+      "type": "text",
+      "category": "text",
+      "display_name": "GK-4.6",
+      "display_name_zh": "GK-4.6",
+      "provider": "XAI",
+      "description_zh": "GK-4.6 旗舰，在 4.5 的 token 效率优势上继续迭代，工具调用与 Agentic 自动化表现顶尖。",
+      "description": "GK-4.6 旗舰，在 4.5 的 token 效率优势上继续迭代，工具调用与 Agentic 自动化表现顶尖。",
+      "billing_mode": "token_metered",
+      "billing_unit": "token",
+      "param_schema": {
+        "max_tokens": {
+          "type": "enum",
+          "required": true,
+          "default": "4096",
+          "label": {
+            "zh": "最多输出 Token"
+          },
+          "enum": [
+            "1024",
+            "2048",
+            "4096",
+            "8192"
+          ],
+          "options": [
+            {
+              "value": "1024",
+              "label": "1024"
+            },
+            {
+              "value": "2048",
+              "label": "2048"
+            },
+            {
+              "value": "4096",
+              "label": "4096"
+            },
+            {
+              "value": "8192",
+              "label": "8192"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "chat",
+        "grok",
+        "xai",
+        "reasoning",
+        "agentic"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "tokens",
+          "params": {},
+          "unit": "million_tokens",
+          "rates": {
+            "input": 6.6611,
+            "output": 19.9833
+          }
+        }
+      ]
+    },
+    {
+      "id": "grok-4.7",
+      "type": "text",
+      "category": "text",
+      "display_name": "GK-4.7",
+      "display_name_zh": "GK-4.7",
+      "provider": "XAI",
+      "description_zh": "GK-4.7 推理模型，面向编码、智能体任务与知识工作，支持图片输入、函数调用与结构化输出，500K 上下文。",
+      "description": "GK-4.7 推理模型，面向编码、智能体任务与知识工作，支持图片输入、函数调用与结构化输出，500K 上下文。",
+      "billing_mode": "token_metered",
+      "billing_unit": "token",
+      "param_schema": {
+        "max_tokens": {
+          "type": "enum",
+          "required": true,
+          "default": "4096",
+          "label": {
+            "zh": "最多输出 Token"
+          },
+          "enum": [
+            "1024",
+            "2048",
+            "4096",
+            "8192"
+          ],
+          "options": [
+            {
+              "value": "1024",
+              "label": "1024"
+            },
+            {
+              "value": "2048",
+              "label": "2048"
+            },
+            {
+              "value": "4096",
+              "label": "4096"
+            },
+            {
+              "value": "8192",
+              "label": "8192"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "chat",
+        "grok",
+        "xai",
+        "reasoning",
+        "agentic"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "tokens",
+          "params": {},
+          "unit": "million_tokens",
+          "rates": {
+            "input": 6.6611,
+            "output": 19.9833
+          }
+        }
+      ]
+    },
+    {
+      "id": "grok-imagine-1-5-7tu-special",
+      "type": "video",
+      "category": "video",
+      "display_name": "GK Imagine 1.5 Pro",
+      "display_name_zh": "GK Imagine 1.5 Pro",
+      "provider": "XAI",
+      "description_zh": "最多 14 图参考 · 全网最低价 · 无限并发。文生图生都支持，可选时长、清晰度和画面比例随所选渠道和参数变化，成片自带音轨。",
+      "description": "最多 14 图参考 · 全网最低价 · 无限并发。文生图生都支持，可选时长、清晰度和画面比例随所选渠道和参数变化，成片自带音轨。",
+      "billing_mode": "fixed_amount",
+      "billing_unit": "second",
+      "param_schema": {
+        "retail_spec": {
+          "type": "enum",
+          "required": true,
+          "default": "ca70bc25c56f6312",
+          "label": {
+            "zh": "生成规格"
+          },
+          "enum": [
+            "ca70bc25c56f6312",
+            "f0d5591a270549b2",
+            "ac22b4d69d54d0bd",
+            "30bd54c92c0ad716"
+          ],
+          "options": [
+            {
+              "value": "ca70bc25c56f6312",
+              "label": "480p · 5秒"
+            },
+            {
+              "value": "f0d5591a270549b2",
+              "label": "480p · 10秒"
+            },
+            {
+              "value": "ac22b4d69d54d0bd",
+              "label": "720p · 5秒"
+            },
+            {
+              "value": "30bd54c92c0ad716",
+              "label": "720p · 10秒"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "video",
+        "grok",
+        "7图参考",
+        "全网最低价",
+        "无限并发"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "ca70bc25c56f6312",
+          "params": {
+            "aspect_ratio": "16:9",
+            "count": 1,
+            "duration": "5",
+            "mode": "text-to-video",
+            "resolution": "480p"
+          },
+          "retailCny": 0.1728,
+          "retailTotalCny": 0.864,
+          "unit": "second",
+          "nativeQuantity": 5
+        },
+        {
+          "id": "f0d5591a270549b2",
+          "params": {
+            "aspect_ratio": "16:9",
+            "count": 1,
+            "duration": "10",
+            "mode": "text-to-video",
+            "resolution": "480p"
+          },
+          "retailCny": 0.1728,
+          "retailTotalCny": 1.728,
+          "unit": "second",
+          "nativeQuantity": 10
+        },
+        {
+          "id": "ac22b4d69d54d0bd",
+          "params": {
+            "aspect_ratio": "16:9",
+            "count": 1,
+            "duration": "5",
+            "mode": "text-to-video",
+            "resolution": "720p"
+          },
+          "retailCny": 0.2092,
+          "retailTotalCny": 1.046,
+          "unit": "second",
+          "nativeQuantity": 5
+        },
+        {
+          "id": "30bd54c92c0ad716",
+          "params": {
+            "aspect_ratio": "16:9",
+            "count": 1,
+            "duration": "10",
+            "mode": "text-to-video",
+            "resolution": "720p"
+          },
+          "retailCny": 0.15460000000000002,
+          "retailTotalCny": 1.546,
+          "unit": "second",
+          "nativeQuantity": 10
+        }
+      ]
+    },
+    {
+      "id": "grok-imagine-1.5",
+      "type": "video",
+      "category": "video",
+      "display_name": "GK Imagine 1.5",
+      "display_name_zh": "GK Imagine 1.5",
+      "provider": "XAI",
+      "description_zh": "GK 系列全新 GK Imagine 1.5 视频模型，支持图生/文生视频。可选时长、清晰度、画面比例和参考图数量随所选渠道和参数变化，快速生成。",
+      "description": "GK 系列全新 GK Imagine 1.5 视频模型，支持图生/文生视频。可选时长、清晰度、画面比例和参考图数量随所选渠道和参数变化，快速生成。",
+      "billing_mode": "fixed_amount",
+      "billing_unit": "second",
+      "param_schema": {
+        "retail_spec": {
+          "type": "enum",
+          "required": true,
+          "default": "d92f9ccab34b3016",
+          "label": {
+            "zh": "生成规格"
+          },
+          "enum": [
+            "d92f9ccab34b3016",
+            "f0d5591a270549b2",
+            "30bd54c92c0ad716"
+          ],
+          "options": [
+            {
+              "value": "d92f9ccab34b3016",
+              "label": "1080p · 10秒"
+            },
+            {
+              "value": "f0d5591a270549b2",
+              "label": "480p · 10秒"
+            },
+            {
+              "value": "30bd54c92c0ad716",
+              "label": "720p · 10秒"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "video",
+        "grok",
+        "imagine",
+        "i2v"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "d92f9ccab34b3016",
+          "params": {
+            "aspect_ratio": "16:9",
+            "count": 1,
+            "duration": "10",
+            "mode": "text-to-video",
+            "resolution": "1080p"
+          },
+          "retailCny": 0.2638,
+          "retailTotalCny": 2.638,
+          "unit": "second",
+          "nativeQuantity": 10
+        },
+        {
+          "id": "f0d5591a270549b2",
+          "params": {
+            "aspect_ratio": "16:9",
+            "count": 1,
+            "duration": "10",
+            "mode": "text-to-video",
+            "resolution": "480p"
+          },
+          "retailCny": 0.1728,
+          "retailTotalCny": 1.728,
+          "unit": "second",
+          "nativeQuantity": 10
+        },
+        {
+          "id": "30bd54c92c0ad716",
+          "params": {
+            "aspect_ratio": "16:9",
+            "count": 1,
+            "duration": "10",
+            "mode": "text-to-video",
+            "resolution": "720p"
+          },
+          "retailCny": 0.15460000000000002,
+          "retailTotalCny": 1.546,
+          "unit": "second",
+          "nativeQuantity": 10
+        }
+      ]
+    },
+    {
+      "id": "grok-imagine-image",
+      "type": "image",
+      "category": "image",
+      "display_name": "GK Imagine 1.0 Image",
+      "display_name_zh": "GK Imagine 1.0 图像",
+      "provider": "XAI",
+      "description_zh": "GK Imagine 1.0 图像模型，快速生成与编辑高质量创意图像。",
+      "description": "GK Imagine 1.0 图像模型，快速生成与编辑高质量创意图像。",
+      "billing_mode": "fixed_amount",
+      "billing_unit": "image",
+      "param_schema": {
+        "retail_spec": {
+          "type": "enum",
+          "required": true,
+          "default": "b1d163f04add7327",
+          "label": {
+            "zh": "生成规格"
+          },
+          "enum": [
+            "b1d163f04add7327"
+          ],
+          "options": [
+            {
+              "value": "b1d163f04add7327",
+              "label": "1:1"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "image"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "b1d163f04add7327",
+          "params": {
+            "count": 1,
+            "mode": "text-to-image",
+            "size": "1:1"
+          },
+          "retailCny": 0.114868,
+          "retailTotalCny": 0.114868,
+          "unit": "image",
+          "nativeQuantity": 1
+        }
+      ]
+    },
+    {
+      "id": "grok-imagine-image-2.0",
+      "type": "image",
+      "category": "image",
+      "display_name": "GK Imagine 2.0 图像",
+      "display_name_zh": "GK Imagine 2.0 图像",
+      "provider": "XAI",
+      "description_zh": "GK Imagine 2.0 生图：新一代画质与语义理解，支持文字生图、单图编辑与多图融合（最多 5 张参考图）。支持 1:1 / 16:9 / 9:16 / 3:2 / 2:3 / 4:3 / 3:4 多种画幅，出图快，按张计费。",
+      "description": "GK Imagine 2.0 生图：新一代画质与语义理解，支持文字生图、单图编辑与多图融合（最多 5 张参考图）。支持 1:1 / 16:9 / 9:16 / 3:2 / 2:3 / 4:3 / 3:4 多种画幅，出图快，按张计费。",
+      "billing_mode": "fixed_amount",
+      "billing_unit": "image",
+      "param_schema": {
+        "retail_spec": {
+          "type": "enum",
+          "required": true,
+          "default": "b1d163f04add7327",
+          "label": {
+            "zh": "生成规格"
+          },
+          "enum": [
+            "b1d163f04add7327"
+          ],
+          "options": [
+            {
+              "value": "b1d163f04add7327",
+              "label": "1:1"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "image",
+        "xai",
+        "grok"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "b1d163f04add7327",
+          "params": {
+            "count": 1,
+            "mode": "text-to-image",
+            "size": "1:1"
+          },
+          "retailCny": 0.144604,
+          "retailTotalCny": 0.144604,
+          "unit": "image",
+          "nativeQuantity": 1
+        }
+      ]
+    },
+    {
+      "id": "grok-imagine-video",
+      "type": "video",
+      "category": "video",
+      "display_name": "GK Imagine 1.0",
+      "display_name_zh": "GK Imagine 1.0",
+      "provider": "XAI",
+      "description_zh": "GK Imagine 1.0 视频模型，支持灵活画幅与多档画质，快速生成动态视频。",
+      "description": "GK Imagine 1.0 视频模型，支持灵活画幅与多档画质，快速生成动态视频。",
+      "billing_mode": "fixed_amount",
+      "billing_unit": "second",
+      "param_schema": {
+        "retail_spec": {
+          "type": "enum",
+          "required": true,
+          "default": "ca70bc25c56f6312",
+          "label": {
+            "zh": "生成规格"
+          },
+          "enum": [
+            "ca70bc25c56f6312",
+            "f0d5591a270549b2",
+            "ac22b4d69d54d0bd",
+            "30bd54c92c0ad716"
+          ],
+          "options": [
+            {
+              "value": "ca70bc25c56f6312",
+              "label": "480p · 5秒"
+            },
+            {
+              "value": "f0d5591a270549b2",
+              "label": "480p · 10秒"
+            },
+            {
+              "value": "ac22b4d69d54d0bd",
+              "label": "720p · 5秒"
+            },
+            {
+              "value": "30bd54c92c0ad716",
+              "label": "720p · 10秒"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "video"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "ca70bc25c56f6312",
+          "params": {
+            "aspect_ratio": "16:9",
+            "count": 1,
+            "duration": "5",
+            "mode": "text-to-video",
+            "resolution": "480p"
+          },
+          "retailCny": 0.14550000000000002,
+          "retailTotalCny": 0.7275,
+          "unit": "second",
+          "nativeQuantity": 5
+        },
+        {
+          "id": "f0d5591a270549b2",
+          "params": {
+            "aspect_ratio": "16:9",
+            "count": 1,
+            "duration": "10",
+            "mode": "text-to-video",
+            "resolution": "480p"
+          },
+          "retailCny": 0.14550000000000002,
+          "retailTotalCny": 1.455,
+          "unit": "second",
+          "nativeQuantity": 10
+        },
+        {
+          "id": "ac22b4d69d54d0bd",
+          "params": {
+            "aspect_ratio": "16:9",
+            "count": 1,
+            "duration": "5",
+            "mode": "text-to-video",
+            "resolution": "720p"
+          },
+          "retailCny": 0.1637,
+          "retailTotalCny": 0.8185,
+          "unit": "second",
+          "nativeQuantity": 5
+        },
+        {
+          "id": "30bd54c92c0ad716",
+          "params": {
+            "aspect_ratio": "16:9",
+            "count": 1,
+            "duration": "10",
+            "mode": "text-to-video",
+            "resolution": "720p"
+          },
+          "retailCny": 0.1637,
+          "retailTotalCny": 1.637,
+          "unit": "second",
+          "nativeQuantity": 10
+        }
+      ]
+    },
+    {
+      "id": "grok-imagine-video-special",
+      "type": "video",
+      "category": "video",
+      "display_name": "GK-1.0 多图 · 特价",
+      "display_name_zh": "GK-1.0 多图 · 特价",
+      "provider": "XAI",
+      "description_zh": "10 秒多图档：最多 7 张参考图锁人物与场景，按次一口价。也支持纯文生与单图首帧。720P 高清，横竖屏任选，成片自带音轨。想要 15 秒单图请选 GK-1.5 图生特价。特价版稳定性一般，可能出现等待时间较长或上游拥挤报错，请耐心使用；如需稳定办公请选择官方直连。",
+      "description": "10 秒多图档：最多 7 张参考图锁人物与场景，按次一口价。也支持纯文生与单图首帧。720P 高清，横竖屏任选，成片自带音轨。想要 15 秒单图请选 GK-1.5 图生特价。特价版稳定性一般，可能出现等待时间较长或上游拥挤报错，请耐心使用；如需稳定办公请选择官方直连。",
+      "billing_mode": "fixed_amount",
+      "billing_unit": "second",
+      "param_schema": {
+        "retail_spec": {
+          "type": "enum",
+          "required": true,
+          "default": "30bd54c92c0ad716",
+          "label": {
+            "zh": "生成规格"
+          },
+          "enum": [
+            "30bd54c92c0ad716"
+          ],
+          "options": [
+            {
+              "value": "30bd54c92c0ad716",
+              "label": "720p · 10秒"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "video",
+        "grok",
+        "特价",
+        "按次",
+        "10秒",
+        "多图"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "30bd54c92c0ad716",
+          "params": {
+            "aspect_ratio": "16:9",
+            "count": 1,
+            "duration": "10",
+            "mode": "text-to-video",
+            "resolution": "720p"
+          },
+          "retailCny": 0.191,
+          "retailTotalCny": 1.91,
+          "unit": "second",
+          "nativeQuantity": 10
+        }
+      ]
+    },
+    {
+      "id": "kling-image-o3",
+      "type": "image",
+      "category": "image",
+      "display_name": "Kling Image O3",
+      "display_name_zh": "可灵图片 O3",
+      "provider": "KUA",
+      "description_zh": "快手可灵图片 O3，中文文字排版与参考图还原俱佳，支持文生图与多图参考融合，可出 1K/2K/4K 三档。",
+      "description": "快手可灵图片 O3，中文文字排版与参考图还原俱佳，支持文生图与多图参考融合，可出 1K/2K/4K 三档。",
+      "billing_mode": "fixed_amount",
+      "billing_unit": "image",
+      "param_schema": {
+        "retail_spec": {
+          "type": "enum",
+          "required": true,
+          "default": "ed67fe2877e5345e",
+          "label": {
+            "zh": "生成规格"
+          },
+          "enum": [
+            "ed67fe2877e5345e",
+            "7cffccab262c7e46",
+            "049ea0991d21bf4c"
+          ],
+          "options": [
+            {
+              "value": "ed67fe2877e5345e",
+              "label": "1K"
+            },
+            {
+              "value": "7cffccab262c7e46",
+              "label": "2K"
+            },
+            {
+              "value": "049ea0991d21bf4c",
+              "label": "4K"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "image",
+        "kling",
+        "kuaishou",
+        "chinese-text"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "ed67fe2877e5345e",
+          "params": {
+            "aspect_ratio": "1:1",
+            "count": 1,
+            "mode": "text-to-image",
+            "size": "1K"
+          },
+          "retailCny": 0.1826,
+          "retailTotalCny": 0.1826,
+          "unit": "image",
+          "nativeQuantity": 1
+        },
+        {
+          "id": "7cffccab262c7e46",
+          "params": {
+            "aspect_ratio": "1:1",
+            "count": 1,
+            "mode": "text-to-image",
+            "size": "2K"
+          },
+          "retailCny": 0.1826,
+          "retailTotalCny": 0.1826,
+          "unit": "image",
+          "nativeQuantity": 1
+        },
+        {
+          "id": "049ea0991d21bf4c",
+          "params": {
+            "aspect_ratio": "1:1",
+            "count": 1,
+            "mode": "text-to-image",
+            "size": "4K"
+          },
+          "retailCny": 0.1826,
+          "retailTotalCny": 0.1826,
+          "unit": "image",
+          "nativeQuantity": 1
+        }
+      ]
+    },
+    {
+      "id": "kling-v4",
+      "type": "video",
+      "category": "video",
+      "display_name": "Kling 4.0",
+      "display_name_zh": "可灵 4.0",
+      "provider": "KUA",
+      "description_zh": "快手可灵 4.0 旗舰视频模型，3.0 Omni 的多模态参考并入主模型：支持纯文生视频，或上传最多 10 张参考图片（人物 / 物品 / 场景）融合生成，部分线路支持参考视频（动作 / 运镜参考）与参考音频（指定说话人音色，台词写在提示词里）；成片通常自带音轨，带参考视频时可能无声。原生 720P（部分线路支持 1080P），时长 3-30 秒，多种画面比例可选。按秒计费，实际价格以下单时的估价为准。",
+      "description": "快手可灵 4.0 旗舰视频模型，3.0 Omni 的多模态参考并入主模型：支持纯文生视频，或上传最多 10 张参考图片（人物 / 物品 / 场景）融合生成，部分线路支持参考视频（动作 / 运镜参考）与参考音频（指定说话人音色，台词写在提示词里）；成片通常自带音轨，带参考视频时可能无声。原生 720P（部分线路支持 1080P），时长 3-30 秒，多种画面比例可选。按秒计费，实际价格以下单时的估价为准。",
+      "billing_mode": "fixed_amount",
+      "billing_unit": "second",
+      "param_schema": {
+        "retail_spec": {
+          "type": "enum",
+          "required": true,
+          "default": "0c6e4bccc4849f99",
+          "label": {
+            "zh": "生成规格"
+          },
+          "enum": [
+            "0c6e4bccc4849f99",
+            "d92f9ccab34b3016",
+            "ac22b4d69d54d0bd",
+            "30bd54c92c0ad716"
+          ],
+          "options": [
+            {
+              "value": "0c6e4bccc4849f99",
+              "label": "1080p · 5秒"
+            },
+            {
+              "value": "d92f9ccab34b3016",
+              "label": "1080p · 10秒"
+            },
+            {
+              "value": "ac22b4d69d54d0bd",
+              "label": "720p · 5秒"
+            },
+            {
+              "value": "30bd54c92c0ad716",
+              "label": "720p · 10秒"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "video",
+        "kuaishou",
+        "kling",
+        "旗舰"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "0c6e4bccc4849f99",
+          "params": {
+            "aspect_ratio": "16:9",
+            "count": 1,
+            "duration": "5",
+            "mode": "text-to-video",
+            "resolution": "1080p"
+          },
+          "retailCny": 1.1556,
+          "retailTotalCny": 5.778,
+          "unit": "second",
+          "nativeQuantity": 5
+        },
+        {
+          "id": "d92f9ccab34b3016",
+          "params": {
+            "aspect_ratio": "16:9",
+            "count": 1,
+            "duration": "10",
+            "mode": "text-to-video",
+            "resolution": "1080p"
+          },
+          "retailCny": 1.1556,
+          "retailTotalCny": 11.556,
+          "unit": "second",
+          "nativeQuantity": 10
+        },
+        {
+          "id": "ac22b4d69d54d0bd",
+          "params": {
+            "aspect_ratio": "16:9",
+            "count": 1,
+            "duration": "5",
+            "mode": "text-to-video",
+            "resolution": "720p"
+          },
+          "retailCny": 0.828,
+          "retailTotalCny": 4.14,
+          "unit": "second",
+          "nativeQuantity": 5
+        },
+        {
+          "id": "30bd54c92c0ad716",
+          "params": {
+            "aspect_ratio": "16:9",
+            "count": 1,
+            "duration": "10",
+            "mode": "text-to-video",
+            "resolution": "720p"
+          },
+          "retailCny": 0.828,
+          "retailTotalCny": 8.28,
+          "unit": "second",
+          "nativeQuantity": 10
+        }
+      ]
+    },
+    {
+      "id": "minimax-h3",
+      "type": "video",
+      "category": "video",
+      "display_name": "MiniMax H3",
+      "display_name_zh": "MiniMax H3",
+      "provider": "MMX",
+      "description_zh": "MMX H3 视频模型，2K 超清输出并自带原生音频，支持文生视频、首帧/首尾帧控制，以及参考图+参考视频+参考音频的多模态参考生成，4~15 秒任意时长。",
+      "description": "MMX H3 视频模型，2K 超清输出并自带原生音频，支持文生视频、首帧/首尾帧控制，以及参考图+参考视频+参考音频的多模态参考生成，4~15 秒任意时长。",
+      "billing_mode": "fixed_amount",
+      "billing_unit": "second",
+      "param_schema": {
+        "retail_spec": {
+          "type": "enum",
+          "required": true,
+          "default": "1217d4bc428e6205",
+          "label": {
+            "zh": "生成规格"
+          },
+          "enum": [
+            "1217d4bc428e6205",
+            "b04e0fd58eb07739",
+            "c58d68368b3b4616",
+            "6e7036b0661be4c6"
+          ],
+          "options": [
+            {
+              "value": "1217d4bc428e6205",
+              "label": "2k · 5秒"
+            },
+            {
+              "value": "b04e0fd58eb07739",
+              "label": "2k · 10秒"
+            },
+            {
+              "value": "c58d68368b3b4616",
+              "label": "768p · 5秒"
+            },
+            {
+              "value": "6e7036b0661be4c6",
+              "label": "768p · 10秒"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "video"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "1217d4bc428e6205",
+          "params": {
+            "aspect_ratio": "16:9",
+            "count": 1,
+            "duration": "5",
+            "mode": "text-to-video",
+            "resolution": "2k"
+          },
+          "retailCny": 0.4452264,
+          "retailTotalCny": 2.226132,
+          "unit": "second",
+          "nativeQuantity": 5
+        },
+        {
+          "id": "b04e0fd58eb07739",
+          "params": {
+            "aspect_ratio": "16:9",
+            "count": 1,
+            "duration": "10",
+            "mode": "text-to-video",
+            "resolution": "2k"
+          },
+          "retailCny": 0.4087183,
+          "retailTotalCny": 4.087183,
+          "unit": "second",
+          "nativeQuantity": 10
+        },
+        {
+          "id": "c58d68368b3b4616",
+          "params": {
+            "aspect_ratio": "16:9",
+            "count": 1,
+            "duration": "5",
+            "mode": "text-to-video",
+            "resolution": "768p"
+          },
+          "retailCny": 0.1819,
+          "retailTotalCny": 0.9095,
+          "unit": "second",
+          "nativeQuantity": 5
+        },
+        {
+          "id": "6e7036b0661be4c6",
+          "params": {
+            "aspect_ratio": "16:9",
+            "count": 1,
+            "duration": "10",
+            "mode": "text-to-video",
+            "resolution": "768p"
+          },
+          "retailCny": 0.1819,
+          "retailTotalCny": 1.819,
+          "unit": "second",
+          "nativeQuantity": 10
+        }
+      ]
+    },
+    {
+      "id": "minimax-m3",
+      "type": "text",
+      "category": "text",
+      "display_name": "MiniMax-M3",
+      "display_name_zh": "MiniMax-M3",
+      "provider": "MMX",
+      "description_zh": "MMX-M3 旗舰，首个同时具备前沿编码能力、1M 上下文与原生多模态的开放权重模型，可在单次会话中容纳完整代码库并执行工具调用。",
+      "description": "MMX-M3 旗舰，首个同时具备前沿编码能力、1M 上下文与原生多模态的开放权重模型，可在单次会话中容纳完整代码库并执行工具调用。",
+      "billing_mode": "token_metered",
+      "billing_unit": "token",
+      "param_schema": {
+        "max_tokens": {
+          "type": "enum",
+          "required": true,
+          "default": "4096",
+          "label": {
+            "zh": "最多输出 Token"
+          },
+          "enum": [
+            "1024",
+            "2048",
+            "4096",
+            "8192"
+          ],
+          "options": [
+            {
+              "value": "1024",
+              "label": "1024"
+            },
+            {
+              "value": "2048",
+              "label": "2048"
+            },
+            {
+              "value": "4096",
+              "label": "4096"
+            },
+            {
+              "value": "8192",
+              "label": "8192"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "chat",
+        "reasoning",
+        "coding",
+        "vision"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "tokens",
+          "params": {},
+          "unit": "million_tokens",
+          "rates": {
+            "input": 1.9568,
+            "output": 7.8272
+          }
+        }
+      ]
+    },
+    {
+      "id": "omni-flash-1-1",
+      "type": "video",
+      "category": "video",
+      "display_name": "Omni Flash 1.1",
+      "display_name_zh": "Omni Flash 1.1",
+      "provider": "GOO",
+      "description_zh": "GM Omni Flash 1.1（厂商 2026-08 换代版，官方模型名 gemini-omni-1.1-flash）：文生 / 首帧图生 / 首尾帧过渡 / 多图参考融合（最多 7 张），固定 10 秒，720P / 1080P 可选，横竖屏可选，成片自带同步音频。",
+      "description": "GM Omni Flash 1.1（厂商 2026-08 换代版，官方模型名 gemini-omni-1.1-flash）：文生 / 首帧图生 / 首尾帧过渡 / 多图参考融合（最多 7 张），固定 10 秒，720P / 1080P 可选，横竖屏可选，成片自带同步音频。",
+      "billing_mode": "fixed_amount",
+      "billing_unit": "second",
+      "param_schema": {
+        "retail_spec": {
+          "type": "enum",
+          "required": true,
+          "default": "d92f9ccab34b3016",
+          "label": {
+            "zh": "生成规格"
+          },
+          "enum": [
+            "d92f9ccab34b3016",
+            "30bd54c92c0ad716"
+          ],
+          "options": [
+            {
+              "value": "d92f9ccab34b3016",
+              "label": "1080p · 10秒"
+            },
+            {
+              "value": "30bd54c92c0ad716",
+              "label": "720p · 10秒"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "video",
+        "omni",
+        "gemini"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "d92f9ccab34b3016",
+          "params": {
+            "aspect_ratio": "16:9",
+            "count": 1,
+            "duration": "10",
+            "mode": "text-to-video",
+            "resolution": "1080p"
+          },
+          "retailCny": 0.20373999999999998,
+          "retailTotalCny": 2.0374,
+          "unit": "second",
+          "nativeQuantity": 10
+        },
+        {
+          "id": "30bd54c92c0ad716",
+          "params": {
+            "aspect_ratio": "16:9",
+            "count": 1,
+            "duration": "10",
+            "mode": "text-to-video",
+            "resolution": "720p"
+          },
+          "retailCny": 0.19282,
+          "retailTotalCny": 1.9282,
+          "unit": "second",
+          "nativeQuantity": 10
+        }
+      ]
+    },
+    {
+      "id": "qwen3.6-plus",
+      "type": "text",
+      "category": "text",
+      "display_name": "Qwen3.6-Plus",
+      "display_name_zh": "通义千问 3.6 Plus",
+      "provider": "ALI",
+      "description_zh": "通义千问 Qwen3.6-Plus，原生视觉语言 Plus 模型，编程与智能体能力强，支持读图、工具调用与深度思考开关，1M 上下文。",
+      "description": "通义千问 Qwen3.6-Plus，原生视觉语言 Plus 模型，编程与智能体能力强，支持读图、工具调用与深度思考开关，1M 上下文。",
+      "billing_mode": "token_metered",
+      "billing_unit": "token",
+      "param_schema": {
+        "max_tokens": {
+          "type": "enum",
+          "required": true,
+          "default": "4096",
+          "label": {
+            "zh": "最多输出 Token"
+          },
+          "enum": [
+            "1024",
+            "2048",
+            "4096",
+            "8192"
+          ],
+          "options": [
+            {
+              "value": "1024",
+              "label": "1024"
+            },
+            {
+              "value": "2048",
+              "label": "2048"
+            },
+            {
+              "value": "4096",
+              "label": "4096"
+            },
+            {
+              "value": "8192",
+              "label": "8192"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "chat",
+        "qwen",
+        "alibaba",
+        "reasoning",
+        "vision"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "tokens",
+          "params": {},
+          "unit": "million_tokens",
+          "rates": {
+            "input": 1.889,
+            "output": 11.334
+          }
+        }
+      ]
+    },
+    {
+      "id": "qwen3.7-max",
+      "type": "text",
+      "category": "text",
+      "display_name": "Qwen3.7-Max",
+      "display_name_zh": "通义千问 3.7 Max",
+      "provider": "ALI",
+      "description_zh": "通义千问 Qwen3.7-Max，Qwen3.7 系列规模最大的旗舰模型，编程、办公与长周期自主执行能力强，支持工具调用与深度思考开关，1M 上下文 (当前开放纯文本能力)。",
+      "description": "通义千问 Qwen3.7-Max，Qwen3.7 系列规模最大的旗舰模型，编程、办公与长周期自主执行能力强，支持工具调用与深度思考开关，1M 上下文 (当前开放纯文本能力)。",
+      "billing_mode": "token_metered",
+      "billing_unit": "token",
+      "param_schema": {
+        "max_tokens": {
+          "type": "enum",
+          "required": true,
+          "default": "4096",
+          "label": {
+            "zh": "最多输出 Token"
+          },
+          "enum": [
+            "1024",
+            "2048",
+            "4096",
+            "8192"
+          ],
+          "options": [
+            {
+              "value": "1024",
+              "label": "1024"
+            },
+            {
+              "value": "2048",
+              "label": "2048"
+            },
+            {
+              "value": "4096",
+              "label": "4096"
+            },
+            {
+              "value": "8192",
+              "label": "8192"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "chat",
+        "qwen",
+        "alibaba",
+        "reasoning"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "tokens",
+          "params": {},
+          "unit": "million_tokens",
+          "rates": {
+            "input": 11.334,
+            "output": 34.002
+          }
+        }
+      ]
+    },
+    {
+      "id": "qwen3.8-flash",
+      "type": "text",
+      "category": "text",
+      "display_name": "Qwen3.8-Flash",
+      "display_name_zh": "通义千问 3.8 Flash",
+      "provider": "ALI",
+      "description_zh": "通义千问 Qwen3.8-Flash，最新一代 Flash 档多模态模型，兼顾理解生成与响应速度，支持读图、工具调用与深度思考开关，1M 上下文。",
+      "description": "通义千问 Qwen3.8-Flash，最新一代 Flash 档多模态模型，兼顾理解生成与响应速度，支持读图、工具调用与深度思考开关，1M 上下文。",
+      "billing_mode": "token_metered",
+      "billing_unit": "token",
+      "param_schema": {
+        "max_tokens": {
+          "type": "enum",
+          "required": true,
+          "default": "4096",
+          "label": {
+            "zh": "最多输出 Token"
+          },
+          "enum": [
+            "1024",
+            "2048",
+            "4096",
+            "8192"
+          ],
+          "options": [
+            {
+              "value": "1024",
+              "label": "1024"
+            },
+            {
+              "value": "2048",
+              "label": "2048"
+            },
+            {
+              "value": "4096",
+              "label": "4096"
+            },
+            {
+              "value": "8192",
+              "label": "8192"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "chat",
+        "qwen",
+        "alibaba",
+        "flash",
+        "vision"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "tokens",
+          "params": {},
+          "unit": "million_tokens",
+          "rates": {
+            "input": 0.6667,
+            "output": 2.1501
+          }
+        }
+      ]
+    },
+    {
+      "id": "qwen3.8-max",
+      "type": "text",
+      "category": "text",
+      "display_name": "Qwen3.8-Max",
+      "display_name_zh": "通义千问 3.8-Max",
+      "provider": "ALI",
+      "description_zh": "阿里通义千问 Qwen3.8-Max 旗舰，2.4T 参数多模态 MoE，强中文、长上下文与多语言，编码与 Agentic 任务表现优异，原生 1M 上下文。",
+      "description": "阿里通义千问 Qwen3.8-Max 旗舰，2.4T 参数多模态 MoE，强中文、长上下文与多语言，编码与 Agentic 任务表现优异，原生 1M 上下文。",
+      "billing_mode": "token_metered",
+      "billing_unit": "token",
+      "param_schema": {
+        "max_tokens": {
+          "type": "enum",
+          "required": true,
+          "default": "4096",
+          "label": {
+            "zh": "最多输出 Token"
+          },
+          "enum": [
+            "1024",
+            "2048",
+            "4096",
+            "8192"
+          ],
+          "options": [
+            {
+              "value": "1024",
+              "label": "1024"
+            },
+            {
+              "value": "2048",
+              "label": "2048"
+            },
+            {
+              "value": "4096",
+              "label": "4096"
+            },
+            {
+              "value": "8192",
+              "label": "8192"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "chat",
+        "qwen",
+        "alibaba",
+        "reasoning",
+        "multimodal"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "tokens",
+          "params": {},
+          "unit": "million_tokens",
+          "rates": {
+            "input": 9.8406,
+            "output": 29.5216
+          }
+        }
+      ]
+    },
+    {
+      "id": "seedance-2-0-manju-special",
+      "type": "video",
+      "category": "video",
+      "display_name": "Seedance 2.0 · 漫剧特价",
+      "display_name_zh": "Seedance 2.0 · 漫剧特价",
+      "provider": "BYT",
+      "description_zh": "可过真人脸：上传真人照片作首帧，人物形象带得住，漫剧 / 短剧首选。Seedance 2.0 快速版，5 / 10 / 15 秒同价，720P 含音轨，可传首尾帧或最多 9 张参考图。特价版稳定性一般，可能出现等待时间较长或上游拥挤报错，请耐心使用；如需稳定办公请选择官方直连。",
+      "description": "可过真人脸：上传真人照片作首帧，人物形象带得住，漫剧 / 短剧首选。Seedance 2.0 快速版，5 / 10 / 15 秒同价，720P 含音轨，可传首尾帧或最多 9 张参考图。特价版稳定性一般，可能出现等待时间较长或上游拥挤报错，请耐心使用；如需稳定办公请选择官方直连。",
+      "billing_mode": "fixed_amount",
+      "billing_unit": "second",
+      "param_schema": {
+        "retail_spec": {
+          "type": "enum",
+          "required": true,
+          "default": "ac22b4d69d54d0bd",
+          "label": {
+            "zh": "生成规格"
+          },
+          "enum": [
+            "ac22b4d69d54d0bd",
+            "30bd54c92c0ad716"
+          ],
+          "options": [
+            {
+              "value": "ac22b4d69d54d0bd",
+              "label": "720p · 5秒"
+            },
+            {
+              "value": "30bd54c92c0ad716",
+              "label": "720p · 10秒"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "video",
+        "seedance",
+        "漫剧",
+        "特价",
+        "按次",
+        "过真人"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "ac22b4d69d54d0bd",
+          "params": {
+            "aspect_ratio": "16:9",
+            "count": 1,
+            "duration": "5",
+            "mode": "text-to-video",
+            "resolution": "720p"
+          },
+          "retailCny": 0.46399999999999997,
+          "retailTotalCny": 2.32,
+          "unit": "second",
+          "nativeQuantity": 5
+        },
+        {
+          "id": "30bd54c92c0ad716",
+          "params": {
+            "aspect_ratio": "16:9",
+            "count": 1,
+            "duration": "10",
+            "mode": "text-to-video",
+            "resolution": "720p"
+          },
+          "retailCny": 0.282,
+          "retailTotalCny": 2.82,
+          "unit": "second",
+          "nativeQuantity": 10
+        }
+      ]
+    },
+    {
+      "id": "seedance-2-0-official",
+      "type": "video",
+      "category": "video",
+      "display_name": "Seedance 2.0 · 官方直连",
+      "display_name_zh": "Seedance 2.0 · 官方直连",
+      "provider": "BYT",
+      "description_zh": "火山方舟官方 Seedance 2.0——字节跳动出品的官方视频生成模型，稳定不卡人脸、人脸一致性强。分辨率 480P~1080P 全覆盖，按秒计费按需付费。支持文生视频 + 图生视频（多参考图 ≤9 + 参考视频 ≤3 + 首尾帧），人物 / 动作 / 画风多素材融合；还能拿一段视频做**视频延续**（接着往下拍）与**视频编辑**（把片里的商品 / 角色换成参考图里的）。适合短剧、漫剧、商用视频等对稳定性与人脸要求高的场景。",
+      "description": "火山方舟官方 Seedance 2.0——字节跳动出品的官方视频生成模型，稳定不卡人脸、人脸一致性强。分辨率 480P~1080P 全覆盖，按秒计费按需付费。支持文生视频 + 图生视频（多参考图 ≤9 + 参考视频 ≤3 + 首尾帧），人物 / 动作 / 画风多素材融合；还能拿一段视频做**视频延续**（接着往下拍）与**视频编辑**（把片里的商品 / 角色换成参考图里的）。适合短剧、漫剧、商用视频等对稳定性与人脸要求高的场景。",
+      "billing_mode": "fixed_amount",
+      "billing_unit": "second",
+      "param_schema": {
+        "retail_spec": {
+          "type": "enum",
+          "required": true,
+          "default": "e1ddcb447d628258",
+          "label": {
+            "zh": "生成规格"
+          },
+          "enum": [
+            "e1ddcb447d628258",
+            "49ce726f4affdd88",
+            "12c049e916f9e702",
+            "2b8fae690c7c6759",
+            "f17d5bbb6b9bd9dd",
+            "83a8fbb10100c91c",
+            "04182e8ff490438c",
+            "5e95c6f28c8daaf1",
+            "020c002799a39926",
+            "63e6d17cabc91550"
+          ],
+          "options": [
+            {
+              "value": "e1ddcb447d628258",
+              "label": "标准 · 1080p · 5秒"
+            },
+            {
+              "value": "49ce726f4affdd88",
+              "label": "标准 · 1080p · 10秒"
+            },
+            {
+              "value": "12c049e916f9e702",
+              "label": "mini · 480p · 5秒"
+            },
+            {
+              "value": "2b8fae690c7c6759",
+              "label": "mini · 480p · 10秒"
+            },
+            {
+              "value": "f17d5bbb6b9bd9dd",
+              "label": "fast · 720p · 5秒"
+            },
+            {
+              "value": "83a8fbb10100c91c",
+              "label": "fast · 720p · 10秒"
+            },
+            {
+              "value": "04182e8ff490438c",
+              "label": "mini · 720p · 5秒"
+            },
+            {
+              "value": "5e95c6f28c8daaf1",
+              "label": "mini · 720p · 10秒"
+            },
+            {
+              "value": "020c002799a39926",
+              "label": "标准 · 720p · 5秒"
+            },
+            {
+              "value": "63e6d17cabc91550",
+              "label": "标准 · 720p · 10秒"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "video",
+        "seedance",
+        "官方直连",
+        "official",
+        "ref-audio-voice-lock"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "e1ddcb447d628258",
+          "params": {
+            "aspect_ratio": "16:9",
+            "count": 1,
+            "duration": "5",
+            "mode": "text-to-video",
+            "quality": "标准",
+            "resolution": "1080p"
+          },
+          "retailCny": 2.1661308,
+          "retailTotalCny": 10.830654,
+          "unit": "second",
+          "nativeQuantity": 5
+        },
+        {
+          "id": "49ce726f4affdd88",
+          "params": {
+            "aspect_ratio": "16:9",
+            "count": 1,
+            "duration": "10",
+            "mode": "text-to-video",
+            "quality": "标准",
+            "resolution": "1080p"
+          },
+          "retailCny": 2.1661308999999997,
+          "retailTotalCny": 21.661309,
+          "unit": "second",
+          "nativeQuantity": 10
+        },
+        {
+          "id": "12c049e916f9e702",
+          "params": {
+            "aspect_ratio": "16:9",
+            "count": 1,
+            "duration": "5",
+            "mode": "text-to-video",
+            "quality": "mini",
+            "resolution": "480p"
+          },
+          "retailCny": 0.22810640000000001,
+          "retailTotalCny": 1.140532,
+          "unit": "second",
+          "nativeQuantity": 5
+        },
+        {
+          "id": "2b8fae690c7c6759",
+          "params": {
+            "aspect_ratio": "16:9",
+            "count": 1,
+            "duration": "10",
+            "mode": "text-to-video",
+            "quality": "mini",
+            "resolution": "480p"
+          },
+          "retailCny": 0.22810640000000001,
+          "retailTotalCny": 2.281064,
+          "unit": "second",
+          "nativeQuantity": 10
+        },
+        {
+          "id": "f17d5bbb6b9bd9dd",
+          "params": {
+            "aspect_ratio": "16:9",
+            "count": 1,
+            "duration": "5",
+            "mode": "text-to-video",
+            "quality": "fast",
+            "resolution": "720p"
+          },
+          "retailCny": 0.7272000000000001,
+          "retailTotalCny": 3.636,
+          "unit": "second",
+          "nativeQuantity": 5
+        },
+        {
+          "id": "83a8fbb10100c91c",
+          "params": {
+            "aspect_ratio": "16:9",
+            "count": 1,
+            "duration": "10",
+            "mode": "text-to-video",
+            "quality": "fast",
+            "resolution": "720p"
+          },
+          "retailCny": 0.7272000000000001,
+          "retailTotalCny": 7.272,
+          "unit": "second",
+          "nativeQuantity": 10
+        },
+        {
+          "id": "04182e8ff490438c",
+          "params": {
+            "aspect_ratio": "16:9",
+            "count": 1,
+            "duration": "5",
+            "mode": "text-to-video",
+            "quality": "mini",
+            "resolution": "720p"
+          },
+          "retailCny": 0.3754976,
+          "retailTotalCny": 1.877488,
+          "unit": "second",
+          "nativeQuantity": 5
+        },
+        {
+          "id": "5e95c6f28c8daaf1",
+          "params": {
+            "aspect_ratio": "16:9",
+            "count": 1,
+            "duration": "10",
+            "mode": "text-to-video",
+            "quality": "mini",
+            "resolution": "720p"
+          },
+          "retailCny": 0.3754976,
+          "retailTotalCny": 3.754976,
+          "unit": "second",
+          "nativeQuantity": 10
+        },
+        {
+          "id": "020c002799a39926",
+          "params": {
+            "aspect_ratio": "16:9",
+            "count": 1,
+            "duration": "5",
+            "mode": "text-to-video",
+            "quality": "标准",
+            "resolution": "720p"
+          },
+          "retailCny": 0.9624,
+          "retailTotalCny": 4.812,
+          "unit": "second",
+          "nativeQuantity": 5
+        },
+        {
+          "id": "63e6d17cabc91550",
+          "params": {
+            "aspect_ratio": "16:9",
+            "count": 1,
+            "duration": "10",
+            "mode": "text-to-video",
+            "quality": "标准",
+            "resolution": "720p"
+          },
+          "retailCny": 0.9624,
+          "retailTotalCny": 9.624,
+          "unit": "second",
+          "nativeQuantity": 10
+        }
+      ]
+    },
+    {
+      "id": "seedance-2-0-promo",
+      "type": "video",
+      "category": "video",
+      "display_name": "Seedance 2.0 · 特价按秒",
+      "display_name_zh": "Seedance 2.0 · 特价按秒",
+      "provider": "BYT",
+      "description_zh": "特价按秒：可过人脸。上传图 / 视频 / 音频多模态参考融合生成：图片（≤9）+ 视频（≤3）+ 音频（≤3），支持人物 / 动作 / 画风 / BGM 参考。时长可选 4-15 秒，清晰度 480P / 720P / 1080P / 2K / 4K 可选（2K / 4K 仅部分档位与线路支持），按秒计费短片更省。成片质量高，当前生成耗时较长，请耐心等待。注意：参考图（含角色设定图等，以实际提交张数为准）达到 5 张及以上时，会自动改走支持多图的渠道 / 档位，单价随之变化。特价版稳定性一般，可能出现等待时间较长或上游拥挤报错，请耐心使用；如需稳定办公请选择官方直连。",
+      "description": "特价按秒：可过人脸。上传图 / 视频 / 音频多模态参考融合生成：图片（≤9）+ 视频（≤3）+ 音频（≤3），支持人物 / 动作 / 画风 / BGM 参考。时长可选 4-15 秒，清晰度 480P / 720P / 1080P / 2K / 4K 可选（2K / 4K 仅部分档位与线路支持），按秒计费短片更省。成片质量高，当前生成耗时较长，请耐心等待。注意：参考图（含角色设定图等，以实际提交张数为准）达到 5 张及以上时，会自动改走支持多图的渠道 / 档位，单价随之变化。特价版稳定性一般，可能出现等待时间较长或上游拥挤报错，请耐心使用；如需稳定办公请选择官方直连。",
+      "billing_mode": "fixed_amount",
+      "billing_unit": "second",
+      "param_schema": {
+        "retail_spec": {
+          "type": "enum",
+          "required": true,
+          "default": "e1ddcb447d628258",
+          "label": {
+            "zh": "生成规格"
+          },
+          "enum": [
+            "e1ddcb447d628258",
+            "49ce726f4affdd88",
+            "dd403c70ea41523d",
+            "5a309b64b3a33521",
+            "9a7bba98d379fa74",
+            "ed11cfc0889b5d91",
+            "04182e8ff490438c",
+            "5e95c6f28c8daaf1",
+            "020c002799a39926",
+            "63e6d17cabc91550"
+          ],
+          "options": [
+            {
+              "value": "e1ddcb447d628258",
+              "label": "标准 · 1080p · 5秒"
+            },
+            {
+              "value": "49ce726f4affdd88",
+              "label": "标准 · 1080p · 10秒"
+            },
+            {
+              "value": "dd403c70ea41523d",
+              "label": "标准 · 480p · 5秒"
+            },
+            {
+              "value": "5a309b64b3a33521",
+              "label": "标准 · 480p · 10秒"
+            },
+            {
+              "value": "9a7bba98d379fa74",
+              "label": "标准 · 4k · 5秒"
+            },
+            {
+              "value": "ed11cfc0889b5d91",
+              "label": "标准 · 4k · 10秒"
+            },
+            {
+              "value": "04182e8ff490438c",
+              "label": "mini · 720p · 5秒"
+            },
+            {
+              "value": "5e95c6f28c8daaf1",
+              "label": "mini · 720p · 10秒"
+            },
+            {
+              "value": "020c002799a39926",
+              "label": "标准 · 720p · 5秒"
+            },
+            {
+              "value": "63e6d17cabc91550",
+              "label": "标准 · 720p · 10秒"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "video",
+        "seedance",
+        "漫剧",
+        "promo",
+        "ref-audio-voice-lock"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "e1ddcb447d628258",
+          "params": {
+            "aspect_ratio": "16:9",
+            "count": 1,
+            "duration": "5",
+            "mode": "text-to-video",
+            "quality": "标准",
+            "resolution": "1080p"
+          },
+          "retailCny": 1.738,
+          "retailTotalCny": 8.69,
+          "unit": "second",
+          "nativeQuantity": 5
+        },
+        {
+          "id": "49ce726f4affdd88",
+          "params": {
+            "aspect_ratio": "16:9",
+            "count": 1,
+            "duration": "10",
+            "mode": "text-to-video",
+            "quality": "标准",
+            "resolution": "1080p"
+          },
+          "retailCny": 1.465,
+          "retailTotalCny": 14.65,
+          "unit": "second",
+          "nativeQuantity": 10
+        },
+        {
+          "id": "dd403c70ea41523d",
+          "params": {
+            "aspect_ratio": "16:9",
+            "count": 1,
+            "duration": "5",
+            "mode": "text-to-video",
+            "quality": "标准",
+            "resolution": "480p"
+          },
+          "retailCny": 0.44580000000000003,
+          "retailTotalCny": 2.229,
+          "unit": "second",
+          "nativeQuantity": 5
+        },
+        {
+          "id": "5a309b64b3a33521",
+          "params": {
+            "aspect_ratio": "16:9",
+            "count": 1,
+            "duration": "10",
+            "mode": "text-to-video",
+            "quality": "标准",
+            "resolution": "480p"
+          },
+          "retailCny": 0.44580000000000003,
+          "retailTotalCny": 4.458,
+          "unit": "second",
+          "nativeQuantity": 10
+        },
+        {
+          "id": "9a7bba98d379fa74",
+          "params": {
+            "aspect_ratio": "16:9",
+            "count": 1,
+            "duration": "5",
+            "mode": "text-to-video",
+            "quality": "标准",
+            "resolution": "4k"
+          },
+          "retailCny": 3.012,
+          "retailTotalCny": 15.06,
+          "unit": "second",
+          "nativeQuantity": 5
+        },
+        {
+          "id": "ed11cfc0889b5d91",
+          "params": {
+            "aspect_ratio": "16:9",
+            "count": 1,
+            "duration": "10",
+            "mode": "text-to-video",
+            "quality": "标准",
+            "resolution": "4k"
+          },
+          "retailCny": 3.012,
+          "retailTotalCny": 30.12,
+          "unit": "second",
+          "nativeQuantity": 10
+        },
+        {
+          "id": "04182e8ff490438c",
+          "params": {
+            "aspect_ratio": "16:9",
+            "count": 1,
+            "duration": "5",
+            "mode": "text-to-video",
+            "quality": "mini",
+            "resolution": "720p"
+          },
+          "retailCny": 0.419774,
+          "retailTotalCny": 2.09887,
+          "unit": "second",
+          "nativeQuantity": 5
+        },
+        {
+          "id": "5e95c6f28c8daaf1",
+          "params": {
+            "aspect_ratio": "16:9",
+            "count": 1,
+            "duration": "10",
+            "mode": "text-to-video",
+            "quality": "mini",
+            "resolution": "720p"
+          },
+          "retailCny": 0.3912,
+          "retailTotalCny": 3.912,
+          "unit": "second",
+          "nativeQuantity": 10
+        },
+        {
+          "id": "020c002799a39926",
+          "params": {
+            "aspect_ratio": "16:9",
+            "count": 1,
+            "duration": "5",
+            "mode": "text-to-video",
+            "quality": "标准",
+            "resolution": "720p"
+          },
+          "retailCny": 0.46399999999999997,
+          "retailTotalCny": 2.32,
+          "unit": "second",
+          "nativeQuantity": 5
+        },
+        {
+          "id": "63e6d17cabc91550",
+          "params": {
+            "aspect_ratio": "16:9",
+            "count": 1,
+            "duration": "10",
+            "mode": "text-to-video",
+            "quality": "标准",
+            "resolution": "720p"
+          },
+          "retailCny": 0.282,
+          "retailTotalCny": 2.82,
+          "unit": "second",
+          "nativeQuantity": 10
+        }
+      ]
+    },
+    {
+      "id": "seedance-2-5",
+      "type": "video",
+      "category": "video",
+      "display_name": "Seedance 2.5 · 官方直连",
+      "display_name_zh": "Seedance 2.5 · 官方直连",
+      "provider": "BYT",
+      "description_zh": "Seedance 2.5 官方直连——字节跳动新一代视频生成模型，画质与动态表现较 2.0 全面升级。支持 4~30 秒长视频（远超同类 4~15 秒），480P / 720P / 1080P 三档，横屏竖屏任选，原生自带音轨。文生 + 图生 + 多模态参考（最多 30 张参考图、10 段参考视频、10 段参考音频）均支持，真人面部可正常生成。按秒计费，时长越长价越高；上传参考视频后按「视频总秒 + 输出秒」计费。",
+      "description": "Seedance 2.5 官方直连——字节跳动新一代视频生成模型，画质与动态表现较 2.0 全面升级。支持 4~30 秒长视频（远超同类 4~15 秒），480P / 720P / 1080P 三档，横屏竖屏任选，原生自带音轨。文生 + 图生 + 多模态参考（最多 30 张参考图、10 段参考视频、10 段参考音频）均支持，真人面部可正常生成。按秒计费，时长越长价越高；上传参考视频后按「视频总秒 + 输出秒」计费。",
+      "billing_mode": "fixed_amount",
+      "billing_unit": "second",
+      "param_schema": {
+        "retail_spec": {
+          "type": "enum",
+          "required": true,
+          "default": "0c6e4bccc4849f99",
+          "label": {
+            "zh": "生成规格"
+          },
+          "enum": [
+            "0c6e4bccc4849f99",
+            "d92f9ccab34b3016"
+          ],
+          "options": [
+            {
+              "value": "0c6e4bccc4849f99",
+              "label": "1080p · 5秒"
+            },
+            {
+              "value": "d92f9ccab34b3016",
+              "label": "1080p · 10秒"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "video",
+        "seedance",
+        "官方直连",
+        "official",
+        "长视频",
+        "新一代",
+        "ref-audio-voice-lock"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "0c6e4bccc4849f99",
+          "params": {
+            "aspect_ratio": "16:9",
+            "count": 1,
+            "duration": "5",
+            "mode": "text-to-video",
+            "resolution": "1080p"
+          },
+          "retailCny": 2.284,
+          "retailTotalCny": 11.42,
+          "unit": "second",
+          "nativeQuantity": 5
+        },
+        {
+          "id": "d92f9ccab34b3016",
+          "params": {
+            "aspect_ratio": "16:9",
+            "count": 1,
+            "duration": "10",
+            "mode": "text-to-video",
+            "resolution": "1080p"
+          },
+          "retailCny": 2.284,
+          "retailTotalCny": 22.84,
+          "unit": "second",
+          "nativeQuantity": 10
+        }
+      ]
+    },
+    {
+      "id": "seedance-2-5-promo",
+      "type": "video",
+      "category": "video",
+      "display_name": "Seedance 2.5 · 特价按秒",
+      "display_name_zh": "Seedance 2.5 · 特价按秒",
+      "provider": "BYT",
+      "description_zh": "Seedance 2.5 特价档——与官方直连同款新一代模型，画质与动态表现较 2.0 全面升级，走特价供给更省。480P / 720P / 1080P 可选，横屏竖屏任选，原生自带音轨。文生 + 图生 + 多模态参考（最多 30 张参考图、10 段参考音频）均支持，真人面部可正常生成。按秒计费，时长越长价越高。注意：偶尔出现审核严格，可自行处理参考图或重试；30 秒失败可尝试 29 秒，成功率更高。特价版稳定性一般，可能出现等待时间较长或上游拥挤报错，请耐心使用；如需稳定办公请选择官方直连。",
+      "description": "Seedance 2.5 特价档——与官方直连同款新一代模型，画质与动态表现较 2.0 全面升级，走特价供给更省。480P / 720P / 1080P 可选，横屏竖屏任选，原生自带音轨。文生 + 图生 + 多模态参考（最多 30 张参考图、10 段参考音频）均支持，真人面部可正常生成。按秒计费，时长越长价越高。注意：偶尔出现审核严格，可自行处理参考图或重试；30 秒失败可尝试 29 秒，成功率更高。特价版稳定性一般，可能出现等待时间较长或上游拥挤报错，请耐心使用；如需稳定办公请选择官方直连。",
+      "billing_mode": "fixed_amount",
+      "billing_unit": "second",
+      "param_schema": {
+        "retail_spec": {
+          "type": "enum",
+          "required": true,
+          "default": "0c6e4bccc4849f99",
+          "label": {
+            "zh": "生成规格"
+          },
+          "enum": [
+            "0c6e4bccc4849f99",
+            "d92f9ccab34b3016",
+            "ac22b4d69d54d0bd",
+            "30bd54c92c0ad716"
+          ],
+          "options": [
+            {
+              "value": "0c6e4bccc4849f99",
+              "label": "1080p · 5秒"
+            },
+            {
+              "value": "d92f9ccab34b3016",
+              "label": "1080p · 10秒"
+            },
+            {
+              "value": "ac22b4d69d54d0bd",
+              "label": "720p · 5秒"
+            },
+            {
+              "value": "30bd54c92c0ad716",
+              "label": "720p · 10秒"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "video",
+        "seedance",
+        "特价",
+        "promo",
+        "按秒",
+        "新一代",
+        "ref-audio-voice-lock"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "0c6e4bccc4849f99",
+          "params": {
+            "aspect_ratio": "16:9",
+            "count": 1,
+            "duration": "5",
+            "mode": "text-to-video",
+            "resolution": "1080p"
+          },
+          "retailCny": 3.2367106,
+          "retailTotalCny": 16.183553,
+          "unit": "second",
+          "nativeQuantity": 5
+        },
+        {
+          "id": "d92f9ccab34b3016",
+          "params": {
+            "aspect_ratio": "16:9",
+            "count": 1,
+            "duration": "10",
+            "mode": "text-to-video",
+            "resolution": "1080p"
+          },
+          "retailCny": 3.2367105,
+          "retailTotalCny": 32.367105,
+          "unit": "second",
+          "nativeQuantity": 10
+        },
+        {
+          "id": "ac22b4d69d54d0bd",
+          "params": {
+            "aspect_ratio": "16:9",
+            "count": 1,
+            "duration": "5",
+            "mode": "text-to-video",
+            "resolution": "720p"
+          },
+          "retailCny": 1.332,
+          "retailTotalCny": 6.66,
+          "unit": "second",
+          "nativeQuantity": 5
+        },
+        {
+          "id": "30bd54c92c0ad716",
+          "params": {
+            "aspect_ratio": "16:9",
+            "count": 1,
+            "duration": "10",
+            "mode": "text-to-video",
+            "resolution": "720p"
+          },
+          "retailCny": 1.332,
+          "retailTotalCny": 13.32,
+          "unit": "second",
+          "nativeQuantity": 10
+        }
+      ]
+    },
+    {
+      "id": "seedance-2-5-special",
+      "type": "video",
+      "category": "video",
+      "display_name": "Seedance 2.5 · 特价按次",
+      "display_name_zh": "Seedance 2.5 · 特价按次",
+      "provider": "BYT",
+      "description_zh": "Seedance 2.5 特价按次——新一代模型按次一口价整条出片。固定 30 秒，480P / 720P / 1080P 三档清晰度可选，五种画面比例任选，原生自带音轨。文生、首帧图生与参考图均支持：最多 30 张参考图，可用于人物形象、场景、画风与构图参考。真人面部可正常生成。也可上传最多 10 段参考视频（合计 30 秒内）与最多 10 段参考音频（合计 15 秒内，需同时带参考图）。特价版稳定性一般，可能出现等待时间较长或上游拥挤报错，请耐心使用；如需稳定办公请选择官方直连。",
+      "description": "Seedance 2.5 特价按次——新一代模型按次一口价整条出片。固定 30 秒，480P / 720P / 1080P 三档清晰度可选，五种画面比例任选，原生自带音轨。文生、首帧图生与参考图均支持：最多 30 张参考图，可用于人物形象、场景、画风与构图参考。真人面部可正常生成。也可上传最多 10 段参考视频（合计 30 秒内）与最多 10 段参考音频（合计 15 秒内，需同时带参考图）。特价版稳定性一般，可能出现等待时间较长或上游拥挤报错，请耐心使用；如需稳定办公请选择官方直连。",
+      "billing_mode": "fixed_amount",
+      "billing_unit": "second",
+      "param_schema": {
+        "retail_spec": {
+          "type": "enum",
+          "required": true,
+          "default": "c5a04bf2a1e95c70",
+          "label": {
+            "zh": "生成规格"
+          },
+          "enum": [
+            "c5a04bf2a1e95c70",
+            "99a4074feae8ba54",
+            "0ce30ec52fa54675"
+          ],
+          "options": [
+            {
+              "value": "c5a04bf2a1e95c70",
+              "label": "1080p · 30秒"
+            },
+            {
+              "value": "99a4074feae8ba54",
+              "label": "480p · 30秒"
+            },
+            {
+              "value": "0ce30ec52fa54675",
+              "label": "720p · 30秒"
+            }
+          ]
+        }
+      },
+      "linkages": [],
+      "capabilities": [],
+      "tags": [
+        "video",
+        "seedance",
+        "特价",
+        "special",
+        "按次",
+        "新一代"
+      ],
+      "max_prompt_chars": 16000,
+      "retail_offers": [
+        {
+          "id": "c5a04bf2a1e95c70",
+          "params": {
+            "aspect_ratio": "16:9",
+            "count": 1,
+            "duration": "30",
+            "mode": "text-to-video",
+            "resolution": "1080p"
+          },
+          "retailCny": 0.646,
+          "retailTotalCny": 19.38,
+          "unit": "second",
+          "nativeQuantity": 30
+        },
+        {
+          "id": "99a4074feae8ba54",
+          "params": {
+            "aspect_ratio": "16:9",
+            "count": 1,
+            "duration": "30",
+            "mode": "text-to-video",
+            "resolution": "480p"
+          },
+          "retailCny": 0.373,
+          "retailTotalCny": 11.19,
+          "unit": "second",
+          "nativeQuantity": 30
+        },
+        {
+          "id": "0ce30ec52fa54675",
+          "params": {
+            "aspect_ratio": "16:9",
+            "count": 1,
+            "duration": "30",
+            "mode": "text-to-video",
+            "resolution": "720p"
+          },
+          "retailCny": 0.4033333333333333,
+          "retailTotalCny": 12.1,
+          "unit": "second",
+          "nativeQuantity": 30
+        }
+      ]
+    }
+  ]
+}

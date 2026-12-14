@@ -1,0 +1,32 @@
+.profile-page { padding-top:38rpx; }
+.identity { display:flex; align-items:center; gap:24rpx; padding:48rpx 0; }
+.avatar { width:104rpx; height:116rpx; display:flex; justify-content:center; align-items:center; color:#234e40; background:#e4e7db; font-family:"Songti SC","STSong",serif; font-size:48rpx; border-radius:4rpx; }
+.identity-copy { flex:1; min-width:0; }
+.nickname { font-size:37rpx; font-weight:500; line-height:1.4; }
+.identity-state { margin-top:13rpx; display:flex; gap:10rpx; align-items:center; color:#858b7f; font-size:23rpx; }
+.status-dot { width:8rpx; height:8rpx; border-radius:50%; background:#a9a99a; }
+.status-dot.bound { background:#4d7057; }
+.identity-action { color:#7b8475; font-size:22rpx; min-height:88rpx; display:flex; align-items:center; }
+.account-detail { padding:0 0 36rpx; font-size:25rpx; }
+.account-id { font-size:21rpx; line-height:1.6; color:#949a8d; word-break:break-all; }
+.menu-group { border-top:1rpx solid #d9dccf; }
+.menu-row { display:flex; justify-content:space-between; align-items:center; min-height:112rpx; gap:24rpx; border-bottom:1rpx solid #d9dccf; font-size:29rpx; }
+.menu-end { font-size:22rpx; color:#8a9283; }
+.menu-end text { margin-left:20rpx; font-size:28rpx; }
+.menu-arrow { color:#8a9283; font-size:28rpx; }
+.support-group { margin-top:48rpx; }
+.profile-page button.feedback { width:100%; padding:0; background:transparent; color:#1e2823; border-radius:0; text-align:left; font-weight:400; }
+.binding-section { margin-top:44rpx; padding-top:28rpx; border-top:1rpx solid #d9dccf; }
+.binding-title { font-size:29rpx; }
+.binding-consent { color:#687460; font-size:23rpx; }
+.binding-consent label { display:flex; align-items:center; }
+.binding-consent checkbox { transform:scale(.75); margin-left:-10rpx; }
+.policy-links { display:flex; gap:24rpx; margin-left:58rpx; font-size:23rpx; }
+.logout { margin-top:50rpx; min-height:96rpx; padding:28rpx; background:transparent; color:#8a7668; border-radius:0; font-size:25rpx; }
+.operator { margin-top:35rpx; text-align:center; font-family:"Songti SC","STSong",serif; letter-spacing:5rpx; color:#a3a695; font-size:22rpx; }
+.signed-out { padding:48rpx 0; }
+.signed-out-title { font-size:31rpx; }
+.retry { display:block; margin-top:12rpx; }
+
+.nickname{overflow-wrap:anywhere;word-break:break-word}.avatar,.identity-action,.menu-arrow{flex-shrink:0}
+.motion-setting{display:flex;align-items:center;justify-content:space-between;gap:20rpx;min-height:96rpx;padding:20rpx 0;border-bottom:1rpx solid #dfdfd5;font-size:26rpx;color:#687263}

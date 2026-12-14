@@ -1,0 +1,23 @@
+/* The reference opens camera creation as a black, full-viewport capture page. */
+.aw-backdrop:has(.aw-role-camera-screen){padding:0;background:#000;backdrop-filter:none}
+.aw-role-modal:has(.aw-role-camera-screen){width:100%;max-width:none;height:100dvh;max-height:100dvh;padding:0;border:0;border-radius:0;overflow:visible;background:#000;box-shadow:none}
+.aw-role-modal:has(.aw-role-camera-screen)>header{display:none}
+.aw-role-camera-screen{position:fixed;inset:0;z-index:150;overflow:hidden;background:#000;color:#f5f5f5;font-family:ui-sans-serif,system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;font-size:14px}
+.aw-role-camera-feed{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.aw-role-camera-screen .aw-role-camera-exit{position:absolute;top:22px;left:22px;z-index:2;display:grid;place-items:center;width:40px;height:40px;padding:8px;border:0;border-radius:50%;background:transparent;color:#f5f5f5;cursor:pointer}
+.aw-role-camera-screen .aw-role-camera-exit:hover{background:#ffffff1a}
+.aw-role-camera-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:20px;width:min(520px,calc(100% - 48px));text-align:center}
+.aw-role-camera-center>p{margin:0;line-height:1.6}
+.aw-role-camera-screen .aw-role-camera-start,.aw-role-camera-screen .aw-role-camera-save{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:10px 18px;border:1px solid #ffffff73;border-radius:10px;background:#171717;color:#fff;font:inherit;cursor:pointer}
+.aw-role-camera-screen .aw-role-camera-start:hover,.aw-role-camera-screen .aw-role-camera-save:hover{background:#292929}
+.aw-role-camera-center .aw-role-camera-hint{font-size:12px;color:#a3a3a3}
+.aw-role-camera-center .aw-role-camera-error{font-size:13px;color:#f4b8ac;overflow-wrap:anywhere}
+.aw-role-camera-alternatives{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 24px}
+.aw-role-camera-alternatives>button{display:inline-flex;align-items:center;gap:6px;padding:5px 0;border:0;background:transparent;color:#aaa;font:inherit;font-size:12px;cursor:pointer}
+.aw-role-camera-alternatives>button:hover{color:#fff;background:transparent!important}
+.aw-role-camera-timer{position:absolute;top:34px;right:32px;display:flex;align-items:center;gap:9px;padding:5px 10px;border-radius:7px;background:#0008;font-variant-numeric:tabular-nums}
+.aw-role-camera-timer>span{width:7px;height:7px;border-radius:50%;background:#f55}
+.aw-role-camera-recording{position:absolute;bottom:max(40px,env(safe-area-inset-bottom));left:0;right:0;display:flex;justify-content:center}
+.aw-role-camera-screen button:focus-visible{outline:2px solid #fff;outline-offset:5px}
+.aw-role-camera-picker{position:fixed;inset:0;z-index:180}
+@media(max-width:600px){.aw-role-camera-screen .aw-role-camera-exit{top:14px;left:14px}.aw-role-camera-timer{top:24px;right:18px;font-size:12px}.aw-role-camera-center{width:calc(100% - 40px)}.aw-role-camera-center .aw-role-camera-hint{max-width:280px}.aw-role-camera-recording{bottom:max(30px,env(safe-area-inset-bottom))}}

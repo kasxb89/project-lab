@@ -1,0 +1,70 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { once } from 'node:events';
+import { createServer } from 'node:net';
+import { mkdtemp, mkdir, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { resolve, join } from 'node:path';
+import { setTimeout as delay } from 'node:timers/promises';
+import pg from 'pg';
+import { Store } from './store.mjs';
+import { createCommerce } from './commerce.mjs';
+import { withContext } from './tenant-context.mjs';
+import { commerceConfigFromEnv } from './commerce-environment.mjs';
+import { createEcommerceWallet } from './ecommerce-wallet.mjs';
+
+test('电商钱包只接受明确的独立后端配置，跨服务器使用 HTTPS 且不接受调用方冒充账号', async () => {
+  assert.throws(() => commerceConfigFromEnv({ WALLET_BACKEND: 'harnes-api' }), /禁止连接其他业务/);
+  const config = commerceConfigFromEnv({ WALLET_BACKEND: 'ecommerce-api', ECOMMERCE_WALLET_BASE_URL: 'https://commerce.example.invalid/api/yunshu-video/wallet', ECOMMERCE_WALLET_KEY: 'synthetic-independent-wallet-key-2026' }).wallet;
+  assert.throws(() => createEcommerceWallet({ ...config, baseUrl: 'http://commerce.example.invalid/api/yunshu-video/wallet' }));
+  const wallet = createEcommerceWallet(config, async (url, options) => {
+    assert.equal(url, config.baseUrl + '/summary');
+    assert.equal(JSON.parse(options.body).ownerId, 'trusted-fixture-owner');
+    assert.equal(options.headers.Authorization, 'Bearer ' + config.key);
+    return Response.json({ authority: 'ecommerce-api', balanceUnits: 0 });
+  });
+  await withContext({ ownerId: 'trusted-fixture-owner', clientSource: 'web' }, () => wallet.request('summary', { ownerId: 'spoofed' }));
+});
+
+test('Node uses a real Go/new-api wallet: one debit, refund, lost response recovery, isolation and closed failure', { skip: !process.env.ECOMMERCE_WALLET_TEST_DB_URL }, async t => {
+  const directory=await mkdtemp(join(tmpdir(),'yunshu-native-wallet-http-'));
+  const socket=createServer();socket.listen(0,'127.0.0.1');await once(socket,'listening');const port=socket.address().port;await new Promise(resolveClose=>socket.close(resolveClose));
+  const base='http://127.0.0.1:'+port,key='synthetic-only-wallet-service-key-2026';
+  const env=Object.fromEntries(['PATH','HOME','TMPDIR'].filter(key=>process.env[key]).map(key=>[key,process.env[key]]));
+  Object.assign(env,{SQL_DSN:process.env.ECOMMERCE_WALLET_TEST_DB_URL,HOST:'127.0.0.1',PORT:String(port),SESSION_SECRET:'synthetic-session-secret-only-12345678901234567890',CRYPTO_SECRET:'synthetic-encryption-secret-only-1234567890123456',YUNSHU_VIDEO_MODE:'1',ECOMMERCE_WALLET_KEY:key,UPDATE_TASK:'false',CHANNEL_TEST_ENABLED:'false',CHANNEL_UPSTREAM_MODEL_UPDATE_TASK_ENABLED:'false',GIN_MODE:'release',SQL_MAX_OPEN_CONNS:'4',SQL_MAX_IDLE_CONNS:'1'});
+  const child=spawn(resolve('backend/ecommerce-api/yunshu/.data/bin/ecommerce-api'),[],{cwd:directory,env,stdio:'ignore'});
+  let store;const admin=new pg.Client({connectionString:process.env.ECOMMERCE_WALLET_TEST_DB_URL});await admin.connect();
+  t.after(async()=>{await store?.close();if(child.exitCode===null){child.kill('SIGTERM');await once(child,'exit');}await admin.query('DROP SCHEMA IF EXISTS workspace_fixture CASCADE');await admin.end();await rm(directory,{recursive:true,force:true});});
+  let ready=false;for(let i=0;i<100;i++){try{const r=await fetch(base+'/api/status');if(r.ok){ready=true;break;}}catch{}if(child.exitCode!==null)break;await delay(100);}assert(ready,'synthetic Go gateway must be ready');
+  const path=base+'/api/yunshu-video/wallet';
+  const request=async(action,body,headers={})=>fetch(path+'/'+action,{method:'POST',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json',...headers},body:JSON.stringify(body)});
+  assert.equal((await request('summary',{ownerId:'fixture'},{Authorization:'Bearer invalid'})).status,401);
+  assert.equal((await request('summary',{ownerId:'fixture'},{Origin:'https://foreign.invalid'})).status,403);
+  const migration={ownerId:'fixture',migrationHash:'1'.repeat(64),units:10000,grants:[{id:'synthetic-grant',units:10000,expiresAtMs:Date.now()+86400000,bucket:'recharge'}],entries:[{id:'synthetic-grant',type:'redeem',units:10000,clientSource:'unknown',createdAtMs:Date.now(),data:'{"description":"synthetic opening"}'}]};
+  assert.equal((await request('migrate',migration)).status,200);
+  await admin.query('CREATE SCHEMA workspace_fixture');const url=new URL(process.env.ECOMMERCE_WALLET_TEST_DB_URL);url.searchParams.set('options','-c search_path=workspace_fixture');
+  await mkdir(join(directory,'node'));store=new Store(join(directory,'node'),{databaseUrl:url.href});await store.init();
+  let loseReserve=false,offline=false;
+  const fetchImpl=async(url,options)=>{assert.equal(new URL(url).origin,base,'no provider or payment network requests allowed');if(offline)throw new TypeError('synthetic offline');const response=await fetch(url,options);if(loseReserve&&url.endsWith('/reserve')){loseReserve=false;await response.arrayBuffer();throw new TypeError('synthetic lost committed response');}return response;};
+  const commerce=createCommerce({store,fetchImpl,config:{billing:{enabled:true,prices:[{tool:'image',unit:'task',credits:20}]},wallet:{enabled:true,baseUrl:path,key}}});
+  const owned=work=>withContext({ownerId:'fixture',clientSource:'web'},work);
+  const task=id=>({id,ownerId:'fixture',tool:'image',mode:'live',status:'queued',settings:{modelId:'fixture-model'},model:{id:'fixture-model',protocol:'openai-images'},metadata:{},createdAt:new Date().toISOString()});
+  const first=task('00000000-0000-4000-8000-000000000001');
+  await owned(async()=>{
+    assert.equal((await commerce.summary()).balance,100);
+    const quote=await commerce.quoteTask(first);assert.equal(quote.credits,20);assert.equal(quote.availableCredits,100);
+    await commerce.reserveTask(first,{collection:'creativeJobs',expectedQuoteFingerprint:quote.fingerprint});assert.equal((await commerce.summary()).balance,80);
+    await commerce.reserveTask(first,{collection:'creativeJobs'});assert.equal((await commerce.summary()).balance,80,'retry cannot debit twice');
+    first.status='succeeded';await commerce.finishTask(first);await commerce.finishTask(first);assert.equal((await commerce.summary()).balance,80);
+    const failed=task('00000000-0000-4000-8000-000000000002');const quoted=await commerce.quoteTask(failed);await commerce.reserveTask(failed,{collection:'creativeJobs',expectedQuoteFingerprint:quoted.fingerprint});failed.status='failed';await commerce.finishTask(failed,{submission:'none'});assert.equal((await commerce.summary()).balance,80);
+    loseReserve=true;const lost=task('00000000-0000-4000-8000-000000000003');const price=await commerce.quoteTask(lost);await assert.rejects(commerce.reserveTask(lost,{collection:'creativeJobs',expectedQuoteFingerprint:price.fingerprint}),{code:'WALLET_UNAVAILABLE'});
+    assert(store.maps.creativeJobs.has(lost.id),'lost response retains exact task and reservation intent');assert.equal((await commerce.summary()).balance,80,'query original reservation and refund only a never-submitted task');
+    assert.equal([...store.maps.records.values()].filter(row=>row.type==='commerce-ledger').length,0,'Node never maintains another monetary ledger');
+    assert((await commerce.ledger()).some(row=>row.type==='refund'));
+    const unknown=task('00000000-0000-4000-8000-000000000005');const unknownQuote=await commerce.quoteTask(unknown);await commerce.reserveTask(unknown,{collection:'creativeJobs',expectedQuoteFingerprint:unknownQuote.fingerprint});unknown.status='failed';await commerce.finishTask(unknown,{submission:'unknown'});assert.equal((await commerce.summary()).reviewCredits,20,'an unknown provider submission keeps funds held');
+    await commerce.settleTask({reservationId:unknown.billing.reservationId,taskId:unknown.id,actualCredits:5,idempotencyKey:'synthetic-trusted-usage-receipt'});assert.equal((await commerce.summary()).balance,75);
+    offline=true;await assert.rejects(commerce.summary(),{code:'WALLET_UNAVAILABLE'});await assert.rejects(commerce.quoteTask(task('offline-task')),{code:'WALLET_UNAVAILABLE'});offline=false;
+  });
+  await withContext({ownerId:'another-fixture',clientSource:'miniapp'},async()=>{assert.equal((await commerce.summary()).balance,0);const item={...task('00000000-0000-4000-8000-000000000004'),ownerId:'another-fixture'};const price=await commerce.quoteTask(item);await assert.rejects(commerce.reserveTask(item,{collection:'creativeJobs',expectedQuoteFingerprint:price.fingerprint}),{status:402});});
+});

@@ -1,0 +1,46 @@
+<view class="page detail-page motion-page {{reduceMotion ? 'motion-reduced' : ''}}">
+  <view class="row"><view><view class="title">{{title}}</view></view><button class="refresh" bindtap="refresh" disabled="{{!authenticated || busy || loading}}">{{unknown ? '核对状态' : '刷新'}}</button></view>
+  <view wx:if="{{!authenticated}}" class="card"><view class="muted">{{checking ? '正在检查账号…' : '登录后查看这个任务。'}}</view><button class="primary spaced" bindtap="login" disabled="{{checking}}">登录 / 注册</button></view>
+  <view wx:if="{{loading && !task}}" class="muted loading-note">正在读取任务…</view>
+  <block wx:if="{{authenticated && task}}">
+    <view class="card progress-card">
+      <view class="row"><text class="status {{task.status}}">{{statusLabel}}</text><text class="mode {{task.mode}}">{{modeLabel}}</text></view>
+      <view class="progress-number">{{progress}}<text>%</text></view>
+      <view class="progress-track"><view class="progress-fill {{task.status}}" style="width: {{progress}}%;"></view></view>
+      <view class="stage">{{task.stage || statusLabel}}</view><view class="muted created">{{time}}</view>
+      <view wx:if="{{task.mode === 'mock'}}" class="hint">模拟任务，未生成真实AI作品。</view>
+      <view wx:if="{{task.error}}" class="error task-error">{{task.error}}</view>
+      <view wx:if="{{task.recovery && !task.recovery.available && task.recovery.reason}}" class="muted spaced">{{task.recovery.reason}}</view>
+    </view>
+    <view wx:if="{{unknown}}" class="hint">{{unknownText}}<button class="reconcile spaced" bindtap="refresh" disabled="{{busy || loading}}">核对原任务</button></view>
+    <view wx:if="{{repairCount}}" class="card">
+      <view class="section-title">原稿辅助参考待绑定 · {{repairCount}} 张</view>
+      <view class="muted spaced">选择原稿已有镜头，将遗漏图片用于服装、环境等辅助参考。保留原人物、镜头、动作和台词，不新增编导费用。</view>
+      <picker range="{{repairSceneNames}}" value="{{repairSceneIndex}}" bindchange="changeRepairScene" disabled="{{busy || loading || unknown}}"><view class="repair-scene">{{repairSceneNames[repairSceneIndex]}} ›</view></picker>
+      <button class="secondary" bindtap="repairReferences" disabled="{{busy || loading || unknown || !repairSceneIndex}}" loading="{{busy}}">免费保存辅助参考绑定</button>
+    </view>
+    <view wx:if="{{notice}}" class="hint">{{notice}}</view>
+    <view class="actions" wx:if="{{!unknown}}">
+      <button wx:if="{{active}}" class="cancel-button" data-action="cancel" bindtap="action" disabled="{{busy}}" loading="{{busy}}">取消任务</button>
+      <button wx:if="{{canResume}}" class="primary" data-action="resume" bindtap="action" disabled="{{busy}}" loading="{{busy}}">继续原任务</button>
+      <button wx:if="{{canRetry}}" class="secondary" data-action="retry" bindtap="action" disabled="{{busy}}">重新生成</button>
+    </view>
+    <button wx:if="{{!active && (task.tool === 'director' || task.directorPlan)}}" class="secondary spaced" bindtap="openFlow" disabled="{{busy}}">继续编辑导演稿</button>
+    <button wx:if="{{!active && (task.tool === 'image-plan' || task.tool === 'image-set')}}" class="secondary spaced" bindtap="openFlow" disabled="{{busy}}">继续套图创作</button>
+    <view wx:if="{{task.text}}" class="card"><view class="section-title">创作文本</view><text class="result-text" selectable="true">{{task.text}}</text></view>
+    <view wx:if="{{outputs.length}}" class="section-heading">生成结果 <text>{{outputs.length}}</text></view>
+    <view wx:for="{{outputs}}" wx:key="id" class="card output-card">
+      <view class="row"><view class="output-name">{{item.name}}</view><text class="output-role">{{item.role}}</text></view>
+      <image wx:if="{{item.path && item.kind === 'image'}}" class="output-image" src="{{item.path}}" mode="widthFix" data-id="{{item.id}}" data-src="{{item.path}}" binderror="mediaError" bindtap="preview" />
+      <video wx:elif="{{item.path && item.kind === 'video'}}" class="output-video" src="{{item.path}}" controls="true" show-center-play-btn="true" data-id="{{item.id}}" data-src="{{item.path}}" binderror="mediaError" />
+      <audio wx:elif="{{item.path && item.kind === 'audio'}}" class="output-audio" src="{{item.path}}" controls="true" name="{{item.name}}" data-id="{{item.id}}" data-src="{{item.path}}" binderror="mediaError" />
+      <view wx:else class="output-placeholder"><view>{{item.loading ? '正在加载预览…' : item.kind === 'video' ? '视频作品' : item.kind === 'audio' ? '音频作品' : item.kind === 'image' ? '图片作品' : '文件'}}</view><text></text></view>
+      <view class="output-actions"><button wx:if="{{item.kind === 'image'}}" class="secondary" data-id="{{item.id}}" bindtap="editRegion">局部编辑</button><button class="secondary" data-id="{{item.id}}" bindtap="preview" disabled="{{item.loading}}" loading="{{item.loading}}">{{item.path ? '查看预览' : '加载预览'}}</button><button wx:if="{{item.canSave}}" class="secondary" data-id="{{item.id}}" bindtap="save" disabled="{{savingId !== ''}}" loading="{{savingId === item.id}}">保存相册</button></view>
+      <view wx:if="{{item.error}}" class="error">{{item.error}}</view>
+    </view>
+    <view class="card" wx:if="{{task.prompt}}"><view class="section-title">创作描述</view><text class="prompt-text" selectable="true">{{task.prompt}}</text></view>
+    <view class="card" wx:if="{{events.length}}"><view class="section-title">处理记录</view><view wx:for="{{events}}" wx:key="index" class="event"><view class="event-dot"></view><view class="event-main"><view>{{item.message}}</view><text>{{item.time}}</text></view></view></view>
+  </block>
+  <view wx:if="{{error}}" class="error">{{error}}</view>
+  <button class="back-list spaced" bindtap="list">返回任务中心</button>
+</view>

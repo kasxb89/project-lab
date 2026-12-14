@@ -1,0 +1,73 @@
+.create-page { padding-bottom:calc(184rpx + env(safe-area-inset-bottom)); }
+.create-page.has-action-error { padding-bottom:calc(340rpx + env(safe-area-inset-bottom)); }
+.page-heading { display:flex; justify-content:space-between; align-items:center; }
+.page-heading>.link { font-size:23rpx; min-height:88rpx; display:flex; align-items:center; }
+.tool-tabs { display:flex; gap:48rpx; margin:28rpx 0 32rpx; border-bottom:1rpx solid #d9ddcf; }
+.tool-tab { min-width:108rpx; padding:20rpx 2rpx 24rpx; color:#93998b; text-align:center; font-size:30rpx; }
+.tool-tab.active { color:#234e40; border-bottom:3rpx solid #234e40; margin-bottom:-2rpx; }
+.prompt-card { padding:26rpx 28rpx 18rpx; border:1rpx solid #d4d9cc; border-radius:8rpx; background:#fdfcf8; }
+.section-title { font-size:26rpx; font-weight:500; }
+.small-muted { font-size:21rpx; line-height:1.6; color:#929a88; }
+.prompt { display:block; width:100%; height:260rpx; padding:22rpx 0; font-size:31rpx; line-height:1.8; color:#1e2823; }
+.skill-pill { display:inline-flex; min-height:64rpx; align-items:center; gap:25rpx; color:#6f7d65; font-size:22rpx; }
+.skill-pill>text { color:#a1a995; }
+.section-line,.setting-head { display:flex; justify-content:space-between; align-items:center; }
+.material-section { border-bottom:1rpx solid #d9ddcf; padding:12rpx 0 24rpx; }
+.section-line { min-height:92rpx; }
+.count { margin-left:16rpx; font-family:Georgia,serif; color:#839079; font-size:23rpx; }
+.add-material { display:flex; align-items:center; min-height:88rpx; padding:0 0 0 26rpx; color:#234e40; background:transparent; font-size:24rpx; }
+.material-row { display:flex; align-items:center; gap:18rpx; padding:10rpx 0; }
+.material-icon { width:64rpx; height:64rpx; display:flex; align-items:center; justify-content:center; background:#e6e9dd; color:#6d7f61; font-size:23rpx; border-radius:4rpx; }
+.material-info { min-width:0; flex:1; font-size:25rpx; }
+.material-name { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.remove { display:flex; align-items:center; justify-content:center; width:74rpx; min-height:88rpx; color:#909a85; font-size:35rpx; }
+.settings-section { padding:30rpx 0; }
+.setting-head { margin-bottom:6rpx; }
+.state { font-size:21rpx; color:#52734f; }
+.state.mock { color:#99783b; }
+.model-row { display:flex; min-height:96rpx; align-items:center; justify-content:space-between; gap:30rpx; }
+.setting-value { max-width:78%; color:#234e40; text-align:right; font-size:25rpx; line-height:1.5; }
+.setting-value>text { margin-left:12rpx; }
+.parameter-grid,.setting-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:28rpx; }
+.parameter-field { min-width:0; padding:18rpx 0 12rpx; }
+.parameter-label { color:#7d8874; font-size:23rpx; }
+.parameter-control { display:flex; justify-content:space-between; align-items:center; min-height:80rpx; padding:18rpx 0; margin-top:6rpx; border-bottom:1rpx solid #d9ddcf; font-size:28rpx; line-height:1.5; color:#263f2e; }
+.parameter-control>text { color:#8e9b81; font-size:23rpx; margin-left:12rpx; }
+.numeric-control { width:100%; height:80rpx; }
+.parameter-text { width:100%; height:160rpx; margin-top:14rpx; padding:16rpx; border:1rpx solid #d9ddcf; border-radius:6rpx; background:#fdfcf8; font-size:25rpx; }
+.parameter-warning { color:#a3653d; font-size:23rpx; line-height:1.65; }
+.parameter-errors { margin-top:20rpx; }
+.parameter-invalid .parameter-control { border-color:#b97b56; }
+.parameter-options { display:flex; flex-wrap:wrap; gap:14rpx; font-size:24rpx; }
+.parameter-options label { min-height:80rpx; display:flex; align-items:center; }
+.parameter-options checkbox { transform:scale(.8); margin-left:-8rpx; }
+.parameter-field switch { margin-top:24rpx; transform:scale(.8); transform-origin:left center; }
+.target-field { margin-top:20rpx; }
+.fold-section { border-top:1rpx solid #d9ddcf; }
+.fold-heading { min-height:106rpx; display:flex; justify-content:space-between; align-items:center; font-size:26rpx; }
+.fold-heading>view { display:flex; align-items:center; gap:24rpx; color:#7f8c74; }
+.fold-value { font-size:22rpx; }
+.fold-body { padding-bottom:30rpx; }
+.setting-cell { min-height:112rpx; padding:18rpx 0; border-bottom:1rpx solid #d9ddcf; }
+.setting-cell>view { margin-top:12rpx; font-size:26rpx; color:#263f2e; }
+.setting-row { display:flex; align-items:center; justify-content:space-between; gap:18rpx; min-height:102rpx; border-bottom:1rpx solid #d9ddcf; font-size:25rpx; }
+.setting-row switch { transform:scale(.8); transform-origin:right center; }
+.native-title { padding-top:34rpx; }
+.native-settings .parameter-field { border-bottom:1rpx solid #d9ddcf; }
+.plain-button { min-height:88rpx; padding:22rpx 0; color:#6e7c65; background:transparent; font-size:24rpx; }
+.receipt { margin-top:28rpx; padding:28rpx; background:#e8ecdf; border-radius:8rpx; }
+.spaced-small { margin-top:14rpx; }
+.action-bar { position:fixed; z-index:10; bottom:0; left:0; right:0; padding:18rpx 40rpx calc(18rpx + env(safe-area-inset-bottom)); background:#f6f4ef; border-top:1rpx solid #dedfd3; }
+.create-page button.generate-button { display:flex; align-items:center; justify-content:space-between; width:100%; }
+.generate-button>text { font-size:30rpx; font-weight:400; }
+.action-error { padding:0 0 16rpx; color:#9c5d3e; font-size:23rpx; line-height:1.5; max-height:180rpx; overflow-y:auto; }
+.action-error>text { margin-left:16rpx; text-decoration:underline; }
+.signin { padding:44rpx 0; }
+.retry { display:block; margin-top:12rpx; }
+
+.setting-value,.parameter-control,.parameter-text{overflow-wrap:anywhere;word-break:break-word}.parameter-control{min-width:0}.parameter-options label{min-width:0;max-width:100%;overflow-wrap:anywhere}.model-row>text:first-child,.fold-heading>text:first-child{flex-shrink:0}
+
+button.director-entry{width:100%;margin-top:20rpx}.director-block{margin:20rpx 0}.director-text{display:block;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;line-height:1.8;margin-top:10rpx;color:#405447;font-size:25rpx}
+
+/* Presence only affects presentation; logical fold targets remain immediate. */
+.fold-body.fold-closing{pointer-events:none}

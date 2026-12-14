@@ -1,0 +1,32 @@
+<view class="page login-page motion-page {{reduceMotion ? 'motion-reduced' : ''}}">
+  <view class="title">登录云枢视频</view>
+  
+  <view class="tabs">
+    <view class="tab {{mode === 'wechat' ? 'selected' : ''}}" data-mode="wechat" bindtap="changeMode">微信登录</view>
+    <view class="tab {{mode === 'existing' ? 'selected' : ''}}" data-mode="existing" bindtap="changeMode">已有账号</view>
+  </view>
+  <view class="card" wx:if="{{mode === 'wechat'}}">
+    <view class="panel-title">使用当前微信</view>
+    <view class="muted spaced">首次登录将创建账号；已有账号请先登录，再绑定微信。</view>
+    <button class="primary spaced" bindtap="loginWechat" loading="{{busy || checking}}" disabled="{{busy || checking || !wechatConfigured || !legalReady || !agreed}}">微信登录 / 注册</button>
+    <view wx:if="{{!checking && !wechatConfigured}}" class="hint">微信登录暂未开通。</view>
+  </view>
+  <view class="card" wx:else>
+    <view class="panel-title">登录已有账号</view>
+    <view class="muted spaced">登录后可绑定微信，保留原账号素材与项目。</view>
+    <view class="channels spaced"><text class="{{channel === 'phone' ? 'link' : 'muted'}}" data-channel="phone" bindtap="changeChannel">手机号</text><text class="{{channel === 'email' ? 'link' : 'muted'}}" data-channel="email" bindtap="changeChannel">邮箱</text></view>
+    <input class="field spaced" value="{{destination}}" bindinput="changeDestination" placeholder="{{channel === 'phone' ? '手机号（国际号码请带区号）' : '邮箱地址'}}" type="text" maxlength="254" disabled="{{busy || sending}}" />
+    <view class="code-row spaced">
+      <input class="field code-input" value="{{code}}" bindinput="changeCode" placeholder="六位验证码" type="number" maxlength="6" disabled="{{busy}}" />
+      <button class="code-button" bindtap="sendCode" loading="{{sending}}" disabled="{{sending || busy || seconds > 0 || !otpConfigured || !legalReady || !agreed}}">{{seconds > 0 ? seconds + ' 秒' : '获取验证码'}}</button>
+    </view>
+    <button class="primary spaced" bindtap="verifyCode" loading="{{busy}}" disabled="{{busy || !otpConfigured || !legalReady || !agreed || !challengeId}}">登录已有账号</button>
+    <view wx:if="{{!checking && !otpConfigured}}" class="hint">短信和邮箱验证码登录暂未开通。</view>
+  </view>
+  <view class="consent">
+    <checkbox-group bindchange="changeAgreement"><label class="consent-label"><checkbox value="agreed" checked="{{agreed}}" color="#234e40" disabled="{{!legalReady || busy}}" /><text>我已阅读并同意</text></label></checkbox-group>
+    <view class="policy-links"><text class="link" data-kind="agreement" bindtap="openPolicy">《用户协议》</text><text class="link" data-kind="privacy" bindtap="openPolicy">《隐私政策》</text></view>
+  </view>
+  <view wx:if="{{!legalReady}}" class="hint">用户协议和隐私政策尚未发布，暂不能登录。</view>
+  <view wx:if="{{error}}" class="error">{{error}}<text class="retry" bindtap="retry">重新检查</text></view>
+</view>

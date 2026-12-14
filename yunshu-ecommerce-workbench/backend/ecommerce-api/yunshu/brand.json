@@ -1,0 +1,11 @@
+{
+  "name": "云枢影擎",
+  "description": "视频创作管理中枢",
+  "logoPath": "/yunshu-brand.svg",
+  "palette": {
+    "indigo": "#292568",
+    "violet": "#4B55D7",
+    "mint": "#7AF3DA",
+    "cloud": "#F4F6FF"
+  }
+}

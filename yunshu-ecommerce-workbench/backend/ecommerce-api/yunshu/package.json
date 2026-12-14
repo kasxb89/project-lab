@@ -1,0 +1,12 @@
+{
+  "name": "yunshu-video-local-backend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node runtime.mjs",
+    "gateway": "node start-gateway.mjs",
+    "check": "node check.mjs",
+    "test": "node --test runtime.test.mjs image-contract.test.mjs",
+    "test:smoke": "node --test backend-smoke.test.mjs"
+  }
+}

@@ -1,0 +1,12 @@
+export type LocalizedContentText={zh:string;en?:string};
+export type CreationContentCategory={id:string;label:LocalizedContentText;sortOrder:number;enabled:boolean};
+export type CreationContentTemplate={id:string;categoryId:string|null;title:LocalizedContentText;description:LocalizedContentText;prompt:LocalizedContentText;coverAssetId:string|null;demoVideoAssetId:string|null;sortOrder:number;status:'draft'|'published'};
+export type CreationContentPreset={id:string;label:LocalizedContentText;promptSuffix:LocalizedContentText;sortOrder:number;status:'draft'|'published'};
+export type CreationContentMode={title:LocalizedContentText;description:LocalizedContentText;promptPlaceholder:LocalizedContentText;categories:CreationContentCategory[];templates:CreationContentTemplate[];presets:CreationContentPreset[]};
+export type CreationContent={schemaVersion:1;revision:string;image:CreationContentMode;video:CreationContentMode};
+export function creationContentText(value?:LocalizedContentText|null):string;
+export function creationContentAssetUrl(id:string):string;
+export function parseCreationContentResponse(payload:unknown):CreationContent;
+export function loadCreationContent(options?:{signal?:AbortSignal;fetchImpl?:(path:string,options?:RequestInit)=>Promise<Response>}):Promise<CreationContent>;
+export function templateContentPrompt(template:CreationContentTemplate,maxLength:number):string;
+export function presetContentPrompt(current:string,preset:CreationContentPreset,maxLength:number):string;

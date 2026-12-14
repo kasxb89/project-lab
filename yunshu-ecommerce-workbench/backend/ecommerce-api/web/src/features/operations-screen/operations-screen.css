@@ -1,0 +1,380 @@
+/*
+Copyright (C) 2023-2026 QuantumNous
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as
+published by the Free Software Foundation, either version 3 of the
+License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+For commercial licensing, please contact support@quantumnous.com
+*/
+/* The dashboard owns its palette; the rest of the admin console is unchanged. */
+/* Operational data uses the shared paper system, including in fullscreen. */
+.operations-screen-host {
+  background: var(--background);
+}
+.operations-screen {
+  --ops-cyan: var(--chart-1);
+  --ops-blue: var(--chart-2);
+  --ops-green: var(--chart-3);
+  --ops-amber: var(--chart-4);
+  --ops-magenta: var(--chart-5);
+  --ops-axis: var(--muted-foreground);
+  --ops-grid: var(--border);
+  --ops-tooltip-bg: var(--popover);
+  position: relative;
+  container-type: inline-size;
+  container-name: ops-dashboard;
+  color: var(--foreground);
+  background: var(--background);
+  border-radius: 24px;
+}
+.operations-screen:fullscreen {
+  width: 100%;
+  min-height: 100%;
+  background: var(--background);
+}
+.operations-screen .ops-screen-layer {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 20px;
+}
+.operations-screen .ops-command-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 20px;
+  row-gap: 8px;
+}
+.operations-screen .ops-brand {
+  grid-column: 1;
+  grid-row: 1;
+}
+.operations-screen .ops-command-title {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+.operations-screen .ops-command-context {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1;
+  grid-row: 2;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted-foreground);
+  font-size: 14px;
+}
+.operations-screen .ops-kicker,
+.operations-screen .ops-context-empty {
+  color: var(--muted-foreground);
+}
+.operations-screen .ops-controls {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  justify-content: flex-end;
+}
+.operations-screen .ops-controls [aria-pressed='true'] {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.operations-screen .ops-command-description {
+  margin: 0;
+  max-width: 70ch;
+  color: var(--muted-foreground);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.operations-screen .ops-observation-rail {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.operations-screen .ops-status-light {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--foreground);
+}
+.operations-screen [data-state='failed'] .ops-status-light {
+  background: var(--destructive);
+}
+.operations-screen .ops-refresh-cadence {
+  font-size: 12px;
+}
+.operations-screen .ops-time-rail {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+.operations-screen .ops-time-cell {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  font-size: 14px;
+}
+.operations-screen .ops-time-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted-foreground);
+}
+.operations-screen .ops-time-label > svg {
+  width: 15px;
+  height: 15px;
+}
+.operations-screen time {
+  font-variant-numeric: tabular-nums;
+}
+.operations-screen .ops-filter-console {
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--card);
+  box-shadow: var(--shadow-sm);
+}
+.operations-screen .ops-filter-console > .grid {
+  align-items: end;
+}
+.operations-screen .ops-filter-console > p {
+  margin-top: 12px;
+  color: var(--muted-foreground);
+  font-size: 14px;
+}
+.operations-screen .ops-tab-scroll {
+  min-width: 0;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+.operations-screen .ops-tab-strip {
+  width: max-content;
+  padding: 4px;
+  border-radius: 18px;
+  background: var(--secondary);
+}
+.operations-screen .ops-tab {
+  min-height: 36px;
+  border-radius: 18px;
+  background: transparent;
+  color: var(--muted-foreground);
+  box-shadow: none;
+  font-size: 14px;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+.operations-screen .ops-tab:hover {
+  background: var(--accent);
+  color: var(--foreground);
+}
+.operations-screen .ops-tab[data-active] {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.operations-screen .ops-detail-link {
+  color: var(--foreground);
+  text-underline-offset: 4px;
+}
+.operations-screen .ops-screen-panel {
+  position: relative;
+}
+.operations-screen .ops-screen-panel [data-slot='table-container'] {
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--card);
+}
+.operations-screen .ops-screen-panel h3 {
+  font-size: 16px;
+  font-weight: 600;
+}
+.operations-screen .ops-chart-panel {
+  position: relative;
+  min-width: 0;
+  padding: 20px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--card);
+  box-shadow: var(--shadow-sm);
+}
+.operations-screen .ops-chart-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 16px;
+}
+.operations-screen .ops-chart-title {
+  color: var(--foreground);
+  font-size: 16px;
+  font-weight: 600;
+}
+.operations-screen .ops-chart-note {
+  max-width: 70ch;
+  color: var(--muted-foreground);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.ops-screen-popover {
+  border-color: var(--border);
+  color: var(--popover-foreground);
+  background: var(--popover);
+  box-shadow: var(--shadow-sm);
+}
+.operations-screen .ops-chart-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+.operations-screen .ops-chart-canvas {
+  height: 260px;
+  min-width: 0;
+}
+.operations-screen .ops-chart-canvas .recharts-cartesian-grid line {
+  stroke: var(--border);
+}
+.operations-screen .ops-chart-canvas .recharts-text {
+  fill: var(--muted-foreground);
+}
+.operations-screen .ops-chart-canvas .recharts-tooltip-cursor {
+  fill: var(--muted);
+}
+.operations-screen .ops-chart-canvas .ops-chart-tooltip {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--foreground);
+  background: var(--popover);
+  box-shadow: var(--shadow-sm);
+}
+.operations-screen .ops-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 16px;
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+.operations-screen .ops-hud-deck {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.operations-screen .ops-hud-core-slot {
+  min-width: 0;
+  grid-column: 1 / -1;
+}
+.operations-screen .ops-hud-flank {
+  min-width: 0;
+  align-self: stretch;
+}
+.operations-screen .ops-hud-flank .ops-chart-panel {
+  height: 100%;
+}
+.operations-screen .ops-hud-flank .ops-chart-header {
+  display: block;
+}
+.operations-screen .ops-hud-flank .ops-chart-note {
+  margin-top: 6px;
+}
+.operations-screen .ops-hud-flank details > summary {
+  color: var(--muted-foreground);
+  font-size: 14px;
+}
+.operations-screen .ops-hud-pending {
+  display: grid;
+  min-height: 260px;
+  place-items: center;
+  padding: 20px;
+  border: 1px dashed var(--border);
+  border-radius: 24px;
+  background: var(--card);
+  color: var(--muted-foreground);
+}
+.operations-screen .ops-hud-link {
+  display: none;
+}
+.operations-screen .ops-chart-empty {
+  display: grid;
+  min-height: 220px;
+  place-items: center;
+  color: var(--muted-foreground);
+}
+.operations-screen .ops-chart-empty [data-slot='empty-title'] {
+  color: var(--foreground);
+  font-size: 16px;
+}
+.operations-screen .ops-details-console {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--card);
+}
+.operations-screen .ops-detail-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+}
+.operations-screen .ops-details-trigger {
+  justify-content: flex-start;
+}
+.operations-screen .ops-details-trigger > svg {
+  transition: transform 150ms ease;
+}
+.operations-screen .ops-details-trigger[aria-expanded='true'] > svg {
+  transform: rotate(180deg);
+}
+.operations-screen .ops-details-content {
+  padding: 0 20px 20px;
+}
+@media (min-width: 1100px) {
+  .operations-screen .ops-hud-deck,
+  .operations-screen .ops-chart-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 680px) {
+  .operations-screen .ops-command-header {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .operations-screen .ops-controls {
+    grid-column: 1;
+    grid-row: 3;
+    justify-content: flex-start;
+  }
+  .operations-screen .ops-command-title {
+    font-size: 24px;
+  }
+  .operations-screen .ops-chart-panel,
+  .operations-screen .ops-filter-console {
+    padding: 16px;
+  }
+  .operations-screen .ops-detail-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .operations-screen .ops-tab,
+  .operations-screen .ops-details-trigger > svg {
+    transition: none;
+  }
+}

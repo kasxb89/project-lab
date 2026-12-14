@@ -1,0 +1,7 @@
+import type { Asset, ModelDescriptor } from './types';
+export interface YcapiSettings { providerParams?: Record<string, unknown>; prompt?: string; targetDuration?: number; [key: string]: unknown; }
+export interface YcapiValidationOptions { assets?: Asset[]; assetRoles?: Record<string, string>; tool?: string; requireAssets?: boolean; }
+export function validateYcapiSettings(input: YcapiSettings, model: ModelDescriptor | Record<string, unknown>, options?: YcapiValidationOptions): YcapiSettings;
+export function ycapiMaterialRequirements(model: ModelDescriptor | Record<string, unknown>, settings?: YcapiSettings): Record<string, { type: 'image' | 'video' | 'audio'; minItems: number; maxItems: number; [key: string]: unknown }>;
+export function validateYcapiAssets(input: { model: ModelDescriptor | Record<string, unknown>; settings?: YcapiSettings; assets?: Asset[]; assetRoles?: Record<string, string>; requireAssets?: boolean; requireMetadata?: boolean }): { groups: { image: Asset[]; video: Asset[]; audio: Asset[] }; requirements: ReturnType<typeof ycapiMaterialRequirements>; diagnostics: { video_total_duration_sec: number|null; audio_total_duration_sec: number|null } };
+export function buildYcapiParams(input: { model: ModelDescriptor | Record<string, unknown>; settings?: YcapiSettings; prompt?: string; assets?: Asset[]; assetRoles?: Record<string, string>; referenceUrls?: Record<string, string> | Map<string, string> }): Record<string, unknown>;

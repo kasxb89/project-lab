@@ -1,0 +1,60 @@
+<view class="page director-page motion-page {{reduceMotion ? 'motion-reduced' : ''}}">
+  <view class="page-heading"><view><view class="title">智能编导</view></view><button class="link" bindtap="openTasks">任务中心</button></view>
+  
+  <view wx:if="{{checking}}" class="card muted">正在核对登录状态…</view>
+  <view wx:elif="{{!authenticated}}" class="card"><view>登录后开始编导</view><button class="primary spaced" bindtap="login">微信登录</button></view>
+  <block wx:else>
+    <view class="card"><view class="section-title">角色引用 · {{boundRoleNames}}</view><picker wx:if="{{roles.length}}" range="{{roleNames}}" bindchange="chooseRole" disabled="{{locked || loading}}"><view class="setting-row"><text>选择已授权角色形象</text><text>选择 ›</text></view></picker><button class="link" bindtap="clearRoles" disabled="{{locked || loading}}">解除角色引用 · 保留图片</button><view class="small-muted">引用形象图片，不包含参考录音。</view></view>
+    <view class="card">
+      <button wx:if="{{draft.requireModelSelection || !draft.modelId}}" class="secondary spaced" bindtap="useCurrentModel" disabled="{{locked || loading}}">使用所选模型</button><view class="section-heading"><view class="section-title">创作方向</view><button class="link" disabled="{{busy || activeTask}}" bindtap="newDraft">新建</button></view>
+      <picker range="{{skills}}" value="{{skillIndex}}" disabled="{{locked || loading}}" bindchange="changeSkill"><view class="setting-row"><text>视频技能</text><text class="setting-value">{{skills[skillIndex]}} ›</text></view></picker>
+      <textarea class="prompt" maxlength="16000" value="{{draft.prompt}}" disabled="{{locked || loading}}" placeholder="描述创作方向、卖点与对白…" bindinput="changePrompt"/>
+      <view class="small-muted">至少选择一张图片或一段视频。</view>
+    </view>
+    <view class="card">
+      <view class="section-heading"><view class="section-title">素材与用途 · {{materials.length}} / 50</view><button class="link" disabled="{{locked || loading}}" bindtap="selectMaterials">选择 / 上传</button></view>
+      <view wx:if="{{!materials.length}}" class="empty-material">添加图片、视频或声音</view>
+      <view wx:for="{{materials}}" wx:key="id" class="material-row"><view class="material-kind">{{item.kind === 'image' ? '图' : item.kind === 'video' ? '影' : '音'}}</view><view class="material-info" data-id="{{item.id}}" bindtap="preview"><view class="material-name">{{item.name}}</view><view class="small-muted">{{item.role}} · 点按预览</view></view><button class="remove" data-id="{{item.id}}" disabled="{{locked || loading}}" bindtap="removeMaterial">×</button></view>
+    </view>
+    <view class="card">
+      <view class="section-title">全片设置</view>
+      <picker range="{{modelNames}}" value="{{modelIndex}}" disabled="{{locked || loading}}" bindchange="changeModel"><view class="setting-row"><text>出片模型</text><text class="setting-value">{{modelName}} · {{modelState}} ›</text></view></picker>
+      <button wx:if="{{models.length}}" class="secondary spaced" disabled="{{locked || loading}}" bindtap="applySelectedModel">应用 {{modelNames[modelIndex]}} 支持的参数</button>
+      <view class="setting-grid">
+        <picker range="{{ratios}}" value="{{ratioIndex}}" disabled="{{locked || loading || !ratios.length}}" bindchange="changeRatio"><view class="setting-cell"><text>画幅</text><view>{{draft.ratio}} ›</view></view></picker>
+        <picker range="{{durationLabels}}" value="{{durationIndex}}" disabled="{{locked || loading || !durations.length}}" bindchange="changeDuration"><view class="setting-cell"><text>目标时长</text><view>{{draft.duration}} 秒 ›</view></view></picker>
+        <picker range="{{resolutions}}" value="{{resolutionIndex}}" disabled="{{locked || loading || !resolutions.length}}" bindchange="changeResolution"><view class="setting-cell"><text>视频清晰度</text><view>{{draft.resolution}} ›</view></view></picker>
+        <picker range="{{languages}}" value="{{languageIndex}}" disabled="{{locked || loading}}" bindchange="changeLanguage"><view class="setting-cell"><text>对白语言</text><view>{{languages[languageIndex]}} ›</view></view></picker>
+      </view>
+      <view class="setting-row"><text>生成声音</text><switch checked="{{draft.audio}}" color="#234e40" disabled="{{locked || loading}}" bindchange="changeAudio"/></view>
+      <view class="small-muted">{{referenceHint}}</view><view wx:if="{{referenceMode}}" class="small-muted">{{referenceMode}}</view><view wx:if="{{renderIssue}}" class="error">{{renderIssue}}</view><view class="small-muted">切换出片模型保留导演稿与原目标；修改素材或全片内容后需重新编导。</view>
+    </view>
+    <view wx:if="{{notice}}" class="notice">{{notice}}</view>
+    <view wx:if="{{planningState}}" class="receipt"><view class="section-title">编导提交已记录</view><view class="small-muted">{{planningState === 'known' ? '导演稿完成后可编辑确认。' : '结果待核对，请查看原任务，勿重复提交。'}}</view><view class="actions"><button class="link" bindtap="refresh" disabled="{{busy || loading}}">核对原任务</button><button class="link" bindtap="openTasks">查看任务中心</button><button class="link" bindtap="replan" disabled="{{busy || activeTask}}">重新编导</button></view></view>
+    <button wx:else class="primary generate-button" data-phase="planning" loading="{{busy}}" disabled="{{busy || loading || activeTask}}" bindtap="submit">报价并生成导演稿</button>
+    <view wx:for="{{tasks}}" wx:key="id" class="card task-card"><view class="section-heading"><view class="section-title">{{item.title}} · {{item.status}}</view><text class="mode">{{item.mode}}</text></view><view class="small-muted">{{item.stage}}</view><progress wx:if="{{item.active}}" percent="{{item.progress}}" activeColor="#234e40" show-info/><view wx:if="{{item.error}}" class="error">{{item.error}}</view><button class="link" data-id="{{item.id}}" bindtap="openTask">查看任务 ›</button></view>
+    <view wx:if="{{draft.plan}}" class="plan-editor">
+      <view class="card"><view class="section-heading"><view class="section-title">导演稿 · {{draft.plan.scenes.length}} 镜</view><text class="state">{{draft.confirmed ? '已确认' : '待核对确认'}}</text></view><view class="small-muted">修改后需再次确认；对白超过15秒请拆镜。</view><view class="field-label">全片标题</view><input value="{{draft.plan.title}}" maxlength="200" disabled="{{locked}}" data-field="title" bindinput="editPlan"/><view class="field-label">全片概述</view><textarea value="{{draft.plan.summary}}" maxlength="8000" disabled="{{locked}}" data-field="summary" bindinput="editPlan" class="plan-text"/>
+        <view wx:if="{{draft.plan.visualStyle}}" class="preserved"><text>视觉风格</text><view>{{draft.plan.visualStyle}}</view></view><view wx:if="{{draft.plan.continuity}}" class="preserved"><text>全片连续性</text><view>{{draft.plan.continuity}}</view></view><view wx:if="{{draft.plan.constraints}}" class="preserved"><text>保持与禁止</text><view>{{draft.plan.constraints}}</view></view><view wx:if="{{draft.plan.audioDirections}}" class="preserved"><text>声音设计</text><view>{{draft.plan.audioDirections}}</view></view>
+        <view wx:for="{{draft.plan.notes}}" wx:key="*this" class="small-muted note">待核对：{{item}}</view>
+      </view>
+      <view wx:for="{{draft.plan.scenes}}" wx:for-item="scene" wx:for-index="sceneIndex" wx:key="id" class="card shot-card">
+        <view class="section-heading"><view class="section-title">镜头 {{sceneIndex + 1}} · {{sceneViews[sceneIndex].durationLabel}}</view><button class="link" data-index="{{sceneIndex}}" disabled="{{locked || draft.plan.scenes.length >= 48}}" bindtap="splitScene">拆成两镜</button></view>
+        <view class="time-grid"><view><view class="field-label">开始 / 秒</view><input type="digit" value="{{scene.start}}" disabled="{{locked}}" data-index="{{sceneIndex}}" data-field="start" bindblur="editScene"/></view><view><view class="field-label">结束 / 秒</view><input type="digit" value="{{scene.end}}" disabled="{{locked}}" data-index="{{sceneIndex}}" data-field="end" bindblur="editScene"/></view></view>
+        <view class="field-label">镜头标题</view><input value="{{scene.title}}" maxlength="200" disabled="{{locked}}" data-index="{{sceneIndex}}" data-field="title" bindinput="editScene"/>
+        <view class="field-label">画面与动作</view><textarea class="plan-text" value="{{scene.description}}" maxlength="8000" disabled="{{locked}}" data-index="{{sceneIndex}}" data-field="description" bindinput="editScene"/>
+        <view class="field-label">确认的对白</view><textarea class="plan-text compact" value="{{scene.dialogue}}" maxlength="8000" disabled="{{locked}}" placeholder="无对白可留空" data-index="{{sceneIndex}}" data-field="dialogue" bindinput="editScene"/>
+        <view class="field-label">运镜与景别</view><textarea class="plan-text compact" value="{{scene.camera}}" maxlength="2000" disabled="{{locked}}" data-index="{{sceneIndex}}" data-field="camera" bindinput="editScene"/>
+        <view class="field-label">执行提示词</view><textarea class="plan-text" value="{{scene.prompt}}" maxlength="12000" disabled="{{locked}}" data-index="{{sceneIndex}}" data-field="prompt" bindinput="editScene"/>
+        <view class="field-label">本镜素材绑定</view><checkbox-group data-index="{{sceneIndex}}" bindchange="bindScene"><label wx:for="{{sceneViews[sceneIndex].materials}}" wx:for-item="material" wx:key="id" class="binding"><checkbox value="{{material.id}}" checked="{{material.checked}}" disabled="{{locked}}" color="#234e40"/><view><text>{{material.name}}</text><view class="small-muted">{{material.role}}</view></view></label></checkbox-group>
+        <view wx:if="{{sceneViews[sceneIndex].supporting.length}}" class="supporting-references"><view class="field-label">辅助图片</view><view class="small-muted">仅用于造型、色彩或环境参考；出镜主体的身份图片不能改为辅助。</view><checkbox-group data-index="{{sceneIndex}}" bindchange="bindSupporting"><label wx:for="{{sceneViews[sceneIndex].supporting}}" wx:for-item="material" wx:key="id" class="binding"><checkbox value="{{material.id}}" checked="{{material.checked}}" disabled="{{locked || material.disabled}}" color="#234e40"/><view><text>{{material.name}}</text><view class="small-muted">{{material.disabled ? '出镜主体身份参考' : '辅助参考，不新增人物'}}</view></view></label></checkbox-group></view>
+        <view wx:if="{{scene.speaker}}" class="small-muted">原稿说话者：{{scene.speaker}}</view><view wx:if="{{scene.purpose}}" class="small-muted">镜头目的：{{scene.purpose}}</view><view wx:if="{{scene.continuityIn}}" class="small-muted">入镜：{{scene.continuityIn}}</view><view wx:if="{{scene.continuityOut}}" class="small-muted">衔接：{{scene.continuityOut}}</view>
+      </view>
+      <view class="card"><view class="small-muted">时间线须从0连续到{{draft.duration}}秒，所选素材须分配到镜头。</view><button class="secondary spaced" disabled="{{locked || loading}}" bindtap="confirmPlan">{{draft.confirmed ? '重新核对导演稿' : '核对并确认当前稿'}}</button><button class="secondary spaced" disabled="{{locked || loading || !draft.confirmed}}" bindtap="applyToCreation">应用到视频创作</button><button wx:if="{{!videoState}}" class="primary spaced" data-phase="video" disabled="{{locked || loading || !draft.confirmed || renderIssue}}" bindtap="submit">按确认稿报价并生成视频</button></view>
+    </view>
+    <view wx:if="{{videoState}}" class="receipt"><view class="section-title">出片提交已记录</view><view class="small-muted">{{videoState === 'known' ? '在原任务中查看、恢复或保存成片。' : '结果待核对，请查看原任务，勿重复生成。'}}</view><button wx:if="{{videoTaskId}}" class="link" data-id="{{videoTaskId}}" bindtap="openTask">打开原出片任务 ›</button><button wx:else class="link" bindtap="openTasks">核对任务中心 ›</button><button wx:if="{{draft.plan}}" class="link" disabled="{{busy || activeTask}}" bindtap="newVideo">用当前稿另建出片</button></view>
+    <button class="plain-button" bindtap="refresh" disabled="{{loading || busy}}">{{loading ? '正在读取…' : '刷新状态'}}</button>
+  </block>
+  <view wx:if="{{error}}" class="error page-error">{{error}}</view>
+  <view wx:if="{{preview}}" class="preview-panel"><view class="section-heading"><text>{{preview.name}}</text><button class="link" bindtap="closePreview">关闭</button></view><video wx:if="{{preview.kind === 'video'}}" src="{{preview.path}}" controls/><audio wx:else src="{{preview.path}}" controls/></view>
+</view>

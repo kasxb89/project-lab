@@ -1,0 +1,30 @@
+.creative-quote-details{width:100%;max-width:100%;min-width:0;color:#24262b;font-size:13px;line-height:1.6}
+.creative-quote-details .cqd-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;margin:18px 0 12px;min-width:0}
+.creative-quote-details .cqd-metric{min-width:0;padding:15px 16px;border:1px solid #e6e8ec;border-radius:12px;background:#fff}
+.creative-quote-details .cqd-metric-primary{background:#f5f7fa;border-color:#dfe3e9}
+.creative-quote-details .cqd-metric-label{margin:0 0 7px;padding:0;color:#666b75;font-size:12px;line-height:1.5}
+.creative-quote-details .cqd-metric-value{display:block;margin:0;padding:0;max-width:100%;overflow-x:auto;color:#17191e;font-size:27px;font-weight:650;line-height:1.35;font-variant-numeric:tabular-nums}
+.creative-quote-details .cqd-amount{display:inline-flex;align-items:baseline;gap:5px;white-space:nowrap;word-break:normal;overflow-wrap:normal;font-variant-numeric:tabular-nums}
+.creative-quote-details .cqd-unit{font-size:13px;font-weight:400;color:#666b75;white-space:nowrap}
+.creative-quote-details .cqd-note{margin:10px 0 14px;padding:0;color:#707580;font-size:12px;line-height:1.7}
+.creative-quote-details .cqd-list{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin:0;padding:0;border:0;min-width:0}
+.creative-quote-details .cqd-list>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:12px;align-items:baseline;min-width:0;margin:0;padding:7px 0;flex:none;border:0}
+.creative-quote-details .cqd-list dt{min-width:0;margin:0;padding:0;color:#737984;font-size:12px;font-weight:400;line-height:1.65;white-space:normal;overflow-wrap:anywhere}
+.creative-quote-details .cqd-list dd{min-width:0;margin:0;padding:0;color:#30343b;font-size:13px;font-weight:500;line-height:1.65;text-align:right;white-space:normal;overflow-wrap:anywhere;overflow-x:auto}
+.creative-quote-details .cqd-disclosure{display:block;min-width:0;margin:15px 0 0;padding:0;border-top:1px solid #eceef1;color:#656b76;font-size:12px}
+.creative-quote-details .cqd-disclosure>summary{display:list-item;margin:0;padding:12px 0;cursor:pointer;list-style-position:inside;color:#525a67;font-size:12px;font-weight:500;line-height:1.6}
+.creative-quote-details .cqd-disclosure>summary:focus-visible{outline:2px solid #65758b;outline-offset:3px;border-radius:3px}
+.creative-quote-details .cqd-disclosure-content{min-width:0;padding:0 0 3px}
+.creative-quote-details .cqd-detail-heading{margin:14px 0 4px;padding:0;color:#5d6571;font-size:12px;font-weight:600;line-height:1.7}
+.creative-quote-details .cqd-rules{margin:12px 0 0;padding:0;color:#858b95;font-size:11px;line-height:1.85;white-space:normal;overflow-wrap:anywhere}
+.creative-quote-details .cqd-error{margin:12px 0;padding:12px;border:1px solid #ead1cd;border-radius:8px;background:#fff8f6;color:#ac4034;font-size:12px;line-height:1.7}
+@media(max-width:480px){
+  .creative-quote-details .cqd-summary{grid-template-columns:minmax(0,1fr);gap:9px}
+  .creative-quote-details .cqd-metric{padding:13px 14px}
+  .creative-quote-details .cqd-metric-value{font-size:26px}
+  .creative-quote-details .cqd-list>div{grid-template-columns:minmax(0,1fr);gap:3px;padding:8px 0}
+  .creative-quote-details .cqd-list dd{text-align:left}
+}
+.cqd-quote-context{margin:0 0 16px;padding:12px 14px;background:#f7f7f8;border-radius:10px;min-width:0;font-size:12px;line-height:1.65;color:#727277;overflow-wrap:anywhere}
+.cqd-quote-context>strong{display:block;color:#27272b;font-size:14px;font-weight:600;margin-bottom:4px}.cqd-quote-context>p{margin:2px 0}.cqd-quote-context .cqd-parameter-details{margin:8px 0 0}.cqd-quote-context .cqd-list{margin:8px 0 0}.cqd-quote-context .cqd-list>div{padding:5px 0}.cqd-quote-context .cqd-list dd{font-size:12px}
+.creation-quote-status{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 4px 0;color:#85858b;font-size:11px;line-height:1.5}.creation-quote-status>span{min-width:0;overflow-wrap:anywhere}.creation-quote-status button{flex-shrink:0;background:transparent;border:0;padding:3px;color:#4671a9;font-size:11px;cursor:pointer}.creation-quote-status button:disabled{opacity:.5;cursor:default}

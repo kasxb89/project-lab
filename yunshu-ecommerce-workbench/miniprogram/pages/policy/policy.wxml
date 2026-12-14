@@ -1,0 +1,8 @@
+<view class="page motion-page {{reduceMotion ? 'motion-reduced' : ''}}">
+  <view class="title">{{title}}</view>
+  <view wx:if="{{ready}}">
+    <view class="subtitle">版本 {{version}}</view>
+    <view class="paragraph" wx:for="{{paragraphs}}" wx:key="index">{{item}}</view>
+  </view>
+  <view wx:else class="hint">{{title}}暂未发布，当前无法登录。</view>
+</view>

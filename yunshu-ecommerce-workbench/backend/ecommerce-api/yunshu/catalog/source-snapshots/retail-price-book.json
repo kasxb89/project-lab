@@ -1,0 +1,5113 @@
+{
+  "version": "ycapi-retail-20261030-v1",
+  "checkedAt": "2026-10-29T16:31:18.204Z",
+  "fx": {
+    "usdCny": 6.6611,
+    "reference": "bank reference rate, not a card-settlement rate",
+    "quotedAtBeijing": "2026-10-30 00:06:08",
+    "source": "https://qq.cgbchina.com.cn/searchExchangePrice.gsp?internal_time=14",
+    "evidence": "official/fx.html"
+  },
+  "channelUpdates": [
+    {
+      "modelId": "gpt-5.4-nano",
+      "oldLaneId": "gpt-5.4-nano@example:demo-085",
+      "laneId": "gpt-5.4-nano@example:demo-025",
+      "rates": {
+        "input": 0.49965,
+        "output": 3.1224
+      },
+      "rateVerifiedAt": "2026-10-30T04:12:13.411Z",
+      "reason": "示例渠道切换，采购成本仅供本地测试。",
+      "evidence": "公开示例没有供应商核价凭证，请在部署前独立核价。"
+    }
+  ],
+  "rows": [
+    {
+      "modelId": "claude-fable-5",
+      "name": "CL Fable 5",
+      "category": "chat",
+      "parameter": "非缓存文本输入",
+      "direction": "input",
+      "unit": "CNY / million tokens",
+      "procurementCny": 24.979125,
+      "retailCny": 33.3055,
+      "officialCny": 66.611,
+      "procurementZhe": 3.75,
+      "retailZhe": 5,
+      "laneId": "claude-fable-5@example:demo-001",
+      "requiresPinnedLane": true,
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "officialOriginal": {
+        "amount": 10,
+        "currency": "USD"
+      },
+      "officialConditions": "全球 Standard 普通按量、非缓存输入；无 Batch、缓存写入或美国限定部署加价。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "claude-fable-5",
+      "name": "CL Fable 5",
+      "category": "chat",
+      "parameter": "文本输出（含计费推理）",
+      "direction": "output",
+      "unit": "CNY / million tokens",
+      "procurementCny": 124.895625,
+      "retailCny": 166.5275,
+      "officialCny": 333.055,
+      "procurementZhe": 3.75,
+      "retailZhe": 5,
+      "laneId": "claude-fable-5@example:demo-001",
+      "requiresPinnedLane": true,
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "officialOriginal": {
+        "amount": 50,
+        "currency": "USD"
+      },
+      "officialConditions": "全球 Standard 普通按量、非缓存输入；无 Batch、缓存写入或美国限定部署加价。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "claude-fable-5-1",
+      "name": "CL Fable 5.1",
+      "category": "chat",
+      "parameter": "非缓存文本输入",
+      "direction": "input",
+      "unit": "CNY / million tokens",
+      "procurementCny": 24.979125,
+      "retailCny": 33.3055,
+      "officialCny": 66.611,
+      "procurementZhe": 3.75,
+      "retailZhe": 5,
+      "laneId": "claude-fable-5-1@example:demo-002",
+      "requiresPinnedLane": true,
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "officialOriginal": {
+        "amount": 10,
+        "currency": "USD"
+      },
+      "officialConditions": "全球 Standard 普通按量、非缓存输入；无 Batch、缓存写入或美国限定部署加价。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "claude-fable-5-1",
+      "name": "CL Fable 5.1",
+      "category": "chat",
+      "parameter": "文本输出（含计费推理）",
+      "direction": "output",
+      "unit": "CNY / million tokens",
+      "procurementCny": 124.895625,
+      "retailCny": 166.5275,
+      "officialCny": 333.055,
+      "procurementZhe": 3.75,
+      "retailZhe": 5,
+      "laneId": "claude-fable-5-1@example:demo-002",
+      "requiresPinnedLane": true,
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "officialOriginal": {
+        "amount": 50,
+        "currency": "USD"
+      },
+      "officialConditions": "全球 Standard 普通按量、非缓存输入；无 Batch、缓存写入或美国限定部署加价。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "claude-haiku-4-5",
+      "name": "CL Haiku 4.5",
+      "category": "chat",
+      "parameter": "非缓存文本输入",
+      "direction": "input",
+      "unit": "CNY / million tokens",
+      "procurementCny": 2.49795,
+      "retailCny": 3.3306,
+      "officialCny": 6.6611,
+      "procurementZhe": 3.750056297008,
+      "retailZhe": 5.000075062677335,
+      "laneId": "claude-haiku-4-5@example:demo-003",
+      "requiresPinnedLane": true,
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "officialOriginal": {
+        "amount": 1,
+        "currency": "USD"
+      },
+      "officialConditions": "全球 Standard 普通按量、非缓存输入；无 Batch、缓存写入或美国限定部署加价。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "claude-haiku-4-5",
+      "name": "CL Haiku 4.5",
+      "category": "chat",
+      "parameter": "文本输出（含计费推理）",
+      "direction": "output",
+      "unit": "CNY / million tokens",
+      "procurementCny": 12.4896,
+      "retailCny": 16.6528,
+      "officialCny": 33.3055,
+      "procurementZhe": 3.750011259402,
+      "retailZhe": 5.000015012535467,
+      "laneId": "claude-haiku-4-5@example:demo-003",
+      "requiresPinnedLane": true,
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "officialOriginal": {
+        "amount": 5,
+        "currency": "USD"
+      },
+      "officialConditions": "全球 Standard 普通按量、非缓存输入；无 Batch、缓存写入或美国限定部署加价。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "claude-opus-4-6",
+      "name": "CL Opus 4.6",
+      "category": "chat",
+      "parameter": "非缓存文本输入",
+      "direction": "input",
+      "unit": "CNY / million tokens",
+      "procurementCny": 12.4896,
+      "retailCny": 16.6528,
+      "officialCny": 33.3055,
+      "procurementZhe": 3.750011259402,
+      "retailZhe": 5.000015012535467,
+      "laneId": "claude-opus-4-6@example:demo-004",
+      "requiresPinnedLane": true,
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "officialOriginal": {
+        "amount": 5,
+        "currency": "USD"
+      },
+      "officialConditions": "全球 Standard 普通按量、非缓存输入；无 Batch、缓存写入或美国限定部署加价。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "claude-opus-4-6",
+      "name": "CL Opus 4.6",
+      "category": "chat",
+      "parameter": "文本输出（含计费推理）",
+      "direction": "output",
+      "unit": "CNY / million tokens",
+      "procurementCny": 62.44785,
+      "retailCny": 83.2638,
+      "officialCny": 166.5275,
+      "procurementZhe": 3.75000225188,
+      "retailZhe": 5.0000030025070945,
+      "laneId": "claude-opus-4-6@example:demo-004",
+      "requiresPinnedLane": true,
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "officialOriginal": {
+        "amount": 25,
+        "currency": "USD"
+      },
+      "officialConditions": "全球 Standard 普通按量、非缓存输入；无 Batch、缓存写入或美国限定部署加价。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "claude-opus-4-7",
+      "name": "CL Opus 4.7",
+      "category": "chat",
+      "parameter": "非缓存文本输入",
+      "direction": "input",
+      "unit": "CNY / million tokens",
+      "procurementCny": 12.4896,
+      "retailCny": 16.6528,
+      "officialCny": 33.3055,
+      "procurementZhe": 3.750011259402,
+      "retailZhe": 5.000015012535467,
+      "laneId": "claude-opus-4-7@example:demo-005",
+      "requiresPinnedLane": true,
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "officialOriginal": {
+        "amount": 5,
+        "currency": "USD"
+      },
+      "officialConditions": "全球 Standard 普通按量、非缓存输入；无 Batch、缓存写入或美国限定部署加价。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "claude-opus-4-7",
+      "name": "CL Opus 4.7",
+      "category": "chat",
+      "parameter": "文本输出（含计费推理）",
+      "direction": "output",
+      "unit": "CNY / million tokens",
+      "procurementCny": 62.44785,
+      "retailCny": 83.2638,
+      "officialCny": 166.5275,
+      "procurementZhe": 3.75000225188,
+      "retailZhe": 5.0000030025070945,
+      "laneId": "claude-opus-4-7@example:demo-005",
+      "requiresPinnedLane": true,
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "officialOriginal": {
+        "amount": 25,
+        "currency": "USD"
+      },
+      "officialConditions": "全球 Standard 普通按量、非缓存输入；无 Batch、缓存写入或美国限定部署加价。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "claude-opus-4-8",
+      "name": "CL Opus 4.8",
+      "category": "chat",
+      "parameter": "非缓存文本输入",
+      "direction": "input",
+      "unit": "CNY / million tokens",
+      "procurementCny": 12.4896,
+      "retailCny": 16.6528,
+      "officialCny": 33.3055,
+      "procurementZhe": 3.750011259402,
+      "retailZhe": 5.000015012535467,
+      "laneId": "claude-opus-4-8@example:demo-006",
+      "requiresPinnedLane": true,
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "officialOriginal": {
+        "amount": 5,
+        "currency": "USD"
+      },
+      "officialConditions": "全球 Standard 普通按量、非缓存输入；无 Batch、缓存写入或美国限定部署加价。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "claude-opus-4-8",
+      "name": "CL Opus 4.8",
+      "category": "chat",
+      "parameter": "文本输出（含计费推理）",
+      "direction": "output",
+      "unit": "CNY / million tokens",
+      "procurementCny": 62.44785,
+      "retailCny": 83.2638,
+      "officialCny": 166.5275,
+      "procurementZhe": 3.75000225188,
+      "retailZhe": 5.0000030025070945,
+      "laneId": "claude-opus-4-8@example:demo-006",
+      "requiresPinnedLane": true,
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "officialOriginal": {
+        "amount": 25,
+        "currency": "USD"
+      },
+      "officialConditions": "全球 Standard 普通按量、非缓存输入；无 Batch、缓存写入或美国限定部署加价。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "claude-opus-5",
+      "name": "CL Opus 5",
+      "category": "chat",
+      "parameter": "非缓存文本输入",
+      "direction": "input",
+      "unit": "CNY / million tokens",
+      "procurementCny": 12.4896,
+      "retailCny": 16.6528,
+      "officialCny": 33.3055,
+      "procurementZhe": 3.750011259402,
+      "retailZhe": 5.000015012535467,
+      "laneId": "claude-opus-5@example:demo-007",
+      "requiresPinnedLane": true,
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "officialOriginal": {
+        "amount": 5,
+        "currency": "USD"
+      },
+      "officialConditions": "全球 Standard 普通按量、非缓存输入；无 Batch、缓存写入或美国限定部署加价。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "claude-opus-5",
+      "name": "CL Opus 5",
+      "category": "chat",
+      "parameter": "文本输出（含计费推理）",
+      "direction": "output",
+      "unit": "CNY / million tokens",
+      "procurementCny": 62.44785,
+      "retailCny": 83.2638,
+      "officialCny": 166.5275,
+      "procurementZhe": 3.75000225188,
+      "retailZhe": 5.0000030025070945,
+      "laneId": "claude-opus-5@example:demo-007",
+      "requiresPinnedLane": true,
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "officialOriginal": {
+        "amount": 25,
+        "currency": "USD"
+      },
+      "officialConditions": "全球 Standard 普通按量、非缓存输入；无 Batch、缓存写入或美国限定部署加价。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "claude-opus-5-5",
+      "name": "CL Opus 5.5",
+      "category": "chat",
+      "parameter": "非缓存文本输入",
+      "direction": "input",
+      "unit": "CNY / million tokens",
+      "procurementCny": 9.99165,
+      "retailCny": 13.3222,
+      "officialCny": 26.6444,
+      "procurementZhe": 3.75,
+      "retailZhe": 5,
+      "laneId": "claude-opus-5-5@example:demo-008",
+      "requiresPinnedLane": true,
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "officialOriginal": {
+        "amount": 4,
+        "currency": "USD"
+      },
+      "officialConditions": "全球 Standard 普通按量、非缓存输入；无 Batch、缓存写入或美国限定部署加价。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "claude-opus-5-5",
+      "name": "CL Opus 5.5",
+      "category": "chat",
+      "parameter": "文本输出（含计费推理）",
+      "direction": "output",
+      "unit": "CNY / million tokens",
+      "procurementCny": 49.95825,
+      "retailCny": 66.611,
+      "officialCny": 133.222,
+      "procurementZhe": 3.75,
+      "retailZhe": 5,
+      "laneId": "claude-opus-5-5@example:demo-008",
+      "requiresPinnedLane": true,
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "officialOriginal": {
+        "amount": 20,
+        "currency": "USD"
+      },
+      "officialConditions": "全球 Standard 普通按量、非缓存输入；无 Batch、缓存写入或美国限定部署加价。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "claude-sonnet-4-6",
+      "name": "CL Sonnet 4.6",
+      "category": "chat",
+      "parameter": "非缓存文本输入",
+      "direction": "input",
+      "unit": "CNY / million tokens",
+      "procurementCny": 7.493775,
+      "retailCny": 9.9917,
+      "officialCny": 19.9833,
+      "procurementZhe": 3.750018765669,
+      "retailZhe": 5.000025020892444,
+      "laneId": "claude-sonnet-4-6@example:demo-009",
+      "requiresPinnedLane": true,
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "officialOriginal": {
+        "amount": 3,
+        "currency": "USD"
+      },
+      "officialConditions": "全球 Standard 普通按量、非缓存输入；无 Batch、缓存写入或美国限定部署加价。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "claude-sonnet-4-6",
+      "name": "CL Sonnet 4.6",
+      "category": "chat",
+      "parameter": "文本输出（含计费推理）",
+      "direction": "output",
+      "unit": "CNY / million tokens",
+      "procurementCny": 37.468725,
+      "retailCny": 49.9583,
+      "officialCny": 99.9165,
+      "procurementZhe": 3.750003753134,
+      "retailZhe": 5.000005004178489,
+      "laneId": "claude-sonnet-4-6@example:demo-009",
+      "requiresPinnedLane": true,
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "officialOriginal": {
+        "amount": 15,
+        "currency": "USD"
+      },
+      "officialConditions": "全球 Standard 普通按量、非缓存输入；无 Batch、缓存写入或美国限定部署加价。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "claude-sonnet-5",
+      "name": "CL Sonnet 5",
+      "category": "chat",
+      "parameter": "非缓存文本输入",
+      "direction": "input",
+      "unit": "CNY / million tokens",
+      "procurementCny": 4.995825,
+      "retailCny": 6.6611,
+      "officialCny": 13.3222,
+      "procurementZhe": 3.75,
+      "retailZhe": 5,
+      "laneId": "claude-sonnet-5@example:demo-010",
+      "requiresPinnedLane": true,
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "officialOriginal": {
+        "amount": 2,
+        "currency": "USD"
+      },
+      "officialConditions": "全球 Standard 普通按量、非缓存输入；无 Batch、缓存写入或美国限定部署加价。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "claude-sonnet-5",
+      "name": "CL Sonnet 5",
+      "category": "chat",
+      "parameter": "文本输出（含计费推理）",
+      "direction": "output",
+      "unit": "CNY / million tokens",
+      "procurementCny": 24.979125,
+      "retailCny": 33.3055,
+      "officialCny": 66.611,
+      "procurementZhe": 3.75,
+      "retailZhe": 5,
+      "laneId": "claude-sonnet-5@example:demo-010",
+      "requiresPinnedLane": true,
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "officialOriginal": {
+        "amount": 10,
+        "currency": "USD"
+      },
+      "officialConditions": "全球 Standard 普通按量、非缓存输入；无 Batch、缓存写入或美国限定部署加价。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "claude-sonnet-5-5",
+      "name": "CL Sonnet 5.5",
+      "category": "chat",
+      "parameter": "非缓存文本输入",
+      "direction": "input",
+      "unit": "CNY / million tokens",
+      "procurementCny": 4.995825,
+      "retailCny": 6.6611,
+      "officialCny": 13.3222,
+      "procurementZhe": 3.75,
+      "retailZhe": 5,
+      "laneId": "claude-sonnet-5-5@example:demo-011",
+      "requiresPinnedLane": true,
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "officialOriginal": {
+        "amount": 2,
+        "currency": "USD"
+      },
+      "officialConditions": "全球 Standard 普通按量、非缓存输入；无 Batch、缓存写入或美国限定部署加价。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "claude-sonnet-5-5",
+      "name": "CL Sonnet 5.5",
+      "category": "chat",
+      "parameter": "文本输出（含计费推理）",
+      "direction": "output",
+      "unit": "CNY / million tokens",
+      "procurementCny": 24.979125,
+      "retailCny": 33.3055,
+      "officialCny": 66.611,
+      "procurementZhe": 3.75,
+      "retailZhe": 5,
+      "laneId": "claude-sonnet-5-5@example:demo-011",
+      "requiresPinnedLane": true,
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "officialOriginal": {
+        "amount": 10,
+        "currency": "USD"
+      },
+      "officialConditions": "全球 Standard 普通按量、非缓存输入；无 Batch、缓存写入或美国限定部署加价。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "gemini-3.1-flash-lite",
+      "name": "GM-3.1 Flash Lite",
+      "category": "chat",
+      "parameter": "非缓存文本输入",
+      "direction": "input",
+      "unit": "CNY / million tokens",
+      "procurementCny": 0.624525,
+      "retailCny": 0.8327,
+      "officialCny": 1.665275,
+      "procurementZhe": 3.75028148504,
+      "retailZhe": 5.000375313386678,
+      "laneId": "gemini-3.1-flash-lite@example:demo-012",
+      "requiresPinnedLane": true,
+      "source": "https://ai.google.dev/gemini-api/docs/pricing",
+      "officialOriginal": {
+        "amount": 0.25,
+        "currency": "USD"
+      },
+      "officialConditions": "Standard 非缓存文本输入、文本输出。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "gemini-3.1-flash-lite",
+      "name": "GM-3.1 Flash Lite",
+      "category": "chat",
+      "parameter": "文本输出（含计费推理）",
+      "direction": "output",
+      "unit": "CNY / million tokens",
+      "procurementCny": 3.746925,
+      "retailCny": 4.9959,
+      "officialCny": 9.99165,
+      "procurementZhe": 3.750056297008,
+      "retailZhe": 5.000075062677335,
+      "laneId": "gemini-3.1-flash-lite@example:demo-012",
+      "requiresPinnedLane": true,
+      "source": "https://ai.google.dev/gemini-api/docs/pricing",
+      "officialOriginal": {
+        "amount": 1.5,
+        "currency": "USD"
+      },
+      "officialConditions": "Standard 非缓存文本输入、文本输出。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "gemini-3.5-flash",
+      "name": "GM-3.5 Flash",
+      "category": "chat",
+      "parameter": "非缓存文本输入",
+      "direction": "input",
+      "unit": "CNY / million tokens",
+      "procurementCny": 3.746925,
+      "retailCny": 4.9959,
+      "officialCny": 9.99165,
+      "procurementZhe": 3.750056297008,
+      "retailZhe": 5.000075062677335,
+      "laneId": "gemini-3.5-flash@example:demo-013",
+      "requiresPinnedLane": true,
+      "source": "https://cloud.google.com/model-garden/pricing",
+      "officialOriginal": {
+        "amount": 1.5,
+        "currency": "USD"
+      },
+      "officialConditions": "Google Cloud Global Standard；Gemini Developer API 的此型号已弃用并转向 3.6 Flash，不能混用该平台的接续价。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "gemini-3.5-flash",
+      "name": "GM-3.5 Flash",
+      "category": "chat",
+      "parameter": "文本输出（含计费推理）",
+      "direction": "output",
+      "unit": "CNY / million tokens",
+      "procurementCny": 22.48125,
+      "retailCny": 29.975,
+      "officialCny": 59.9499,
+      "procurementZhe": 3.750006255223,
+      "retailZhe": 5.000008340297482,
+      "laneId": "gemini-3.5-flash@example:demo-013",
+      "requiresPinnedLane": true,
+      "source": "https://cloud.google.com/model-garden/pricing",
+      "officialOriginal": {
+        "amount": 9,
+        "currency": "USD"
+      },
+      "officialConditions": "Google Cloud Global Standard；Gemini Developer API 的此型号已弃用并转向 3.6 Flash，不能混用该平台的接续价。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "gemini-3.5-flash-lite",
+      "name": "GM-3.5 Flash Lite",
+      "category": "chat",
+      "parameter": "非缓存文本输入",
+      "direction": "input",
+      "unit": "CNY / million tokens",
+      "procurementCny": 0.7494,
+      "retailCny": 0.9992,
+      "officialCny": 1.99833,
+      "procurementZhe": 3.750131359685,
+      "retailZhe": 5.000175146247116,
+      "laneId": "gemini-3.5-flash-lite@example:demo-014",
+      "requiresPinnedLane": true,
+      "source": "https://ai.google.dev/gemini-api/docs/pricing",
+      "officialOriginal": {
+        "amount": 0.3,
+        "currency": "USD"
+      },
+      "officialConditions": "Standard 非缓存文本输入、文本输出。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "gemini-3.5-flash-lite",
+      "name": "GM-3.5 Flash Lite",
+      "category": "chat",
+      "parameter": "文本输出（含计费推理）",
+      "direction": "output",
+      "unit": "CNY / million tokens",
+      "procurementCny": 6.2448,
+      "retailCny": 8.3264,
+      "officialCny": 16.65275,
+      "procurementZhe": 3.750011259402,
+      "retailZhe": 5.000015012535467,
+      "laneId": "gemini-3.5-flash-lite@example:demo-014",
+      "requiresPinnedLane": true,
+      "source": "https://ai.google.dev/gemini-api/docs/pricing",
+      "officialOriginal": {
+        "amount": 2.5,
+        "currency": "USD"
+      },
+      "officialConditions": "Standard 非缓存文本输入、文本输出。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "gemini-3.6-flash",
+      "name": "GM-3.6 Flash",
+      "category": "chat",
+      "parameter": "非缓存文本输入",
+      "direction": "input",
+      "unit": "CNY / million tokens",
+      "procurementCny": 1.8735,
+      "retailCny": 2.498,
+      "officialCny": 4.995825,
+      "procurementZhe": 3.750131359685,
+      "retailZhe": 5.000175146247116,
+      "laneId": "gemini-3.6-flash@example:demo-015",
+      "requiresPinnedLane": true,
+      "source": "https://ai.google.dev/gemini-api/docs/pricing",
+      "officialOriginal": {
+        "amount": 0.75,
+        "currency": "USD"
+      },
+      "officialConditions": "普通 Standard；公开优惠价截至 2026-12-31。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "gemini-3.6-flash",
+      "name": "GM-3.6 Flash",
+      "category": "chat",
+      "parameter": "文本输出（含计费推理）",
+      "direction": "output",
+      "unit": "CNY / million tokens",
+      "procurementCny": 9.3672,
+      "retailCny": 12.4896,
+      "officialCny": 24.979125,
+      "procurementZhe": 3.750011259402,
+      "retailZhe": 5.000015012535467,
+      "laneId": "gemini-3.6-flash@example:demo-015",
+      "requiresPinnedLane": true,
+      "source": "https://ai.google.dev/gemini-api/docs/pricing",
+      "officialOriginal": {
+        "amount": 3.75,
+        "currency": "USD"
+      },
+      "officialConditions": "普通 Standard；公开优惠价截至 2026-12-31。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "gemini-3.7-flash",
+      "name": "GM-3.7 Flash",
+      "category": "chat",
+      "parameter": "非缓存文本输入",
+      "direction": "input",
+      "unit": "CNY / million tokens",
+      "procurementCny": 1.8735,
+      "retailCny": 2.498,
+      "officialCny": 4.995825,
+      "procurementZhe": 3.750131359685,
+      "retailZhe": 5.000175146247116,
+      "laneId": "gemini-3.7-flash@example:demo-016",
+      "requiresPinnedLane": true,
+      "source": "https://cloud.google.com/model-garden/pricing",
+      "officialOriginal": {
+        "amount": 0.75,
+        "currency": "USD"
+      },
+      "officialConditions": "Global Standard；公开优惠价截至 2026-12-31。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "gemini-3.7-flash",
+      "name": "GM-3.7 Flash",
+      "category": "chat",
+      "parameter": "文本输出（含计费推理）",
+      "direction": "output",
+      "unit": "CNY / million tokens",
+      "procurementCny": 9.3672,
+      "retailCny": 12.4896,
+      "officialCny": 24.979125,
+      "procurementZhe": 3.750011259402,
+      "retailZhe": 5.000015012535467,
+      "laneId": "gemini-3.7-flash@example:demo-016",
+      "requiresPinnedLane": true,
+      "source": "https://cloud.google.com/model-garden/pricing",
+      "officialOriginal": {
+        "amount": 3.75,
+        "currency": "USD"
+      },
+      "officialConditions": "Global Standard；公开优惠价截至 2026-12-31。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "gemini-3.8-flash",
+      "name": "GM-3.8 Flash",
+      "category": "chat",
+      "parameter": "非缓存文本输入",
+      "direction": "input",
+      "unit": "CNY / million tokens",
+      "procurementCny": 1.8735,
+      "retailCny": 2.498,
+      "officialCny": 4.995825,
+      "procurementZhe": 3.750131359685,
+      "retailZhe": 5.000175146247116,
+      "laneId": "gemini-3.8-flash@example:demo-017",
+      "requiresPinnedLane": true,
+      "source": "https://ai.google.dev/gemini-api/docs/pricing",
+      "officialOriginal": {
+        "amount": 0.75,
+        "currency": "USD"
+      },
+      "officialConditions": "普通 Standard；公开优惠价截至 2026-12-31。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "gemini-3.8-flash",
+      "name": "GM-3.8 Flash",
+      "category": "chat",
+      "parameter": "文本输出（含计费推理）",
+      "direction": "output",
+      "unit": "CNY / million tokens",
+      "procurementCny": 9.3672,
+      "retailCny": 12.4896,
+      "officialCny": 24.979125,
+      "procurementZhe": 3.750011259402,
+      "retailZhe": 5.000015012535467,
+      "laneId": "gemini-3.8-flash@example:demo-017",
+      "requiresPinnedLane": true,
+      "source": "https://ai.google.dev/gemini-api/docs/pricing",
+      "officialOriginal": {
+        "amount": 3.75,
+        "currency": "USD"
+      },
+      "officialConditions": "普通 Standard；公开优惠价截至 2026-12-31。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "gemini-4-argon",
+      "name": "GM-4 Argon",
+      "category": "chat",
+      "parameter": "非缓存文本输入",
+      "direction": "input",
+      "unit": "CNY / million tokens",
+      "procurementCny": 4.995825,
+      "retailCny": 6.6611,
+      "officialCny": 13.3222,
+      "procurementZhe": 3.75,
+      "retailZhe": 5,
+      "laneId": "gemini-4-argon@example:demo-018",
+      "requiresPinnedLane": true,
+      "source": "https://ai.google.dev/gemini-api/docs/pricing",
+      "officialOriginal": {
+        "amount": 2,
+        "currency": "USD"
+      },
+      "officialConditions": "Standard；当前公开优惠价截至 2026-11-30。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "gemini-4-argon",
+      "name": "GM-4 Argon",
+      "category": "chat",
+      "parameter": "文本输出（含计费推理）",
+      "direction": "output",
+      "unit": "CNY / million tokens",
+      "procurementCny": 24.979125,
+      "retailCny": 33.3055,
+      "officialCny": 66.611,
+      "procurementZhe": 3.75,
+      "retailZhe": 5,
+      "laneId": "gemini-4-argon@example:demo-018",
+      "requiresPinnedLane": true,
+      "source": "https://ai.google.dev/gemini-api/docs/pricing",
+      "officialOriginal": {
+        "amount": 10,
+        "currency": "USD"
+      },
+      "officialConditions": "Standard；当前公开优惠价截至 2026-11-30。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "glm-5.2",
+      "name": "GLM-5.2",
+      "category": "chat",
+      "parameter": "非缓存文本输入",
+      "direction": "input",
+      "unit": "CNY / million tokens",
+      "procurementCny": 4.976775,
+      "retailCny": 6.6357,
+      "officialCny": 8,
+      "procurementZhe": 6.22096875,
+      "retailZhe": 8.294625,
+      "laneId": "glm-5.2@example:demo-019",
+      "requiresPinnedLane": true,
+      "source": "https://docs.bigmodel.cn/cn/guide/start/pricing",
+      "officialOriginal": {
+        "amount": 8,
+        "currency": "CNY"
+      },
+      "officialConditions": "国内普通按量、非缓存输入。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "glm-5.2",
+      "name": "GLM-5.2",
+      "category": "chat",
+      "parameter": "文本输出（含计费推理）",
+      "direction": "output",
+      "unit": "CNY / million tokens",
+      "procurementCny": 17.418525,
+      "retailCny": 23.2247,
+      "officialCny": 28,
+      "procurementZhe": 6.220901785714,
+      "retailZhe": 8.294535714285713,
+      "laneId": "glm-5.2@example:demo-019",
+      "requiresPinnedLane": true,
+      "source": "https://docs.bigmodel.cn/cn/guide/start/pricing",
+      "officialOriginal": {
+        "amount": 28,
+        "currency": "CNY"
+      },
+      "officialConditions": "国内普通按量、非缓存输入。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "glm-5.3",
+      "name": "GLM-5.3",
+      "category": "chat",
+      "parameter": "非缓存文本输入",
+      "direction": "input",
+      "unit": "CNY / million tokens",
+      "procurementCny": 5.346975,
+      "retailCny": 7.1293,
+      "officialCny": 8,
+      "procurementZhe": 6.68371875,
+      "retailZhe": 8.911624999999999,
+      "laneId": "glm-5.3@example:demo-020",
+      "requiresPinnedLane": true,
+      "source": "https://docs.bigmodel.cn/cn/guide/start/pricing",
+      "officialOriginal": {
+        "amount": 8,
+        "currency": "CNY"
+      },
+      "officialConditions": "国内普通按量、非缓存输入。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "glm-5.3",
+      "name": "GLM-5.3",
+      "category": "chat",
+      "parameter": "文本输出（含计费推理）",
+      "direction": "output",
+      "unit": "CNY / million tokens",
+      "procurementCny": 18.714375,
+      "retailCny": 24.9525,
+      "officialCny": 28,
+      "procurementZhe": 6.683705357143,
+      "retailZhe": 8.911607142857143,
+      "laneId": "glm-5.3@example:demo-020",
+      "requiresPinnedLane": true,
+      "source": "https://docs.bigmodel.cn/cn/guide/start/pricing",
+      "officialOriginal": {
+        "amount": 28,
+        "currency": "CNY"
+      },
+      "officialConditions": "国内普通按量、非缓存输入。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "glm-5.3-flash",
+      "name": "GLM-5.3 Flash",
+      "category": "chat",
+      "parameter": "非缓存文本输入",
+      "direction": "input",
+      "unit": "CNY / million tokens",
+      "procurementCny": 0.3,
+      "retailCny": 0.4,
+      "officialCny": 0.8,
+      "procurementZhe": 3.75,
+      "retailZhe": 5,
+      "laneId": "glm-5.3-flash@example:demo-021",
+      "requiresPinnedLane": true,
+      "source": "https://docs.bigmodel.cn/cn/guide/start/pricing",
+      "officialOriginal": {
+        "amount": 0.8,
+        "currency": "CNY"
+      },
+      "officialConditions": "国内普通按量、非缓存文本输入。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "glm-5.3-flash",
+      "name": "GLM-5.3 Flash",
+      "category": "chat",
+      "parameter": "文本输出（含计费推理）",
+      "direction": "output",
+      "unit": "CNY / million tokens",
+      "procurementCny": 1.05,
+      "retailCny": 1.4,
+      "officialCny": 2.8,
+      "procurementZhe": 3.75,
+      "retailZhe": 5,
+      "laneId": "glm-5.3-flash@example:demo-021",
+      "requiresPinnedLane": true,
+      "source": "https://docs.bigmodel.cn/cn/guide/start/pricing",
+      "officialOriginal": {
+        "amount": 2.8,
+        "currency": "CNY"
+      },
+      "officialConditions": "国内普通按量、非缓存文本输入。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "gpt-5.3-codex",
+      "name": "GT-5.3 Codex",
+      "category": "chat",
+      "parameter": "非缓存文本输入",
+      "direction": "input",
+      "unit": "CNY / million tokens",
+      "procurementCny": 4.371375,
+      "retailCny": 5.8285,
+      "officialCny": 11.656925000000001,
+      "procurementZhe": 3.750024127289,
+      "retailZhe": 5.000032169718858,
+      "laneId": "gpt-5.3-codex@example:demo-022",
+      "requiresPinnedLane": true,
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "officialOriginal": {
+        "amount": 1.75,
+        "currency": "USD"
+      },
+      "officialConditions": "Standard 普通同步、短上下文、非缓存输入；5.6 Sol 使用当前公开优惠价。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "gpt-5.3-codex",
+      "name": "GT-5.3 Codex",
+      "category": "chat",
+      "parameter": "文本输出（含计费推理）",
+      "direction": "output",
+      "unit": "CNY / million tokens",
+      "procurementCny": 34.970775,
+      "retailCny": 46.6277,
+      "officialCny": 93.25540000000001,
+      "procurementZhe": 3.75,
+      "retailZhe": 4.999999999999999,
+      "laneId": "gpt-5.3-codex@example:demo-022",
+      "requiresPinnedLane": true,
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "officialOriginal": {
+        "amount": 14,
+        "currency": "USD"
+      },
+      "officialConditions": "Standard 普通同步、短上下文、非缓存输入；5.6 Sol 使用当前公开优惠价。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "gpt-5.4",
+      "name": "GT-5.4",
+      "category": "chat",
+      "parameter": "非缓存文本输入",
+      "direction": "input",
+      "unit": "CNY / million tokens",
+      "procurementCny": 6.2448,
+      "retailCny": 8.3264,
+      "officialCny": 16.65275,
+      "procurementZhe": 3.750011259402,
+      "retailZhe": 5.000015012535467,
+      "laneId": "gpt-5.4@example:demo-023",
+      "requiresPinnedLane": true,
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "officialOriginal": {
+        "amount": 2.5,
+        "currency": "USD"
+      },
+      "officialConditions": "Standard 普通同步、短上下文、非缓存输入；5.6 Sol 使用当前公开优惠价。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "gpt-5.4",
+      "name": "GT-5.4",
+      "category": "chat",
+      "parameter": "文本输出（含计费推理）",
+      "direction": "output",
+      "unit": "CNY / million tokens",
+      "procurementCny": 37.468725,
+      "retailCny": 49.9583,
+      "officialCny": 99.9165,
+      "procurementZhe": 3.750003753134,
+      "retailZhe": 5.000005004178489,
+      "laneId": "gpt-5.4@example:demo-023",
+      "requiresPinnedLane": true,
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "officialOriginal": {
+        "amount": 15,
+        "currency": "USD"
+      },
+      "officialConditions": "Standard 普通同步、短上下文、非缓存输入；5.6 Sol 使用当前公开优惠价。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "gpt-5.4-mini",
+      "name": "GT-5.4 Mini",
+      "category": "chat",
+      "parameter": "非缓存文本输入",
+      "direction": "input",
+      "unit": "CNY / million tokens",
+      "procurementCny": 1.8735,
+      "retailCny": 2.498,
+      "officialCny": 4.995825,
+      "procurementZhe": 3.750131359685,
+      "retailZhe": 5.000175146247116,
+      "laneId": "gpt-5.4-mini@example:demo-024",
+      "requiresPinnedLane": true,
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "officialOriginal": {
+        "amount": 0.75,
+        "currency": "USD"
+      },
+      "officialConditions": "Standard 普通同步、短上下文、非缓存输入；5.6 Sol 使用当前公开优惠价。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "gpt-5.4-mini",
+      "name": "GT-5.4 Mini",
+      "category": "chat",
+      "parameter": "文本输出（含计费推理）",
+      "direction": "output",
+      "unit": "CNY / million tokens",
+      "procurementCny": 11.240625,
+      "retailCny": 14.9875,
+      "officialCny": 29.97495,
+      "procurementZhe": 3.750006255223,
+      "retailZhe": 5.000008340297482,
+      "laneId": "gpt-5.4-mini@example:demo-024",
+      "requiresPinnedLane": true,
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "officialOriginal": {
+        "amount": 4.5,
+        "currency": "USD"
+      },
+      "officialConditions": "Standard 普通同步、短上下文、非缓存输入；5.6 Sol 使用当前公开优惠价。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "gpt-5.4-nano",
+      "name": "GT-5.4 Nano",
+      "category": "chat",
+      "parameter": "非缓存文本输入",
+      "direction": "input",
+      "unit": "CNY / million tokens",
+      "procurementCny": 0.49965,
+      "retailCny": 0.6662,
+      "officialCny": 1.3322200000000002,
+      "procurementZhe": 3.750506673072,
+      "retailZhe": 5.00067556409602,
+      "laneId": "gpt-5.4-nano@example:demo-025",
+      "requiresPinnedLane": true,
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "officialOriginal": {
+        "amount": 0.2,
+        "currency": "USD"
+      },
+      "officialConditions": "Standard 普通同步、短上下文、非缓存输入；5.6 Sol 使用当前公开优惠价。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-30T04:12:13.411Z"
+    },
+    {
+      "modelId": "gpt-5.4-nano",
+      "name": "GT-5.4 Nano",
+      "category": "chat",
+      "parameter": "文本输出（含计费推理）",
+      "direction": "output",
+      "unit": "CNY / million tokens",
+      "procurementCny": 3.1224,
+      "retailCny": 4.1632,
+      "officialCny": 8.326375,
+      "procurementZhe": 3.750011259402,
+      "retailZhe": 5.000015012535467,
+      "laneId": "gpt-5.4-nano@example:demo-025",
+      "requiresPinnedLane": true,
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "officialOriginal": {
+        "amount": 1.25,
+        "currency": "USD"
+      },
+      "officialConditions": "Standard 普通同步、短上下文、非缓存输入；5.6 Sol 使用当前公开优惠价。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-30T04:12:13.411Z"
+    },
+    {
+      "modelId": "gpt-5.5",
+      "name": "GT-5.5",
+      "category": "chat",
+      "parameter": "非缓存文本输入",
+      "direction": "input",
+      "unit": "CNY / million tokens",
+      "procurementCny": 12.4896,
+      "retailCny": 16.6528,
+      "officialCny": 33.3055,
+      "procurementZhe": 3.750011259402,
+      "retailZhe": 5.000015012535467,
+      "laneId": "gpt-5.5@example:demo-026",
+      "requiresPinnedLane": true,
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "officialOriginal": {
+        "amount": 5,
+        "currency": "USD"
+      },
+      "officialConditions": "Standard 普通同步、短上下文、非缓存输入；5.6 Sol 使用当前公开优惠价。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "gpt-5.5",
+      "name": "GT-5.5",
+      "category": "chat",
+      "parameter": "文本输出（含计费推理）",
+      "direction": "output",
+      "unit": "CNY / million tokens",
+      "procurementCny": 74.937375,
+      "retailCny": 99.9165,
+      "officialCny": 199.833,
+      "procurementZhe": 3.75,
+      "retailZhe": 5,
+      "laneId": "gpt-5.5@example:demo-026",
+      "requiresPinnedLane": true,
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "officialOriginal": {
+        "amount": 30,
+        "currency": "USD"
+      },
+      "officialConditions": "Standard 普通同步、短上下文、非缓存输入；5.6 Sol 使用当前公开优惠价。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "gpt-5.6-luna",
+      "name": "GT-5.6 Luna",
+      "category": "chat",
+      "parameter": "非缓存文本输入",
+      "direction": "input",
+      "unit": "CNY / million tokens",
+      "procurementCny": 0.49965,
+      "retailCny": 0.6662,
+      "officialCny": 1.3322200000000002,
+      "procurementZhe": 3.750506673072,
+      "retailZhe": 5.00067556409602,
+      "laneId": "gpt-5.6-luna@example:demo-027",
+      "requiresPinnedLane": true,
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "officialOriginal": {
+        "amount": 0.2,
+        "currency": "USD"
+      },
+      "officialConditions": "Standard 普通同步、短上下文、非缓存输入；5.6 Sol 使用当前公开优惠价。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "gpt-5.6-luna",
+      "name": "GT-5.6 Luna",
+      "category": "chat",
+      "parameter": "文本输出（含计费推理）",
+      "direction": "output",
+      "unit": "CNY / million tokens",
+      "procurementCny": 2.997525,
+      "retailCny": 3.9967,
+      "officialCny": 7.99332,
+      "procurementZhe": 3.750037531339,
+      "retailZhe": 5.00005004178489,
+      "laneId": "gpt-5.6-luna@example:demo-027",
+      "requiresPinnedLane": true,
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "officialOriginal": {
+        "amount": 1.2,
+        "currency": "USD"
+      },
+      "officialConditions": "Standard 普通同步、短上下文、非缓存输入；5.6 Sol 使用当前公开优惠价。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "gpt-5.6-sol",
+      "name": "GT-5.6 Sol",
+      "category": "chat",
+      "parameter": "非缓存文本输入",
+      "direction": "input",
+      "unit": "CNY / million tokens",
+      "procurementCny": 9.99165,
+      "retailCny": 13.3222,
+      "officialCny": 26.6444,
+      "procurementZhe": 3.75,
+      "retailZhe": 5,
+      "laneId": "gpt-5.6-sol@example:demo-028",
+      "requiresPinnedLane": true,
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "officialOriginal": {
+        "amount": 4,
+        "currency": "USD"
+      },
+      "officialConditions": "Standard 普通同步、短上下文、非缓存输入；5.6 Sol 使用当前公开优惠价。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "gpt-5.6-sol",
+      "name": "GT-5.6 Sol",
+      "category": "chat",
+      "parameter": "文本输出（含计费推理）",
+      "direction": "output",
+      "unit": "CNY / million tokens",
+      "procurementCny": 49.95825,
+      "retailCny": 66.611,
+      "officialCny": 133.222,
+      "procurementZhe": 3.75,
+      "retailZhe": 5,
+      "laneId": "gpt-5.6-sol@example:demo-028",
+      "requiresPinnedLane": true,
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "officialOriginal": {
+        "amount": 20,
+        "currency": "USD"
+      },
+      "officialConditions": "Standard 普通同步、短上下文、非缓存输入；5.6 Sol 使用当前公开优惠价。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "gpt-5.6-terra",
+      "name": "GT-5.6 Terra",
+      "category": "chat",
+      "parameter": "非缓存文本输入",
+      "direction": "input",
+      "unit": "CNY / million tokens",
+      "procurementCny": 4.995825,
+      "retailCny": 6.6611,
+      "officialCny": 13.3222,
+      "procurementZhe": 3.75,
+      "retailZhe": 5,
+      "laneId": "gpt-5.6-terra@example:demo-029",
+      "requiresPinnedLane": true,
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "officialOriginal": {
+        "amount": 2,
+        "currency": "USD"
+      },
+      "officialConditions": "Standard 普通同步、短上下文、非缓存输入；5.6 Sol 使用当前公开优惠价。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "gpt-5.6-terra",
+      "name": "GT-5.6 Terra",
+      "category": "chat",
+      "parameter": "文本输出（含计费推理）",
+      "direction": "output",
+      "unit": "CNY / million tokens",
+      "procurementCny": 29.97495,
+      "retailCny": 39.9666,
+      "officialCny": 79.9332,
+      "procurementZhe": 3.75,
+      "retailZhe": 5,
+      "laneId": "gpt-5.6-terra@example:demo-029",
+      "requiresPinnedLane": true,
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "officialOriginal": {
+        "amount": 12,
+        "currency": "USD"
+      },
+      "officialConditions": "Standard 普通同步、短上下文、非缓存输入；5.6 Sol 使用当前公开优惠价。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "gpt-6-astra",
+      "name": "GT-6 Astra",
+      "category": "chat",
+      "parameter": "非缓存文本输入",
+      "direction": "input",
+      "unit": "CNY / million tokens",
+      "procurementCny": 24.979125,
+      "retailCny": 33.3055,
+      "officialCny": 66.611,
+      "procurementZhe": 3.75,
+      "retailZhe": 5,
+      "laneId": "gpt-6-astra@example:demo-030",
+      "requiresPinnedLane": true,
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "officialOriginal": {
+        "amount": 10,
+        "currency": "USD"
+      },
+      "officialConditions": "Standard 普通同步、短上下文、非缓存输入；5.6 Sol 使用当前公开优惠价。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "gpt-6-astra",
+      "name": "GT-6 Astra",
+      "category": "chat",
+      "parameter": "文本输出（含计费推理）",
+      "direction": "output",
+      "unit": "CNY / million tokens",
+      "procurementCny": 124.895625,
+      "retailCny": 166.5275,
+      "officialCny": 333.055,
+      "procurementZhe": 3.75,
+      "retailZhe": 5,
+      "laneId": "gpt-6-astra@example:demo-030",
+      "requiresPinnedLane": true,
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "officialOriginal": {
+        "amount": 50,
+        "currency": "USD"
+      },
+      "officialConditions": "Standard 普通同步、短上下文、非缓存输入；5.6 Sol 使用当前公开优惠价。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "gpt-6-sol",
+      "name": "GT-6 Sol",
+      "category": "chat",
+      "parameter": "非缓存文本输入",
+      "direction": "input",
+      "unit": "CNY / million tokens",
+      "procurementCny": 4.995825,
+      "retailCny": 6.6611,
+      "officialCny": 13.3222,
+      "procurementZhe": 3.75,
+      "retailZhe": 5,
+      "laneId": "gpt-6-sol@example:demo-031",
+      "requiresPinnedLane": true,
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "officialOriginal": {
+        "amount": 2,
+        "currency": "USD"
+      },
+      "officialConditions": "Standard 普通同步、短上下文、非缓存输入；5.6 Sol 使用当前公开优惠价。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "gpt-6-sol",
+      "name": "GT-6 Sol",
+      "category": "chat",
+      "parameter": "文本输出（含计费推理）",
+      "direction": "output",
+      "unit": "CNY / million tokens",
+      "procurementCny": 24.979125,
+      "retailCny": 33.3055,
+      "officialCny": 66.611,
+      "procurementZhe": 3.75,
+      "retailZhe": 5,
+      "laneId": "gpt-6-sol@example:demo-031",
+      "requiresPinnedLane": true,
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "officialOriginal": {
+        "amount": 10,
+        "currency": "USD"
+      },
+      "officialConditions": "Standard 普通同步、短上下文、非缓存输入；5.6 Sol 使用当前公开优惠价。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "gpt-6.1-sol",
+      "name": "GT-6.1 Sol",
+      "category": "chat",
+      "parameter": "非缓存文本输入",
+      "direction": "input",
+      "unit": "CNY / million tokens",
+      "procurementCny": 4.995825,
+      "retailCny": 6.6611,
+      "officialCny": 13.3222,
+      "procurementZhe": 3.75,
+      "retailZhe": 5,
+      "laneId": "gpt-6.1-sol@example:demo-032",
+      "requiresPinnedLane": true,
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "officialOriginal": {
+        "amount": 2,
+        "currency": "USD"
+      },
+      "officialConditions": "Standard 普通同步、短上下文、非缓存输入；5.6 Sol 使用当前公开优惠价。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "gpt-6.1-sol",
+      "name": "GT-6.1 Sol",
+      "category": "chat",
+      "parameter": "文本输出（含计费推理）",
+      "direction": "output",
+      "unit": "CNY / million tokens",
+      "procurementCny": 24.979125,
+      "retailCny": 33.3055,
+      "officialCny": 66.611,
+      "procurementZhe": 3.75,
+      "retailZhe": 5,
+      "laneId": "gpt-6.1-sol@example:demo-032",
+      "requiresPinnedLane": true,
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "officialOriginal": {
+        "amount": 10,
+        "currency": "USD"
+      },
+      "officialConditions": "Standard 普通同步、短上下文、非缓存输入；5.6 Sol 使用当前公开优惠价。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "grok-4.5",
+      "name": "GK-4.5",
+      "category": "chat",
+      "parameter": "非缓存文本输入",
+      "direction": "input",
+      "unit": "CNY / million tokens",
+      "procurementCny": 4.995825,
+      "retailCny": 6.6611,
+      "officialCny": 13.3222,
+      "procurementZhe": 3.75,
+      "retailZhe": 5,
+      "laneId": "grok-4.5@example:demo-033",
+      "requiresPinnedLane": true,
+      "source": "https://docs.x.ai/developers/pricing",
+      "officialOriginal": {
+        "amount": 2,
+        "currency": "USD"
+      },
+      "officialConditions": "普通按量；prompt 少于 200K；非缓存输入。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "grok-4.5",
+      "name": "GK-4.5",
+      "category": "chat",
+      "parameter": "文本输出（含计费推理）",
+      "direction": "output",
+      "unit": "CNY / million tokens",
+      "procurementCny": 14.987475,
+      "retailCny": 19.9833,
+      "officialCny": 39.9666,
+      "procurementZhe": 3.75,
+      "retailZhe": 5,
+      "laneId": "grok-4.5@example:demo-033",
+      "requiresPinnedLane": true,
+      "source": "https://docs.x.ai/developers/pricing",
+      "officialOriginal": {
+        "amount": 6,
+        "currency": "USD"
+      },
+      "officialConditions": "普通按量；prompt 少于 200K；非缓存输入。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "grok-4.6",
+      "name": "GK-4.6",
+      "category": "chat",
+      "parameter": "非缓存文本输入",
+      "direction": "input",
+      "unit": "CNY / million tokens",
+      "procurementCny": 4.995825,
+      "retailCny": 6.6611,
+      "officialCny": 13.3222,
+      "procurementZhe": 3.75,
+      "retailZhe": 5,
+      "laneId": "grok-4.6@example:demo-034",
+      "requiresPinnedLane": true,
+      "source": "https://docs.x.ai/developers/pricing",
+      "officialOriginal": {
+        "amount": 2,
+        "currency": "USD"
+      },
+      "officialConditions": "普通按量；prompt 少于 200K；非缓存输入。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "grok-4.6",
+      "name": "GK-4.6",
+      "category": "chat",
+      "parameter": "文本输出（含计费推理）",
+      "direction": "output",
+      "unit": "CNY / million tokens",
+      "procurementCny": 14.987475,
+      "retailCny": 19.9833,
+      "officialCny": 39.9666,
+      "procurementZhe": 3.75,
+      "retailZhe": 5,
+      "laneId": "grok-4.6@example:demo-034",
+      "requiresPinnedLane": true,
+      "source": "https://docs.x.ai/developers/pricing",
+      "officialOriginal": {
+        "amount": 6,
+        "currency": "USD"
+      },
+      "officialConditions": "普通按量；prompt 少于 200K；非缓存输入。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "grok-4.7",
+      "name": "GK-4.7",
+      "category": "chat",
+      "parameter": "非缓存文本输入",
+      "direction": "input",
+      "unit": "CNY / million tokens",
+      "procurementCny": 4.995825,
+      "retailCny": 6.6611,
+      "officialCny": 13.3222,
+      "procurementZhe": 3.75,
+      "retailZhe": 5,
+      "laneId": "grok-4.7@example:demo-035",
+      "requiresPinnedLane": true,
+      "source": "https://docs.x.ai/developers/pricing",
+      "officialOriginal": {
+        "amount": 2,
+        "currency": "USD"
+      },
+      "officialConditions": "普通按量；prompt 少于 200K；非缓存输入。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "grok-4.7",
+      "name": "GK-4.7",
+      "category": "chat",
+      "parameter": "文本输出（含计费推理）",
+      "direction": "output",
+      "unit": "CNY / million tokens",
+      "procurementCny": 14.987475,
+      "retailCny": 19.9833,
+      "officialCny": 39.9666,
+      "procurementZhe": 3.75,
+      "retailZhe": 5,
+      "laneId": "grok-4.7@example:demo-035",
+      "requiresPinnedLane": true,
+      "source": "https://docs.x.ai/developers/pricing",
+      "officialOriginal": {
+        "amount": 6,
+        "currency": "USD"
+      },
+      "officialConditions": "普通按量；prompt 少于 200K；非缓存输入。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "minimax-m3",
+      "name": "MiniMax-M3",
+      "category": "chat",
+      "parameter": "非缓存文本输入",
+      "direction": "input",
+      "unit": "CNY / million tokens",
+      "procurementCny": 1.4676,
+      "retailCny": 1.9568,
+      "officialCny": 2.1,
+      "procurementZhe": 6.988571428571,
+      "retailZhe": 9.318095238095239,
+      "laneId": "minimax-m3@example:demo-036",
+      "requiresPinnedLane": true,
+      "source": "https://platform.minimaxi.com/docs/pricing/overview",
+      "officialOriginal": {
+        "amount": 2.1,
+        "currency": "CNY"
+      },
+      "officialConditions": "国内标准服务；输入不超过 512K；当前永久五折价，划线价 4.2/16.8。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "minimax-m3",
+      "name": "MiniMax-M3",
+      "category": "chat",
+      "parameter": "文本输出（含计费推理）",
+      "direction": "output",
+      "unit": "CNY / million tokens",
+      "procurementCny": 5.8704,
+      "retailCny": 7.8272,
+      "officialCny": 8.4,
+      "procurementZhe": 6.988571428571,
+      "retailZhe": 9.318095238095239,
+      "laneId": "minimax-m3@example:demo-036",
+      "requiresPinnedLane": true,
+      "source": "https://platform.minimaxi.com/docs/pricing/overview",
+      "officialOriginal": {
+        "amount": 8.4,
+        "currency": "CNY"
+      },
+      "officialConditions": "国内标准服务；输入不超过 512K；当前永久五折价，划线价 4.2/16.8。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "qwen3.6-plus",
+      "name": "通义千问 3.6 Plus",
+      "category": "chat",
+      "parameter": "非缓存文本输入",
+      "direction": "input",
+      "unit": "CNY / million tokens",
+      "procurementCny": 1.41675,
+      "retailCny": 1.889,
+      "officialCny": 2,
+      "procurementZhe": 7.08375,
+      "retailZhe": 9.445,
+      "laneId": "qwen3.6-plus@example:demo-037",
+      "requiresPinnedLane": true,
+      "source": "https://help.aliyun.com/zh/model-studio/model-pricing",
+      "officialOriginal": {
+        "amount": 2,
+        "currency": "CNY"
+      },
+      "officialConditions": "国内北京普通按量；输入不超过 256K。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "qwen3.6-plus",
+      "name": "通义千问 3.6 Plus",
+      "category": "chat",
+      "parameter": "文本输出（含计费推理）",
+      "direction": "output",
+      "unit": "CNY / million tokens",
+      "procurementCny": 8.5005,
+      "retailCny": 11.334,
+      "officialCny": 12,
+      "procurementZhe": 7.08375,
+      "retailZhe": 9.445,
+      "laneId": "qwen3.6-plus@example:demo-037",
+      "requiresPinnedLane": true,
+      "source": "https://help.aliyun.com/zh/model-studio/model-pricing",
+      "officialOriginal": {
+        "amount": 12,
+        "currency": "CNY"
+      },
+      "officialConditions": "国内北京普通按量；输入不超过 256K。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "qwen3.7-max",
+      "name": "通义千问 3.7 Max",
+      "category": "chat",
+      "parameter": "非缓存文本输入",
+      "direction": "input",
+      "unit": "CNY / million tokens",
+      "procurementCny": 8.5005,
+      "retailCny": 11.334,
+      "officialCny": 12,
+      "procurementZhe": 7.08375,
+      "retailZhe": 9.445,
+      "laneId": "qwen3.7-max@example:demo-038",
+      "requiresPinnedLane": true,
+      "source": "https://help.aliyun.com/zh/model-studio/model-pricing",
+      "officialOriginal": {
+        "amount": 12,
+        "currency": "CNY"
+      },
+      "officialConditions": "国内北京普通按量；输入不超过 1M。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "qwen3.7-max",
+      "name": "通义千问 3.7 Max",
+      "category": "chat",
+      "parameter": "文本输出（含计费推理）",
+      "direction": "output",
+      "unit": "CNY / million tokens",
+      "procurementCny": 25.5015,
+      "retailCny": 34.002,
+      "officialCny": 36,
+      "procurementZhe": 7.08375,
+      "retailZhe": 9.445,
+      "laneId": "qwen3.7-max@example:demo-038",
+      "requiresPinnedLane": true,
+      "source": "https://help.aliyun.com/zh/model-studio/model-pricing",
+      "officialOriginal": {
+        "amount": 36,
+        "currency": "CNY"
+      },
+      "officialConditions": "国内北京普通按量；输入不超过 1M。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "qwen3.8-flash",
+      "name": "通义千问 3.8 Flash",
+      "category": "chat",
+      "parameter": "非缓存文本输入",
+      "direction": "input",
+      "unit": "CNY / million tokens",
+      "procurementCny": 0.500025,
+      "retailCny": 0.6667,
+      "officialCny": 0.8,
+      "procurementZhe": 6.2503125,
+      "retailZhe": 8.333749999999998,
+      "laneId": "qwen3.8-flash@example:demo-039",
+      "requiresPinnedLane": true,
+      "source": "https://help.aliyun.com/zh/model-studio/model-pricing",
+      "officialOriginal": {
+        "amount": 0.8,
+        "currency": "CNY"
+      },
+      "officialConditions": "国内北京普通按量；输入不超过 1M。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "qwen3.8-flash",
+      "name": "通义千问 3.8 Flash",
+      "category": "chat",
+      "parameter": "文本输出（含计费推理）",
+      "direction": "output",
+      "unit": "CNY / million tokens",
+      "procurementCny": 1.612575,
+      "retailCny": 2.1501,
+      "officialCny": 2.7,
+      "procurementZhe": 5.9725,
+      "retailZhe": 7.963333333333333,
+      "laneId": "qwen3.8-flash@example:demo-039",
+      "requiresPinnedLane": true,
+      "source": "https://help.aliyun.com/zh/model-studio/model-pricing",
+      "officialOriginal": {
+        "amount": 2.7,
+        "currency": "CNY"
+      },
+      "officialConditions": "国内北京普通按量；输入不超过 1M。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "qwen3.8-max",
+      "name": "通义千问 3.8-Max",
+      "category": "chat",
+      "parameter": "非缓存文本输入",
+      "direction": "input",
+      "unit": "CNY / million tokens",
+      "procurementCny": 7.38045,
+      "retailCny": 9.8406,
+      "officialCny": 12,
+      "procurementZhe": 6.150375,
+      "retailZhe": 8.2005,
+      "laneId": "qwen3.8-max@example:demo-040",
+      "requiresPinnedLane": true,
+      "source": "https://help.aliyun.com/zh/model-studio/model-pricing",
+      "officialOriginal": {
+        "amount": 12,
+        "currency": "CNY"
+      },
+      "officialConditions": "国内北京普通按量；输入不超过 1M。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "qwen3.8-max",
+      "name": "通义千问 3.8-Max",
+      "category": "chat",
+      "parameter": "文本输出（含计费推理）",
+      "direction": "output",
+      "unit": "CNY / million tokens",
+      "procurementCny": 22.1412,
+      "retailCny": 29.5216,
+      "officialCny": 36,
+      "procurementZhe": 6.150333333333,
+      "retailZhe": 8.200444444444445,
+      "laneId": "qwen3.8-max@example:demo-040",
+      "requiresPinnedLane": true,
+      "source": "https://help.aliyun.com/zh/model-studio/model-pricing",
+      "officialOriginal": {
+        "amount": 36,
+        "currency": "CNY"
+      },
+      "officialConditions": "国内北京普通按量；输入不超过 1M。",
+      "params": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello."
+          }
+        ],
+        "max_tokens": 100
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "quoteId": "q0104",
+      "modelId": "doubao-seedream-5-0-pro",
+      "name": "豆包 Seedream 5.0 Pro",
+      "category": "image",
+      "params": {
+        "count": 1,
+        "mode": "text-to-image",
+        "resolution": "1k",
+        "size": "1:1",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / image",
+      "nativeQuantity": 1,
+      "procurementTotalCny": 0.14934,
+      "retailTotalCny": 0.19912,
+      "officialTotalCny": 0.3,
+      "procurementCny": 0.14934,
+      "retailCny": 0.19912,
+      "officialCny": 0.3,
+      "procurementZhe": 4.978,
+      "retailZhe": 6.637333333333332,
+      "laneId": "doubao-seedream-5-0-pro@example:demo-041",
+      "requiresPinnedLane": true,
+      "source": "https://docs.volcengine.com/docs/ark/model-pricing?lang=zh",
+      "officialOriginal": {
+        "amount": 0.3,
+        "currency": "CNY"
+      },
+      "officialConditions": "仅方形单图场景，按不超过/超过 261 万像素分档，不含图层拆分。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0105",
+      "modelId": "doubao-seedream-5-0-pro",
+      "name": "豆包 Seedream 5.0 Pro",
+      "category": "image",
+      "params": {
+        "count": 1,
+        "mode": "text-to-image",
+        "resolution": "2k",
+        "size": "1:1",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / image",
+      "nativeQuantity": 1,
+      "procurementTotalCny": 0.14934,
+      "retailTotalCny": 0.19912,
+      "officialTotalCny": 0.6,
+      "procurementCny": 0.14934,
+      "retailCny": 0.19912,
+      "officialCny": 0.6,
+      "procurementZhe": 2.489,
+      "retailZhe": 3.318666666666666,
+      "laneId": "doubao-seedream-5-0-pro@example:demo-041",
+      "requiresPinnedLane": true,
+      "source": "https://docs.volcengine.com/docs/ark/model-pricing?lang=zh",
+      "officialOriginal": {
+        "amount": 0.6,
+        "currency": "CNY"
+      },
+      "officialConditions": "仅方形单图场景，按不超过/超过 261 万像素分档，不含图层拆分。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0252",
+      "modelId": "flux-2",
+      "name": "FX-2.0 Pro",
+      "category": "image",
+      "params": {
+        "count": 1,
+        "mode": "text-to-image",
+        "size": "1:1",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / image",
+      "nativeQuantity": 1,
+      "procurementTotalCny": 0.1028775,
+      "retailTotalCny": 0.13717,
+      "officialTotalCny": 0.199833,
+      "procurementCny": 0.1028775,
+      "retailCny": 0.13717,
+      "officialCny": 0.199833,
+      "procurementZhe": 5.14817372506,
+      "retailZhe": 6.864231633413899,
+      "laneId": "flux-2@example:demo-042",
+      "requiresPinnedLane": true,
+      "source": "https://help.bfl.ai/articles/7986977817-what-are-the-costs-associated-with-using-your-models",
+      "officialOriginal": {
+        "amount": 0.03,
+        "currency": "USD"
+      },
+      "officialConditions": "平台标称 FLUX.2 Pro；官方从 1MP 起最低 0.03 美元，较大分辨率只会更贵，使用保守下限。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0254",
+      "modelId": "flux-kontext",
+      "name": "FX Kontext 编辑",
+      "category": "image",
+      "params": {
+        "count": 1,
+        "mode": "text-to-image",
+        "quality": "max",
+        "size": "1:1",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / image",
+      "nativeQuantity": 1,
+      "procurementTotalCny": 0.14934,
+      "retailTotalCny": 0.19912,
+      "officialTotalCny": 0.532888,
+      "procurementCny": 0.14934,
+      "retailCny": 0.19912,
+      "officialCny": 0.532888,
+      "procurementZhe": 2.802465058324,
+      "retailZhe": 3.7366200777649334,
+      "laneId": "flux-kontext@example:demo-043",
+      "requiresPinnedLane": true,
+      "source": "https://help.bfl.ai/articles/7986977817-what-are-the-costs-associated-with-using-your-models",
+      "officialOriginal": {
+        "amount": 0.08,
+        "currency": "USD"
+      },
+      "officialConditions": "FLUX.1 Kontext Pro/Max，官方固定 1MP 输出。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0253",
+      "modelId": "flux-kontext",
+      "name": "FX Kontext 编辑",
+      "category": "image",
+      "params": {
+        "count": 1,
+        "mode": "text-to-image",
+        "quality": "pro",
+        "size": "1:1",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / image",
+      "nativeQuantity": 1,
+      "procurementTotalCny": 0.1090725,
+      "retailTotalCny": 0.14543,
+      "officialTotalCny": 0.266444,
+      "procurementCny": 0.1090725,
+      "retailCny": 0.14543,
+      "officialCny": 0.266444,
+      "procurementZhe": 4.093636936842,
+      "retailZhe": 5.4581825824563515,
+      "laneId": "flux-kontext@example:demo-043",
+      "requiresPinnedLane": true,
+      "source": "https://help.bfl.ai/articles/7986977817-what-are-the-costs-associated-with-using-your-models",
+      "officialOriginal": {
+        "amount": 0.04,
+        "currency": "USD"
+      },
+      "officialConditions": "FLUX.1 Kontext Pro/Max，官方固定 1MP 输出。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0122",
+      "modelId": "gemini-3-pro-image",
+      "name": "GM-3 Pro Image",
+      "category": "image",
+      "params": {
+        "aspect_ratio": "1:1",
+        "count": 1,
+        "mode": "text-to-image",
+        "size": "1K",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / image",
+      "nativeQuantity": 1,
+      "procurementTotalCny": 0.14934,
+      "retailTotalCny": 0.19912,
+      "officialTotalCny": 0.8925874,
+      "procurementCny": 0.14934,
+      "retailCny": 0.19912,
+      "officialCny": 0.8925874,
+      "procurementZhe": 1.673113467656,
+      "retailZhe": 2.230817956874587,
+      "laneId": "gemini-3-pro-image@example:demo-044",
+      "requiresPinnedLane": true,
+      "source": "https://ai.google.dev/gemini-api/docs/pricing?hl=en",
+      "officialOriginal": {
+        "amount": 0.134,
+        "currency": "USD"
+      },
+      "officialConditions": "官方公开单图输出价格，未加输入费用。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0123",
+      "modelId": "gemini-3-pro-image",
+      "name": "GM-3 Pro Image",
+      "category": "image",
+      "params": {
+        "aspect_ratio": "1:1",
+        "count": 1,
+        "mode": "text-to-image",
+        "size": "2K",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / image",
+      "nativeQuantity": 1,
+      "procurementTotalCny": 0.154296,
+      "retailTotalCny": 0.205728,
+      "officialTotalCny": 0.8925874,
+      "procurementCny": 0.154296,
+      "retailCny": 0.205728,
+      "officialCny": 0.8925874,
+      "procurementZhe": 1.728637442115,
+      "retailZhe": 2.304849922819883,
+      "laneId": "gemini-3-pro-image@example:demo-045",
+      "requiresPinnedLane": true,
+      "source": "https://ai.google.dev/gemini-api/docs/pricing?hl=en",
+      "officialOriginal": {
+        "amount": 0.134,
+        "currency": "USD"
+      },
+      "officialConditions": "官方公开单图输出价格，未加输入费用。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0124",
+      "modelId": "gemini-3-pro-image",
+      "name": "GM-3 Pro Image",
+      "category": "image",
+      "params": {
+        "aspect_ratio": "1:1",
+        "count": 1,
+        "mode": "text-to-image",
+        "size": "4K",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / image",
+      "nativeQuantity": 1,
+      "procurementTotalCny": 0.17412,
+      "retailTotalCny": 0.23216,
+      "officialTotalCny": 1.598664,
+      "procurementCny": 0.17412,
+      "retailCny": 0.23216,
+      "officialCny": 1.598664,
+      "procurementZhe": 1.089159448139,
+      "retailZhe": 1.4522125975189282,
+      "laneId": "gemini-3-pro-image@example:demo-044",
+      "requiresPinnedLane": true,
+      "source": "https://ai.google.dev/gemini-api/docs/pricing?hl=en",
+      "officialOriginal": {
+        "amount": 0.24,
+        "currency": "USD"
+      },
+      "officialConditions": "官方公开单图输出价格，未加输入费用。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0118",
+      "modelId": "gemini-3.1-flash-image",
+      "name": "GM-3.1 Flash Image",
+      "category": "image",
+      "params": {
+        "aspect_ratio": "1:1",
+        "count": 1,
+        "mode": "text-to-image",
+        "size": "0.5K",
+        "thinking_level": "minimal",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / image",
+      "nativeQuantity": 1,
+      "procurementTotalCny": 0.1433865,
+      "retailTotalCny": 0.191182,
+      "officialTotalCny": 0.298550502,
+      "procurementCny": 0.1433865,
+      "retailCny": 0.191182,
+      "officialCny": 0.298550502,
+      "procurementZhe": 4.802755280579,
+      "retailZhe": 6.4036737074386165,
+      "laneId": "gemini-3.1-flash-image@example:demo-046",
+      "requiresPinnedLane": true,
+      "source": "https://ai.google.dev/gemini-api/docs/pricing?hl=en",
+      "officialOriginal": {
+        "amount": 0.04482,
+        "currency": "USD"
+      },
+      "officialConditions": "官方固定图片输出 token 成本；未加官方文本输入等费用，使用较低的保守比较基准。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0119",
+      "modelId": "gemini-3.1-flash-image",
+      "name": "GM-3.1 Flash Image",
+      "category": "image",
+      "params": {
+        "aspect_ratio": "1:1",
+        "count": 1,
+        "mode": "text-to-image",
+        "size": "1K",
+        "thinking_level": "minimal",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / image",
+      "nativeQuantity": 1,
+      "procurementTotalCny": 0.12456,
+      "retailTotalCny": 0.16608,
+      "officialTotalCny": 0.44762592,
+      "procurementCny": 0.12456,
+      "retailCny": 0.16608,
+      "officialCny": 0.44762592,
+      "procurementZhe": 2.782680681226,
+      "retailZhe": 3.710240908301289,
+      "laneId": "gemini-3.1-flash-image@example:demo-047",
+      "requiresPinnedLane": true,
+      "source": "https://ai.google.dev/gemini-api/docs/pricing?hl=en",
+      "officialOriginal": {
+        "amount": 0.0672,
+        "currency": "USD"
+      },
+      "officialConditions": "官方固定图片输出 token 成本；未加官方文本输入等费用，使用较低的保守比较基准。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0120",
+      "modelId": "gemini-3.1-flash-image",
+      "name": "GM-3.1 Flash Image",
+      "category": "image",
+      "params": {
+        "aspect_ratio": "1:1",
+        "count": 1,
+        "mode": "text-to-image",
+        "size": "2K",
+        "thinking_level": "minimal",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / image",
+      "nativeQuantity": 1,
+      "procurementTotalCny": 0.12456,
+      "retailTotalCny": 0.16608,
+      "officialTotalCny": 0.6714388800000001,
+      "procurementCny": 0.12456,
+      "retailCny": 0.16608,
+      "officialCny": 0.6714388800000001,
+      "procurementZhe": 1.855120454151,
+      "retailZhe": 2.4734939388675254,
+      "laneId": "gemini-3.1-flash-image@example:demo-048",
+      "requiresPinnedLane": true,
+      "source": "https://ai.google.dev/gemini-api/docs/pricing?hl=en",
+      "officialOriginal": {
+        "amount": 0.1008,
+        "currency": "USD"
+      },
+      "officialConditions": "官方固定图片输出 token 成本；未加官方文本输入等费用，使用较低的保守比较基准。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0121",
+      "modelId": "gemini-3.1-flash-image",
+      "name": "GM-3.1 Flash Image",
+      "category": "image",
+      "params": {
+        "aspect_ratio": "1:1",
+        "count": 1,
+        "mode": "text-to-image",
+        "size": "4K",
+        "thinking_level": "minimal",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / image",
+      "nativeQuantity": 1,
+      "procurementTotalCny": 0.14934,
+      "retailTotalCny": 0.19912,
+      "officialTotalCny": 1.00715832,
+      "procurementCny": 0.14934,
+      "retailCny": 0.19912,
+      "officialCny": 1.00715832,
+      "procurementZhe": 1.482785745145,
+      "retailZhe": 1.9770476601930864,
+      "laneId": "gemini-3.1-flash-image@example:demo-049",
+      "requiresPinnedLane": true,
+      "source": "https://ai.google.dev/gemini-api/docs/pricing?hl=en",
+      "officialOriginal": {
+        "amount": 0.1512,
+        "currency": "USD"
+      },
+      "officialConditions": "官方固定图片输出 token 成本；未加官方文本输入等费用，使用较低的保守比较基准。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0251",
+      "modelId": "gemini-3.1-flash-lite-image",
+      "name": "GM-3.1 Flash Lite Image",
+      "category": "image",
+      "params": {
+        "aspect_ratio": "1:1",
+        "count": 1,
+        "mode": "text-to-image",
+        "size": "1K",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / image",
+      "nativeQuantity": 1,
+      "procurementTotalCny": 0.11217,
+      "retailTotalCny": 0.14956,
+      "officialTotalCny": 0.22381296,
+      "procurementCny": 0.11217,
+      "retailCny": 0.14956,
+      "officialCny": 0.22381296,
+      "procurementZhe": 5.011774117102,
+      "retailZhe": 6.68236548946942,
+      "laneId": "gemini-3.1-flash-lite-image@example:demo-050",
+      "requiresPinnedLane": true,
+      "source": "https://ai.google.dev/gemini-api/docs/pricing?hl=en",
+      "officialOriginal": {
+        "amount": 0.0336,
+        "currency": "USD"
+      },
+      "officialConditions": "官方 1K 图片输出 1120 tokens、30 美元/百万 tokens。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0276",
+      "modelId": "gemini-nano-banana-2.1-image",
+      "name": "GM NB 2.1 Image",
+      "category": "image",
+      "params": {
+        "aspect_ratio": "1:1",
+        "count": 1,
+        "mode": "text-to-image",
+        "size": "1K",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / image",
+      "nativeQuantity": 1,
+      "procurementTotalCny": 0.134472,
+      "retailTotalCny": 0.179296,
+      "officialTotalCny": 0.22381296,
+      "procurementCny": 0.134472,
+      "retailCny": 0.179296,
+      "officialCny": 0.22381296,
+      "procurementZhe": 6.008231158732,
+      "retailZhe": 8.010974878309103,
+      "laneId": "gemini-nano-banana-2.1-image@example:demo-051",
+      "requiresPinnedLane": true,
+      "source": "https://ai.google.dev/gemini-api/docs/pricing?hl=en",
+      "officialOriginal": {
+        "amount": 0.0336,
+        "currency": "USD"
+      },
+      "officialConditions": "对应官方 gemini-nano-banana-2.1，使用图片输出成本，不加入输入费用。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0277",
+      "modelId": "gemini-nano-banana-2.1-image",
+      "name": "GM NB 2.1 Image",
+      "category": "image",
+      "params": {
+        "aspect_ratio": "1:1",
+        "count": 1,
+        "mode": "text-to-image",
+        "size": "2K",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / image",
+      "nativeQuantity": 1,
+      "procurementTotalCny": 0.134472,
+      "retailTotalCny": 0.179296,
+      "officialTotalCny": 0.33571944000000004,
+      "procurementCny": 0.134472,
+      "retailCny": 0.179296,
+      "officialCny": 0.33571944000000004,
+      "procurementZhe": 4.005487439155,
+      "retailZhe": 5.340649918872735,
+      "laneId": "gemini-nano-banana-2.1-image@example:demo-051",
+      "requiresPinnedLane": true,
+      "source": "https://ai.google.dev/gemini-api/docs/pricing?hl=en",
+      "officialOriginal": {
+        "amount": 0.0504,
+        "currency": "USD"
+      },
+      "officialConditions": "对应官方 gemini-nano-banana-2.1，使用图片输出成本，不加入输入费用。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0278",
+      "modelId": "gemini-nano-banana-2.1-image",
+      "name": "GM NB 2.1 Image",
+      "category": "image",
+      "params": {
+        "aspect_ratio": "1:1",
+        "count": 1,
+        "mode": "text-to-image",
+        "size": "4K",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / image",
+      "nativeQuantity": 1,
+      "procurementTotalCny": 0.134472,
+      "retailTotalCny": 0.179296,
+      "officialTotalCny": 0.75536874,
+      "procurementCny": 0.134472,
+      "retailCny": 0.179296,
+      "officialCny": 0.75536874,
+      "procurementZhe": 1.780216639624,
+      "retailZhe": 2.37362218616566,
+      "laneId": "gemini-nano-banana-2.1-image@example:demo-051",
+      "requiresPinnedLane": true,
+      "source": "https://ai.google.dev/gemini-api/docs/pricing?hl=en",
+      "officialOriginal": {
+        "amount": 0.1134,
+        "currency": "USD"
+      },
+      "officialConditions": "对应官方 gemini-nano-banana-2.1，使用图片输出成本，不加入输入费用。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0241",
+      "modelId": "grok-imagine-image",
+      "name": "GK Imagine 1.0 图像",
+      "category": "image",
+      "params": {
+        "count": 1,
+        "mode": "text-to-image",
+        "size": "1:1",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / image",
+      "nativeQuantity": 1,
+      "procurementTotalCny": 0.086151,
+      "retailTotalCny": 0.114868,
+      "officialTotalCny": 0.133222,
+      "procurementCny": 0.086151,
+      "retailCny": 0.114868,
+      "officialCny": 0.133222,
+      "procurementZhe": 6.466724715137,
+      "retailZhe": 8.62229962018285,
+      "laneId": "grok-imagine-image@example:demo-052",
+      "requiresPinnedLane": true,
+      "source": "https://docs.x.ai/developers/pricing",
+      "officialOriginal": {
+        "amount": 0.02,
+        "currency": "USD"
+      },
+      "officialConditions": "",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0275",
+      "modelId": "grok-imagine-image-2.0",
+      "name": "GK Imagine 2.0 图像",
+      "category": "image",
+      "params": {
+        "count": 1,
+        "mode": "text-to-image",
+        "size": "1:1",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / image",
+      "nativeQuantity": 1,
+      "procurementTotalCny": 0.108453,
+      "retailTotalCny": 0.144604,
+      "officialTotalCny": 0.266444,
+      "procurementCny": 0.108453,
+      "retailCny": 0.144604,
+      "officialCny": 0.266444,
+      "procurementZhe": 4.070386272538,
+      "retailZhe": 5.427181696716758,
+      "laneId": "grok-imagine-image-2.0@example:demo-053",
+      "requiresPinnedLane": true,
+      "source": "https://docs.x.ai/developers/pricing",
+      "officialOriginal": {
+        "amount": 0.04,
+        "currency": "USD"
+      },
+      "officialConditions": "",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0272",
+      "modelId": "kling-image-o3",
+      "name": "可灵图片 O3",
+      "category": "image",
+      "params": {
+        "aspect_ratio": "1:1",
+        "count": 1,
+        "mode": "text-to-image",
+        "size": "1K",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / image",
+      "nativeQuantity": 1,
+      "procurementTotalCny": 0.13695,
+      "retailTotalCny": 0.1826,
+      "officialTotalCny": 0.1865108,
+      "procurementCny": 0.13695,
+      "retailCny": 0.1826,
+      "officialCny": 0.1865108,
+      "procurementZhe": 7.342738329362,
+      "retailZhe": 9.790317772482881,
+      "laneId": "kling-image-o3@example:demo-054",
+      "requiresPinnedLane": true,
+      "source": "https://kling.ai/document-api/pricing/base/image.md",
+      "officialOriginal": {
+        "amount": 0.028,
+        "currency": "USD"
+      },
+      "officialConditions": "按平台标称 O3 对应官方 Kling Image 3.0 Omni；各分辨率分开，使用官方公布美元价格。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0273",
+      "modelId": "kling-image-o3",
+      "name": "可灵图片 O3",
+      "category": "image",
+      "params": {
+        "aspect_ratio": "1:1",
+        "count": 1,
+        "mode": "text-to-image",
+        "size": "2K",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / image",
+      "nativeQuantity": 1,
+      "procurementTotalCny": 0.13695,
+      "retailTotalCny": 0.1826,
+      "officialTotalCny": 0.1865108,
+      "procurementCny": 0.13695,
+      "retailCny": 0.1826,
+      "officialCny": 0.1865108,
+      "procurementZhe": 7.342738329362,
+      "retailZhe": 9.790317772482881,
+      "laneId": "kling-image-o3@example:demo-054",
+      "requiresPinnedLane": true,
+      "source": "https://kling.ai/document-api/pricing/base/image.md",
+      "officialOriginal": {
+        "amount": 0.028,
+        "currency": "USD"
+      },
+      "officialConditions": "按平台标称 O3 对应官方 Kling Image 3.0 Omni；各分辨率分开，使用官方公布美元价格。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0274",
+      "modelId": "kling-image-o3",
+      "name": "可灵图片 O3",
+      "category": "image",
+      "params": {
+        "aspect_ratio": "1:1",
+        "count": 1,
+        "mode": "text-to-image",
+        "size": "4K",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / image",
+      "nativeQuantity": 1,
+      "procurementTotalCny": 0.13695,
+      "retailTotalCny": 0.1826,
+      "officialTotalCny": 0.3730216,
+      "procurementCny": 0.13695,
+      "retailCny": 0.1826,
+      "officialCny": 0.3730216,
+      "procurementZhe": 3.671369164681,
+      "retailZhe": 4.895158886241441,
+      "laneId": "kling-image-o3@example:demo-054",
+      "requiresPinnedLane": true,
+      "source": "https://kling.ai/document-api/pricing/base/image.md",
+      "officialOriginal": {
+        "amount": 0.056,
+        "currency": "USD"
+      },
+      "officialConditions": "按平台标称 O3 对应官方 Kling Image 3.0 Omni；各分辨率分开，使用官方公布美元价格。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0179",
+      "modelId": "grok-imagine-1-5-7tu-special",
+      "name": "GK Imagine 1.5 Pro",
+      "category": "video",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "5",
+        "mode": "text-to-video",
+        "resolution": "480p",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / generated output second, averaged over native clip",
+      "nativeQuantity": 5,
+      "procurementTotalCny": 0.648,
+      "retailTotalCny": 0.864,
+      "officialTotalCny": 2.6644400000000004,
+      "procurementCny": 0.1296,
+      "retailCny": 0.1728,
+      "officialCny": 0.532888,
+      "procurementZhe": 2.432030745673,
+      "retailZhe": 3.2427076608968486,
+      "laneId": "grok-imagine-1-5-7tu-special@example:demo-055",
+      "requiresPinnedLane": true,
+      "source": "https://docs.x.ai/developers/pricing",
+      "officialOriginal": {
+        "amount": 0.4,
+        "currency": "USD"
+      },
+      "officialConditions": "官方 grok-imagine-video-1.5；特价 ID 按平台标称版本对应，未认证底层模型身份。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0180",
+      "modelId": "grok-imagine-1-5-7tu-special",
+      "name": "GK Imagine 1.5 Pro",
+      "category": "video",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "10",
+        "mode": "text-to-video",
+        "resolution": "480p",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / generated output second, averaged over native clip",
+      "nativeQuantity": 10,
+      "procurementTotalCny": 1.296,
+      "retailTotalCny": 1.728,
+      "officialTotalCny": 5.328880000000001,
+      "procurementCny": 0.1296,
+      "retailCny": 0.1728,
+      "officialCny": 0.532888,
+      "procurementZhe": 2.432030745673,
+      "retailZhe": 3.2427076608968486,
+      "laneId": "grok-imagine-1-5-7tu-special@example:demo-055",
+      "requiresPinnedLane": true,
+      "source": "https://docs.x.ai/developers/pricing",
+      "officialOriginal": {
+        "amount": 0.8,
+        "currency": "USD"
+      },
+      "officialConditions": "官方 grok-imagine-video-1.5；特价 ID 按平台标称版本对应，未认证底层模型身份。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0181",
+      "modelId": "grok-imagine-1-5-7tu-special",
+      "name": "GK Imagine 1.5 Pro",
+      "category": "video",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "5",
+        "mode": "text-to-video",
+        "resolution": "720p",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / generated output second, averaged over native clip",
+      "nativeQuantity": 5,
+      "procurementTotalCny": 0.7845,
+      "retailTotalCny": 1.046,
+      "officialTotalCny": 4.662770000000001,
+      "procurementCny": 0.1569,
+      "retailCny": 0.2092,
+      "officialCny": 0.9325540000000002,
+      "procurementZhe": 1.682476296279,
+      "retailZhe": 2.243301728371762,
+      "laneId": "grok-imagine-1-5-7tu-special@example:demo-056",
+      "requiresPinnedLane": true,
+      "source": "https://docs.x.ai/developers/pricing",
+      "officialOriginal": {
+        "amount": 0.7000000000000001,
+        "currency": "USD"
+      },
+      "officialConditions": "官方 grok-imagine-video-1.5；特价 ID 按平台标称版本对应，未认证底层模型身份。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0182",
+      "modelId": "grok-imagine-1-5-7tu-special",
+      "name": "GK Imagine 1.5 Pro",
+      "category": "video",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "10",
+        "mode": "text-to-video",
+        "resolution": "720p",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / generated output second, averaged over native clip",
+      "nativeQuantity": 10,
+      "procurementTotalCny": 1.1595,
+      "retailTotalCny": 1.546,
+      "officialTotalCny": 9.325540000000002,
+      "procurementCny": 0.11595,
+      "retailCny": 0.15460000000000002,
+      "officialCny": 0.9325540000000002,
+      "procurementZhe": 1.243359633866,
+      "retailZhe": 1.657812845154275,
+      "laneId": "grok-imagine-1-5-7tu-special@example:demo-057",
+      "requiresPinnedLane": true,
+      "source": "https://docs.x.ai/developers/pricing",
+      "officialOriginal": {
+        "amount": 1.4000000000000001,
+        "currency": "USD"
+      },
+      "officialConditions": "官方 grok-imagine-video-1.5；特价 ID 按平台标称版本对应，未认证底层模型身份。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0185",
+      "modelId": "grok-imagine-1.5",
+      "name": "GK Imagine 1.5",
+      "category": "video",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "10",
+        "mode": "text-to-video",
+        "resolution": "1080p",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / generated output second, averaged over native clip",
+      "nativeQuantity": 10,
+      "procurementTotalCny": 1.9785,
+      "retailTotalCny": 2.638,
+      "officialTotalCny": 16.65275,
+      "procurementCny": 0.19785,
+      "retailCny": 0.2638,
+      "officialCny": 1.665275,
+      "procurementZhe": 1.188092056867,
+      "retailZhe": 1.584122742489979,
+      "laneId": "grok-imagine-1.5@example:demo-058",
+      "requiresPinnedLane": true,
+      "source": "https://docs.x.ai/developers/pricing",
+      "officialOriginal": {
+        "amount": 2.5,
+        "currency": "USD"
+      },
+      "officialConditions": "官方 grok-imagine-video-1.5；特价 ID 按平台标称版本对应，未认证底层模型身份。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0184",
+      "modelId": "grok-imagine-1.5",
+      "name": "GK Imagine 1.5",
+      "category": "video",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "10",
+        "mode": "text-to-video",
+        "resolution": "480p",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / generated output second, averaged over native clip",
+      "nativeQuantity": 10,
+      "procurementTotalCny": 1.296,
+      "retailTotalCny": 1.728,
+      "officialTotalCny": 5.328880000000001,
+      "procurementCny": 0.1296,
+      "retailCny": 0.1728,
+      "officialCny": 0.532888,
+      "procurementZhe": 2.432030745673,
+      "retailZhe": 3.2427076608968486,
+      "laneId": "grok-imagine-1.5@example:demo-059",
+      "requiresPinnedLane": true,
+      "source": "https://docs.x.ai/developers/pricing",
+      "officialOriginal": {
+        "amount": 0.8,
+        "currency": "USD"
+      },
+      "officialConditions": "官方 grok-imagine-video-1.5；特价 ID 按平台标称版本对应，未认证底层模型身份。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0183",
+      "modelId": "grok-imagine-1.5",
+      "name": "GK Imagine 1.5",
+      "category": "video",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "10",
+        "mode": "text-to-video",
+        "resolution": "720p",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / generated output second, averaged over native clip",
+      "nativeQuantity": 10,
+      "procurementTotalCny": 1.1595,
+      "retailTotalCny": 1.546,
+      "officialTotalCny": 9.325540000000002,
+      "procurementCny": 0.11595,
+      "retailCny": 0.15460000000000002,
+      "officialCny": 0.9325540000000002,
+      "procurementZhe": 1.243359633866,
+      "retailZhe": 1.657812845154275,
+      "laneId": "grok-imagine-1.5@example:demo-060",
+      "requiresPinnedLane": true,
+      "source": "https://docs.x.ai/developers/pricing",
+      "officialOriginal": {
+        "amount": 1.4000000000000001,
+        "currency": "USD"
+      },
+      "officialConditions": "官方 grok-imagine-video-1.5；特价 ID 按平台标称版本对应，未认证底层模型身份。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0188",
+      "modelId": "grok-imagine-video",
+      "name": "GK Imagine 1.0",
+      "category": "video",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "5",
+        "mode": "text-to-video",
+        "resolution": "480p",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / generated output second, averaged over native clip",
+      "nativeQuantity": 5,
+      "procurementTotalCny": 0.545625,
+      "retailTotalCny": 0.7275,
+      "officialTotalCny": 1.665275,
+      "procurementCny": 0.109125,
+      "retailCny": 0.14550000000000002,
+      "officialCny": 0.333055,
+      "procurementZhe": 3.276485865698,
+      "retailZhe": 4.368647820930477,
+      "laneId": "grok-imagine-video@example:demo-061",
+      "requiresPinnedLane": true,
+      "source": "https://docs.x.ai/developers/pricing",
+      "officialOriginal": {
+        "amount": 0.25,
+        "currency": "USD"
+      },
+      "officialConditions": "官方 grok-imagine-video；无视频参考。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0189",
+      "modelId": "grok-imagine-video",
+      "name": "GK Imagine 1.0",
+      "category": "video",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "10",
+        "mode": "text-to-video",
+        "resolution": "480p",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / generated output second, averaged over native clip",
+      "nativeQuantity": 10,
+      "procurementTotalCny": 1.09125,
+      "retailTotalCny": 1.455,
+      "officialTotalCny": 3.33055,
+      "procurementCny": 0.109125,
+      "retailCny": 0.14550000000000002,
+      "officialCny": 0.333055,
+      "procurementZhe": 3.276485865698,
+      "retailZhe": 4.368647820930477,
+      "laneId": "grok-imagine-video@example:demo-061",
+      "requiresPinnedLane": true,
+      "source": "https://docs.x.ai/developers/pricing",
+      "officialOriginal": {
+        "amount": 0.5,
+        "currency": "USD"
+      },
+      "officialConditions": "官方 grok-imagine-video；无视频参考。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0186",
+      "modelId": "grok-imagine-video",
+      "name": "GK Imagine 1.0",
+      "category": "video",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "5",
+        "mode": "text-to-video",
+        "resolution": "720p",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / generated output second, averaged over native clip",
+      "nativeQuantity": 5,
+      "procurementTotalCny": 0.613875,
+      "retailTotalCny": 0.8185,
+      "officialTotalCny": 2.3313850000000005,
+      "procurementCny": 0.122775,
+      "retailCny": 0.1637,
+      "officialCny": 0.4662770000000001,
+      "procurementZhe": 2.633091488536,
+      "retailZhe": 3.5107886513810453,
+      "laneId": "grok-imagine-video@example:demo-061",
+      "requiresPinnedLane": true,
+      "source": "https://docs.x.ai/developers/pricing",
+      "officialOriginal": {
+        "amount": 0.35000000000000003,
+        "currency": "USD"
+      },
+      "officialConditions": "官方 grok-imagine-video；无视频参考。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0187",
+      "modelId": "grok-imagine-video",
+      "name": "GK Imagine 1.0",
+      "category": "video",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "10",
+        "mode": "text-to-video",
+        "resolution": "720p",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / generated output second, averaged over native clip",
+      "nativeQuantity": 10,
+      "procurementTotalCny": 1.22775,
+      "retailTotalCny": 1.637,
+      "officialTotalCny": 4.662770000000001,
+      "procurementCny": 0.122775,
+      "retailCny": 0.1637,
+      "officialCny": 0.4662770000000001,
+      "procurementZhe": 2.633091488536,
+      "retailZhe": 3.5107886513810453,
+      "laneId": "grok-imagine-video@example:demo-061",
+      "requiresPinnedLane": true,
+      "source": "https://docs.x.ai/developers/pricing",
+      "officialOriginal": {
+        "amount": 0.7000000000000001,
+        "currency": "USD"
+      },
+      "officialConditions": "官方 grok-imagine-video；无视频参考。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0249",
+      "modelId": "grok-imagine-video-special",
+      "name": "GK-1.0 多图 · 特价",
+      "category": "video",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "10",
+        "mode": "text-to-video",
+        "resolution": "720p",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / generated output second, averaged over native clip",
+      "nativeQuantity": 10,
+      "procurementTotalCny": 1.4325,
+      "retailTotalCny": 1.91,
+      "officialTotalCny": 4.662770000000001,
+      "procurementCny": 0.14325,
+      "retailCny": 0.191,
+      "officialCny": 0.4662770000000001,
+      "procurementZhe": 3.072208150949,
+      "retailZhe": 4.096277534598531,
+      "laneId": "grok-imagine-video-special@example:demo-062",
+      "requiresPinnedLane": true,
+      "source": "https://docs.x.ai/developers/pricing",
+      "officialOriginal": {
+        "amount": 0.7000000000000001,
+        "currency": "USD"
+      },
+      "officialConditions": "官方 grok-imagine-video；无视频参考。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0139",
+      "modelId": "kling-v4",
+      "name": "可灵 4.0",
+      "category": "video",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "5",
+        "mode": "text-to-video",
+        "resolution": "1080p",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / generated output second, averaged over native clip",
+      "nativeQuantity": 5,
+      "procurementTotalCny": 4.3335,
+      "retailTotalCny": 5.778,
+      "officialTotalCny": 7.826792499999999,
+      "procurementCny": 0.8667,
+      "retailCny": 1.1556,
+      "officialCny": 1.5653584999999999,
+      "procurementZhe": 5.536750846531,
+      "retailZhe": 7.382334462041763,
+      "laneId": "kling-v4@example:demo-063",
+      "requiresPinnedLane": true,
+      "source": "https://kling.ai/document-api/pricing/base/video.md",
+      "officialOriginal": {
+        "amount": 1.1749999999999998,
+        "currency": "USD"
+      },
+      "officialConditions": "可灵官方国际 API 公开价，无输入视频；使用价卡公布的美元值，未计算资源包大额折扣。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0140",
+      "modelId": "kling-v4",
+      "name": "可灵 4.0",
+      "category": "video",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "10",
+        "mode": "text-to-video",
+        "resolution": "1080p",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / generated output second, averaged over native clip",
+      "nativeQuantity": 10,
+      "procurementTotalCny": 8.667,
+      "retailTotalCny": 11.556,
+      "officialTotalCny": 15.653584999999998,
+      "procurementCny": 0.8667,
+      "retailCny": 1.1556,
+      "officialCny": 1.5653584999999999,
+      "procurementZhe": 5.536750846531,
+      "retailZhe": 7.382334462041763,
+      "laneId": "kling-v4@example:demo-063",
+      "requiresPinnedLane": true,
+      "source": "https://kling.ai/document-api/pricing/base/video.md",
+      "officialOriginal": {
+        "amount": 2.3499999999999996,
+        "currency": "USD"
+      },
+      "officialConditions": "可灵官方国际 API 公开价，无输入视频；使用价卡公布的美元值，未计算资源包大额折扣。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0137",
+      "modelId": "kling-v4",
+      "name": "可灵 4.0",
+      "category": "video",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "5",
+        "mode": "text-to-video",
+        "resolution": "720p",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / generated output second, averaged over native clip",
+      "nativeQuantity": 5,
+      "procurementTotalCny": 3.105,
+      "retailTotalCny": 4.14,
+      "officialTotalCny": 5.228963500000001,
+      "procurementCny": 0.621,
+      "retailCny": 0.828,
+      "officialCny": 1.0457927000000002,
+      "procurementZhe": 5.938079315337,
+      "retailZhe": 7.917439087115446,
+      "laneId": "kling-v4@example:demo-063",
+      "requiresPinnedLane": true,
+      "source": "https://kling.ai/document-api/pricing/base/video.md",
+      "officialOriginal": {
+        "amount": 0.785,
+        "currency": "USD"
+      },
+      "officialConditions": "可灵官方国际 API 公开价，无输入视频；使用价卡公布的美元值，未计算资源包大额折扣。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0138",
+      "modelId": "kling-v4",
+      "name": "可灵 4.0",
+      "category": "video",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "10",
+        "mode": "text-to-video",
+        "resolution": "720p",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / generated output second, averaged over native clip",
+      "nativeQuantity": 10,
+      "procurementTotalCny": 6.21,
+      "retailTotalCny": 8.28,
+      "officialTotalCny": 10.457927000000002,
+      "procurementCny": 0.621,
+      "retailCny": 0.828,
+      "officialCny": 1.0457927000000002,
+      "procurementZhe": 5.938079315337,
+      "retailZhe": 7.917439087115446,
+      "laneId": "kling-v4@example:demo-063",
+      "requiresPinnedLane": true,
+      "source": "https://kling.ai/document-api/pricing/base/video.md",
+      "officialOriginal": {
+        "amount": 1.57,
+        "currency": "USD"
+      },
+      "officialConditions": "可灵官方国际 API 公开价，无输入视频；使用价卡公布的美元值，未计算资源包大额折扣。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0149",
+      "modelId": "minimax-h3",
+      "name": "MiniMax H3",
+      "category": "video",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "5",
+        "mode": "text-to-video",
+        "resolution": "2k",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / generated output second, averaged over native clip",
+      "nativeQuantity": 5,
+      "procurementTotalCny": 1.669599,
+      "retailTotalCny": 2.226132,
+      "officialTotalCny": 4,
+      "procurementCny": 0.3339198,
+      "retailCny": 0.4452264,
+      "officialCny": 0.8,
+      "procurementZhe": 4.1739975,
+      "retailZhe": 5.56533,
+      "laneId": "minimax-h3@example:demo-064",
+      "requiresPinnedLane": true,
+      "source": "https://platform.minimax.cn/docs/pricing/overview",
+      "officialOriginal": {
+        "amount": 4,
+        "currency": "CNY"
+      },
+      "officialConditions": "标准 H3、无参考视频/图片/音频，官方按输出秒计费。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0150",
+      "modelId": "minimax-h3",
+      "name": "MiniMax H3",
+      "category": "video",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "10",
+        "mode": "text-to-video",
+        "resolution": "2k",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / generated output second, averaged over native clip",
+      "nativeQuantity": 10,
+      "procurementTotalCny": 3.06538725,
+      "retailTotalCny": 4.087183,
+      "officialTotalCny": 8,
+      "procurementCny": 0.306538725,
+      "retailCny": 0.4087183,
+      "officialCny": 0.8,
+      "procurementZhe": 3.8317340625,
+      "retailZhe": 5.1089787499999995,
+      "laneId": "minimax-h3@example:demo-064",
+      "requiresPinnedLane": true,
+      "source": "https://platform.minimax.cn/docs/pricing/overview",
+      "officialOriginal": {
+        "amount": 8,
+        "currency": "CNY"
+      },
+      "officialConditions": "标准 H3、无参考视频/图片/音频，官方按输出秒计费。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0147",
+      "modelId": "minimax-h3",
+      "name": "MiniMax H3",
+      "category": "video",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "5",
+        "mode": "text-to-video",
+        "resolution": "768p",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / generated output second, averaged over native clip",
+      "nativeQuantity": 5,
+      "procurementTotalCny": 0.682125,
+      "retailTotalCny": 0.9095,
+      "officialTotalCny": 2.5,
+      "procurementCny": 0.136425,
+      "retailCny": 0.1819,
+      "officialCny": 0.5,
+      "procurementZhe": 2.7285,
+      "retailZhe": 3.638,
+      "laneId": "minimax-h3@example:demo-065",
+      "requiresPinnedLane": true,
+      "source": "https://platform.minimax.cn/docs/pricing/overview",
+      "officialOriginal": {
+        "amount": 2.5,
+        "currency": "CNY"
+      },
+      "officialConditions": "标准 H3、无参考视频/图片/音频，官方按输出秒计费。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0148",
+      "modelId": "minimax-h3",
+      "name": "MiniMax H3",
+      "category": "video",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "10",
+        "mode": "text-to-video",
+        "resolution": "768p",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / generated output second, averaged over native clip",
+      "nativeQuantity": 10,
+      "procurementTotalCny": 1.36425,
+      "retailTotalCny": 1.819,
+      "officialTotalCny": 5,
+      "procurementCny": 0.136425,
+      "retailCny": 0.1819,
+      "officialCny": 0.5,
+      "procurementZhe": 2.7285,
+      "retailZhe": 3.638,
+      "laneId": "minimax-h3@example:demo-065",
+      "requiresPinnedLane": true,
+      "source": "https://platform.minimax.cn/docs/pricing/overview",
+      "officialOriginal": {
+        "amount": 5,
+        "currency": "CNY"
+      },
+      "officialConditions": "标准 H3、无参考视频/图片/音频，官方按输出秒计费。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0160",
+      "modelId": "omni-flash-1-1",
+      "name": "Omni Flash 1.1",
+      "category": "video",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "10",
+        "mode": "text-to-video",
+        "resolution": "1080p",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / generated output second, averaged over native clip",
+      "nativeQuantity": 10,
+      "procurementTotalCny": 1.52805,
+      "retailTotalCny": 2.0374,
+      "officialTotalCny": 10.12753644,
+      "procurementCny": 0.152805,
+      "retailCny": 0.20373999999999998,
+      "officialCny": 1.012753644,
+      "procurementZhe": 1.508807209979,
+      "retailZhe": 2.011742946639054,
+      "laneId": "omni-flash-1-1@example:demo-066",
+      "requiresPinnedLane": true,
+      "source": "https://cloud.google.com/model-garden/pricing",
+      "officialOriginal": {
+        "amount": 1.5204,
+        "currency": "USD"
+      },
+      "officialConditions": "官方 gemini-omni-1.1-flash；包含音轨的输出视频 token 定价，未加输入费用。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0159",
+      "modelId": "omni-flash-1-1",
+      "name": "Omni Flash 1.1",
+      "category": "video",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "10",
+        "mode": "text-to-video",
+        "resolution": "720p",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / generated output second, averaged over native clip",
+      "nativeQuantity": 10,
+      "procurementTotalCny": 1.44615,
+      "retailTotalCny": 1.9282,
+      "officialTotalCny": 6.75169096,
+      "procurementCny": 0.144615,
+      "retailCny": 0.19282,
+      "officialCny": 0.6751690960000001,
+      "procurementZhe": 2.141907869551,
+      "retailZhe": 2.855877159401265,
+      "laneId": "omni-flash-1-1@example:demo-066",
+      "requiresPinnedLane": true,
+      "source": "https://cloud.google.com/model-garden/pricing",
+      "officialOriginal": {
+        "amount": 1.0136,
+        "currency": "USD"
+      },
+      "officialConditions": "官方 gemini-omni-1.1-flash；包含音轨的输出视频 token 定价，未加输入费用。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0018",
+      "modelId": "seedance-2-0-manju-special",
+      "name": "Seedance 2.0 · 漫剧特价",
+      "category": "video",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "5",
+        "mode": "text-to-video",
+        "resolution": "720p",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / generated output second, averaged over native clip",
+      "nativeQuantity": 5,
+      "procurementTotalCny": 1.74,
+      "retailTotalCny": 2.32,
+      "officialTotalCny": 2.48,
+      "procurementCny": 0.348,
+      "retailCny": 0.46399999999999997,
+      "officialCny": 0.496,
+      "procurementZhe": 7.016129032258,
+      "retailZhe": 9.354838709677418,
+      "laneId": "seedance-2-0-manju-special@example:demo-067",
+      "requiresPinnedLane": true,
+      "source": "https://docs.volcengine.com/docs/ark/model-pricing?lang=zh",
+      "officialOriginal": {
+        "amount": 2.48,
+        "currency": "CNY"
+      },
+      "officialConditions": "供应商未明确标准/Fast/Mini，本行使用该分辨率官方最低的 Mini 价格作保守上限；只比较价格，不认证实际模型版本。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0019",
+      "modelId": "seedance-2-0-manju-special",
+      "name": "Seedance 2.0 · 漫剧特价",
+      "category": "video",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "10",
+        "mode": "text-to-video",
+        "resolution": "720p",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / generated output second, averaged over native clip",
+      "nativeQuantity": 10,
+      "procurementTotalCny": 2.115,
+      "retailTotalCny": 2.82,
+      "officialTotalCny": 4.96,
+      "procurementCny": 0.2115,
+      "retailCny": 0.282,
+      "officialCny": 0.496,
+      "procurementZhe": 4.264112903226,
+      "retailZhe": 5.685483870967741,
+      "laneId": "seedance-2-0-manju-special@example:demo-067",
+      "requiresPinnedLane": true,
+      "source": "https://docs.volcengine.com/docs/ark/model-pricing?lang=zh",
+      "officialOriginal": {
+        "amount": 4.96,
+        "currency": "CNY"
+      },
+      "officialConditions": "供应商未明确标准/Fast/Mini，本行使用该分辨率官方最低的 Mini 价格作保守上限；只比较价格，不认证实际模型版本。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0032",
+      "modelId": "seedance-2-0-official",
+      "name": "Seedance 2.0 · 官方直连",
+      "category": "video",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "5",
+        "mode": "text-to-video",
+        "quality": "标准",
+        "resolution": "1080p",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / generated output second, averaged over native clip",
+      "nativeQuantity": 5,
+      "procurementTotalCny": 8.1229905,
+      "retailTotalCny": 10.830654,
+      "officialTotalCny": 12.39,
+      "procurementCny": 1.6245981,
+      "retailCny": 2.1661308,
+      "officialCny": 2.478,
+      "procurementZhe": 6.556085956416,
+      "retailZhe": 8.74144794188862,
+      "laneId": "seedance-2-0-official@example:demo-068",
+      "requiresPinnedLane": true,
+      "source": "https://docs.volcengine.com/docs/ark/model-pricing?lang=zh",
+      "officialOriginal": {
+        "amount": 12.39,
+        "currency": "CNY"
+      },
+      "officialConditions": "明确区分标准/Fast/Mini；无参考视频，16:9。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0033",
+      "modelId": "seedance-2-0-official",
+      "name": "Seedance 2.0 · 官方直连",
+      "category": "video",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "10",
+        "mode": "text-to-video",
+        "quality": "标准",
+        "resolution": "1080p",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / generated output second, averaged over native clip",
+      "nativeQuantity": 10,
+      "procurementTotalCny": 16.24598175,
+      "retailTotalCny": 21.661309,
+      "officialTotalCny": 24.78,
+      "procurementCny": 1.624598175,
+      "retailCny": 2.1661308999999997,
+      "officialCny": 2.478,
+      "procurementZhe": 6.55608625908,
+      "retailZhe": 8.74144834543987,
+      "laneId": "seedance-2-0-official@example:demo-068",
+      "requiresPinnedLane": true,
+      "source": "https://docs.volcengine.com/docs/ark/model-pricing?lang=zh",
+      "officialOriginal": {
+        "amount": 24.78,
+        "currency": "CNY"
+      },
+      "officialConditions": "明确区分标准/Fast/Mini；无参考视频，16:9。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0024",
+      "modelId": "seedance-2-0-official",
+      "name": "Seedance 2.0 · 官方直连",
+      "category": "video",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "5",
+        "mode": "text-to-video",
+        "quality": "mini",
+        "resolution": "480p",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / generated output second, averaged over native clip",
+      "nativeQuantity": 5,
+      "procurementTotalCny": 0.855399,
+      "retailTotalCny": 1.140532,
+      "officialTotalCny": 1.16,
+      "procurementCny": 0.1710798,
+      "retailCny": 0.22810640000000001,
+      "officialCny": 0.23199999999999998,
+      "procurementZhe": 7.374129310345,
+      "retailZhe": 9.832172413793106,
+      "laneId": "seedance-2-0-official@example:demo-069",
+      "requiresPinnedLane": true,
+      "source": "https://docs.volcengine.com/docs/ark/model-pricing?lang=zh",
+      "officialOriginal": {
+        "amount": 1.16,
+        "currency": "CNY"
+      },
+      "officialConditions": "明确区分标准/Fast/Mini；无参考视频，16:9。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0025",
+      "modelId": "seedance-2-0-official",
+      "name": "Seedance 2.0 · 官方直连",
+      "category": "video",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "10",
+        "mode": "text-to-video",
+        "quality": "mini",
+        "resolution": "480p",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / generated output second, averaged over native clip",
+      "nativeQuantity": 10,
+      "procurementTotalCny": 1.710798,
+      "retailTotalCny": 2.281064,
+      "officialTotalCny": 2.32,
+      "procurementCny": 0.1710798,
+      "retailCny": 0.22810640000000001,
+      "officialCny": 0.23199999999999998,
+      "procurementZhe": 7.374129310345,
+      "retailZhe": 9.832172413793106,
+      "laneId": "seedance-2-0-official@example:demo-069",
+      "requiresPinnedLane": true,
+      "source": "https://docs.volcengine.com/docs/ark/model-pricing?lang=zh",
+      "officialOriginal": {
+        "amount": 2.32,
+        "currency": "CNY"
+      },
+      "officialConditions": "明确区分标准/Fast/Mini；无参考视频，16:9。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0028",
+      "modelId": "seedance-2-0-official",
+      "name": "Seedance 2.0 · 官方直连",
+      "category": "video",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "5",
+        "mode": "text-to-video",
+        "quality": "fast",
+        "resolution": "720p",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / generated output second, averaged over native clip",
+      "nativeQuantity": 5,
+      "procurementTotalCny": 2.727,
+      "retailTotalCny": 3.636,
+      "officialTotalCny": 4,
+      "procurementCny": 0.5454,
+      "retailCny": 0.7272000000000001,
+      "officialCny": 0.8,
+      "procurementZhe": 6.8175,
+      "retailZhe": 9.09,
+      "laneId": "seedance-2-0-official@example:demo-070",
+      "requiresPinnedLane": true,
+      "source": "https://docs.volcengine.com/docs/ark/model-pricing?lang=zh",
+      "officialOriginal": {
+        "amount": 4,
+        "currency": "CNY"
+      },
+      "officialConditions": "明确区分标准/Fast/Mini；无参考视频，16:9。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0029",
+      "modelId": "seedance-2-0-official",
+      "name": "Seedance 2.0 · 官方直连",
+      "category": "video",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "10",
+        "mode": "text-to-video",
+        "quality": "fast",
+        "resolution": "720p",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / generated output second, averaged over native clip",
+      "nativeQuantity": 10,
+      "procurementTotalCny": 5.454,
+      "retailTotalCny": 7.272,
+      "officialTotalCny": 8,
+      "procurementCny": 0.5454,
+      "retailCny": 0.7272000000000001,
+      "officialCny": 0.8,
+      "procurementZhe": 6.8175,
+      "retailZhe": 9.09,
+      "laneId": "seedance-2-0-official@example:demo-070",
+      "requiresPinnedLane": true,
+      "source": "https://docs.volcengine.com/docs/ark/model-pricing?lang=zh",
+      "officialOriginal": {
+        "amount": 8,
+        "currency": "CNY"
+      },
+      "officialConditions": "明确区分标准/Fast/Mini；无参考视频，16:9。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0030",
+      "modelId": "seedance-2-0-official",
+      "name": "Seedance 2.0 · 官方直连",
+      "category": "video",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "5",
+        "mode": "text-to-video",
+        "quality": "mini",
+        "resolution": "720p",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / generated output second, averaged over native clip",
+      "nativeQuantity": 5,
+      "procurementTotalCny": 1.408116,
+      "retailTotalCny": 1.877488,
+      "officialTotalCny": 2.48,
+      "procurementCny": 0.2816232,
+      "retailCny": 0.3754976,
+      "officialCny": 0.496,
+      "procurementZhe": 5.677887096774,
+      "retailZhe": 7.570516129032258,
+      "laneId": "seedance-2-0-official@example:demo-069",
+      "requiresPinnedLane": true,
+      "source": "https://docs.volcengine.com/docs/ark/model-pricing?lang=zh",
+      "officialOriginal": {
+        "amount": 2.48,
+        "currency": "CNY"
+      },
+      "officialConditions": "明确区分标准/Fast/Mini；无参考视频，16:9。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0031",
+      "modelId": "seedance-2-0-official",
+      "name": "Seedance 2.0 · 官方直连",
+      "category": "video",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "10",
+        "mode": "text-to-video",
+        "quality": "mini",
+        "resolution": "720p",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / generated output second, averaged over native clip",
+      "nativeQuantity": 10,
+      "procurementTotalCny": 2.816232,
+      "retailTotalCny": 3.754976,
+      "officialTotalCny": 4.96,
+      "procurementCny": 0.2816232,
+      "retailCny": 0.3754976,
+      "officialCny": 0.496,
+      "procurementZhe": 5.677887096774,
+      "retailZhe": 7.570516129032258,
+      "laneId": "seedance-2-0-official@example:demo-069",
+      "requiresPinnedLane": true,
+      "source": "https://docs.volcengine.com/docs/ark/model-pricing?lang=zh",
+      "officialOriginal": {
+        "amount": 4.96,
+        "currency": "CNY"
+      },
+      "officialConditions": "明确区分标准/Fast/Mini；无参考视频，16:9。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0026",
+      "modelId": "seedance-2-0-official",
+      "name": "Seedance 2.0 · 官方直连",
+      "category": "video",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "5",
+        "mode": "text-to-video",
+        "quality": "标准",
+        "resolution": "720p",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / generated output second, averaged over native clip",
+      "nativeQuantity": 5,
+      "procurementTotalCny": 3.609,
+      "retailTotalCny": 4.812,
+      "officialTotalCny": 4.97,
+      "procurementCny": 0.7218,
+      "retailCny": 0.9624,
+      "officialCny": 0.994,
+      "procurementZhe": 7.261569416499,
+      "retailZhe": 9.682092555331993,
+      "laneId": "seedance-2-0-official@example:demo-070",
+      "requiresPinnedLane": true,
+      "source": "https://docs.volcengine.com/docs/ark/model-pricing?lang=zh",
+      "officialOriginal": {
+        "amount": 4.97,
+        "currency": "CNY"
+      },
+      "officialConditions": "明确区分标准/Fast/Mini；无参考视频，16:9。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0027",
+      "modelId": "seedance-2-0-official",
+      "name": "Seedance 2.0 · 官方直连",
+      "category": "video",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "10",
+        "mode": "text-to-video",
+        "quality": "标准",
+        "resolution": "720p",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / generated output second, averaged over native clip",
+      "nativeQuantity": 10,
+      "procurementTotalCny": 7.218,
+      "retailTotalCny": 9.624,
+      "officialTotalCny": 9.94,
+      "procurementCny": 0.7218,
+      "retailCny": 0.9624,
+      "officialCny": 0.994,
+      "procurementZhe": 7.261569416499,
+      "retailZhe": 9.682092555331993,
+      "laneId": "seedance-2-0-official@example:demo-070",
+      "requiresPinnedLane": true,
+      "source": "https://docs.volcengine.com/docs/ark/model-pricing?lang=zh",
+      "officialOriginal": {
+        "amount": 9.94,
+        "currency": "CNY"
+      },
+      "officialConditions": "明确区分标准/Fast/Mini；无参考视频，16:9。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0056",
+      "modelId": "seedance-2-0-promo",
+      "name": "Seedance 2.0 · 特价按秒",
+      "category": "video",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "5",
+        "mode": "text-to-video",
+        "quality": "标准",
+        "resolution": "1080p",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / generated output second, averaged over native clip",
+      "nativeQuantity": 5,
+      "procurementTotalCny": 6.5175,
+      "retailTotalCny": 8.69,
+      "officialTotalCny": 12.39,
+      "procurementCny": 1.3035,
+      "retailCny": 1.738,
+      "officialCny": 2.478,
+      "procurementZhe": 5.260290556901,
+      "retailZhe": 7.013720742534301,
+      "laneId": "seedance-2-0-promo@example:demo-071",
+      "requiresPinnedLane": true,
+      "source": "https://docs.volcengine.com/docs/ark/model-pricing?lang=zh",
+      "officialOriginal": {
+        "amount": 12.39,
+        "currency": "CNY"
+      },
+      "officialConditions": "明确区分标准/Fast/Mini；无参考视频，16:9。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0057",
+      "modelId": "seedance-2-0-promo",
+      "name": "Seedance 2.0 · 特价按秒",
+      "category": "video",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "10",
+        "mode": "text-to-video",
+        "quality": "标准",
+        "resolution": "1080p",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / generated output second, averaged over native clip",
+      "nativeQuantity": 10,
+      "procurementTotalCny": 10.9875,
+      "retailTotalCny": 14.65,
+      "officialTotalCny": 24.78,
+      "procurementCny": 1.09875,
+      "retailCny": 1.465,
+      "officialCny": 2.478,
+      "procurementZhe": 4.43401937046,
+      "retailZhe": 5.912025827280064,
+      "laneId": "seedance-2-0-promo@example:demo-072",
+      "requiresPinnedLane": true,
+      "source": "https://docs.volcengine.com/docs/ark/model-pricing?lang=zh",
+      "officialOriginal": {
+        "amount": 24.78,
+        "currency": "CNY"
+      },
+      "officialConditions": "明确区分标准/Fast/Mini；无参考视频，16:9。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0044",
+      "modelId": "seedance-2-0-promo",
+      "name": "Seedance 2.0 · 特价按秒",
+      "category": "video",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "5",
+        "mode": "text-to-video",
+        "quality": "标准",
+        "resolution": "480p",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / generated output second, averaged over native clip",
+      "nativeQuantity": 5,
+      "procurementTotalCny": 1.67175,
+      "retailTotalCny": 2.229,
+      "officialTotalCny": 2.31,
+      "procurementCny": 0.33435,
+      "retailCny": 0.44580000000000003,
+      "officialCny": 0.462,
+      "procurementZhe": 7.237012987013,
+      "retailZhe": 9.64935064935065,
+      "laneId": "seedance-2-0-promo@example:demo-073",
+      "requiresPinnedLane": true,
+      "source": "https://docs.volcengine.com/docs/ark/model-pricing?lang=zh",
+      "officialOriginal": {
+        "amount": 2.31,
+        "currency": "CNY"
+      },
+      "officialConditions": "明确区分标准/Fast/Mini；无参考视频，16:9。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0045",
+      "modelId": "seedance-2-0-promo",
+      "name": "Seedance 2.0 · 特价按秒",
+      "category": "video",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "10",
+        "mode": "text-to-video",
+        "quality": "标准",
+        "resolution": "480p",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / generated output second, averaged over native clip",
+      "nativeQuantity": 10,
+      "procurementTotalCny": 3.3435,
+      "retailTotalCny": 4.458,
+      "officialTotalCny": 4.62,
+      "procurementCny": 0.33435,
+      "retailCny": 0.44580000000000003,
+      "officialCny": 0.462,
+      "procurementZhe": 7.237012987013,
+      "retailZhe": 9.64935064935065,
+      "laneId": "seedance-2-0-promo@example:demo-073",
+      "requiresPinnedLane": true,
+      "source": "https://docs.volcengine.com/docs/ark/model-pricing?lang=zh",
+      "officialOriginal": {
+        "amount": 4.62,
+        "currency": "CNY"
+      },
+      "officialConditions": "明确区分标准/Fast/Mini；无参考视频，16:9。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0062",
+      "modelId": "seedance-2-0-promo",
+      "name": "Seedance 2.0 · 特价按秒",
+      "category": "video",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "5",
+        "mode": "text-to-video",
+        "quality": "标准",
+        "resolution": "4k",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / generated output second, averaged over native clip",
+      "nativeQuantity": 5,
+      "procurementTotalCny": 11.295,
+      "retailTotalCny": 15.06,
+      "officialTotalCny": 25.27,
+      "procurementCny": 2.259,
+      "retailCny": 3.012,
+      "officialCny": 5.054,
+      "procurementZhe": 4.469726948951,
+      "retailZhe": 5.959635931935101,
+      "laneId": "seedance-2-0-promo@example:demo-071",
+      "requiresPinnedLane": true,
+      "source": "https://docs.volcengine.com/docs/ark/model-pricing?lang=zh",
+      "officialOriginal": {
+        "amount": 25.27,
+        "currency": "CNY"
+      },
+      "officialConditions": "明确区分标准/Fast/Mini；无参考视频，16:9。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0063",
+      "modelId": "seedance-2-0-promo",
+      "name": "Seedance 2.0 · 特价按秒",
+      "category": "video",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "10",
+        "mode": "text-to-video",
+        "quality": "标准",
+        "resolution": "4k",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / generated output second, averaged over native clip",
+      "nativeQuantity": 10,
+      "procurementTotalCny": 22.59,
+      "retailTotalCny": 30.12,
+      "officialTotalCny": 50.54,
+      "procurementCny": 2.259,
+      "retailCny": 3.012,
+      "officialCny": 5.054,
+      "procurementZhe": 4.469726948951,
+      "retailZhe": 5.959635931935101,
+      "laneId": "seedance-2-0-promo@example:demo-071",
+      "requiresPinnedLane": true,
+      "source": "https://docs.volcengine.com/docs/ark/model-pricing?lang=zh",
+      "officialOriginal": {
+        "amount": 50.54,
+        "currency": "CNY"
+      },
+      "officialConditions": "明确区分标准/Fast/Mini；无参考视频，16:9。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0054",
+      "modelId": "seedance-2-0-promo",
+      "name": "Seedance 2.0 · 特价按秒",
+      "category": "video",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "5",
+        "mode": "text-to-video",
+        "quality": "mini",
+        "resolution": "720p",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / generated output second, averaged over native clip",
+      "nativeQuantity": 5,
+      "procurementTotalCny": 1.5741525,
+      "retailTotalCny": 2.09887,
+      "officialTotalCny": 2.48,
+      "procurementCny": 0.3148305,
+      "retailCny": 0.419774,
+      "officialCny": 0.496,
+      "procurementZhe": 6.347389112903,
+      "retailZhe": 8.463185483870967,
+      "laneId": "seedance-2-0-promo@example:demo-074",
+      "requiresPinnedLane": true,
+      "source": "https://docs.volcengine.com/docs/ark/model-pricing?lang=zh",
+      "officialOriginal": {
+        "amount": 2.48,
+        "currency": "CNY"
+      },
+      "officialConditions": "明确区分标准/Fast/Mini；无参考视频，16:9。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0055",
+      "modelId": "seedance-2-0-promo",
+      "name": "Seedance 2.0 · 特价按秒",
+      "category": "video",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "10",
+        "mode": "text-to-video",
+        "quality": "mini",
+        "resolution": "720p",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / generated output second, averaged over native clip",
+      "nativeQuantity": 10,
+      "procurementTotalCny": 2.934,
+      "retailTotalCny": 3.912,
+      "officialTotalCny": 4.96,
+      "procurementCny": 0.2934,
+      "retailCny": 0.3912,
+      "officialCny": 0.496,
+      "procurementZhe": 5.915322580645,
+      "retailZhe": 7.887096774193548,
+      "laneId": "seedance-2-0-promo@example:demo-075",
+      "requiresPinnedLane": true,
+      "source": "https://docs.volcengine.com/docs/ark/model-pricing?lang=zh",
+      "officialOriginal": {
+        "amount": 4.96,
+        "currency": "CNY"
+      },
+      "officialConditions": "明确区分标准/Fast/Mini；无参考视频，16:9。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0050",
+      "modelId": "seedance-2-0-promo",
+      "name": "Seedance 2.0 · 特价按秒",
+      "category": "video",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "5",
+        "mode": "text-to-video",
+        "quality": "标准",
+        "resolution": "720p",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / generated output second, averaged over native clip",
+      "nativeQuantity": 5,
+      "procurementTotalCny": 1.74,
+      "retailTotalCny": 2.32,
+      "officialTotalCny": 4.97,
+      "procurementCny": 0.348,
+      "retailCny": 0.46399999999999997,
+      "officialCny": 0.994,
+      "procurementZhe": 3.501006036217,
+      "retailZhe": 4.668008048289739,
+      "laneId": "seedance-2-0-promo@example:demo-076",
+      "requiresPinnedLane": true,
+      "source": "https://docs.volcengine.com/docs/ark/model-pricing?lang=zh",
+      "officialOriginal": {
+        "amount": 4.97,
+        "currency": "CNY"
+      },
+      "officialConditions": "明确区分标准/Fast/Mini；无参考视频，16:9。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0051",
+      "modelId": "seedance-2-0-promo",
+      "name": "Seedance 2.0 · 特价按秒",
+      "category": "video",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "10",
+        "mode": "text-to-video",
+        "quality": "标准",
+        "resolution": "720p",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / generated output second, averaged over native clip",
+      "nativeQuantity": 10,
+      "procurementTotalCny": 2.115,
+      "retailTotalCny": 2.82,
+      "officialTotalCny": 9.94,
+      "procurementCny": 0.2115,
+      "retailCny": 0.282,
+      "officialCny": 0.994,
+      "procurementZhe": 2.127766599598,
+      "retailZhe": 2.8370221327967804,
+      "laneId": "seedance-2-0-promo@example:demo-076",
+      "requiresPinnedLane": true,
+      "source": "https://docs.volcengine.com/docs/ark/model-pricing?lang=zh",
+      "officialOriginal": {
+        "amount": 9.94,
+        "currency": "CNY"
+      },
+      "officialConditions": "明确区分标准/Fast/Mini；无参考视频，16:9。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0005",
+      "modelId": "seedance-2-5",
+      "name": "Seedance 2.5 · 官方直连",
+      "category": "video",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "5",
+        "mode": "text-to-video",
+        "resolution": "1080p",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / generated output second, averaged over native clip",
+      "nativeQuantity": 5,
+      "procurementTotalCny": 8.565,
+      "retailTotalCny": 11.42,
+      "officialTotalCny": 18.71,
+      "procurementCny": 1.713,
+      "retailCny": 2.284,
+      "officialCny": 3.742,
+      "procurementZhe": 4.577765900588,
+      "retailZhe": 6.103687867450561,
+      "laneId": "seedance-2-5@example:demo-077",
+      "requiresPinnedLane": true,
+      "source": "https://docs.volcengine.com/docs/ark/model-pricing?lang=zh",
+      "officialOriginal": {
+        "amount": 18.71,
+        "currency": "CNY"
+      },
+      "officialConditions": "无参考视频、16:9。按官方公布 5 秒价格示例及按 token 的线性输出时长公式比较，保留官方示例的较低舍入值。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0006",
+      "modelId": "seedance-2-5",
+      "name": "Seedance 2.5 · 官方直连",
+      "category": "video",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "10",
+        "mode": "text-to-video",
+        "resolution": "1080p",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / generated output second, averaged over native clip",
+      "nativeQuantity": 10,
+      "procurementTotalCny": 17.13,
+      "retailTotalCny": 22.84,
+      "officialTotalCny": 37.42,
+      "procurementCny": 1.713,
+      "retailCny": 2.284,
+      "officialCny": 3.742,
+      "procurementZhe": 4.577765900588,
+      "retailZhe": 6.103687867450561,
+      "laneId": "seedance-2-5@example:demo-077",
+      "requiresPinnedLane": true,
+      "source": "https://docs.volcengine.com/docs/ark/model-pricing?lang=zh",
+      "officialOriginal": {
+        "amount": 37.42,
+        "currency": "CNY"
+      },
+      "officialConditions": "无参考视频、16:9。按官方公布 5 秒价格示例及按 token 的线性输出时长公式比较，保留官方示例的较低舍入值。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0014",
+      "modelId": "seedance-2-5-promo",
+      "name": "Seedance 2.5 · 特价按秒",
+      "category": "video",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "5",
+        "mode": "text-to-video",
+        "resolution": "1080p",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / generated output second, averaged over native clip",
+      "nativeQuantity": 5,
+      "procurementTotalCny": 12.13766475,
+      "retailTotalCny": 16.183553,
+      "officialTotalCny": 18.71,
+      "procurementCny": 2.42753295,
+      "retailCny": 3.2367106,
+      "officialCny": 3.742,
+      "procurementZhe": 6.487260689471,
+      "retailZhe": 8.649680919294495,
+      "laneId": "seedance-2-5-promo@example:demo-078",
+      "requiresPinnedLane": true,
+      "source": "https://docs.volcengine.com/docs/ark/model-pricing?lang=zh",
+      "officialOriginal": {
+        "amount": 18.71,
+        "currency": "CNY"
+      },
+      "officialConditions": "无参考视频、16:9。按官方公布 5 秒价格示例及按 token 的线性输出时长公式比较，保留官方示例的较低舍入值。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0015",
+      "modelId": "seedance-2-5-promo",
+      "name": "Seedance 2.5 · 特价按秒",
+      "category": "video",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "10",
+        "mode": "text-to-video",
+        "resolution": "1080p",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / generated output second, averaged over native clip",
+      "nativeQuantity": 10,
+      "procurementTotalCny": 24.27532875,
+      "retailTotalCny": 32.367105,
+      "officialTotalCny": 37.42,
+      "procurementCny": 2.427532875,
+      "retailCny": 3.2367105,
+      "officialCny": 3.742,
+      "procurementZhe": 6.487260489043,
+      "retailZhe": 8.649680652057723,
+      "laneId": "seedance-2-5-promo@example:demo-078",
+      "requiresPinnedLane": true,
+      "source": "https://docs.volcengine.com/docs/ark/model-pricing?lang=zh",
+      "officialOriginal": {
+        "amount": 37.42,
+        "currency": "CNY"
+      },
+      "officialConditions": "无参考视频、16:9。按官方公布 5 秒价格示例及按 token 的线性输出时长公式比较，保留官方示例的较低舍入值。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0012",
+      "modelId": "seedance-2-5-promo",
+      "name": "Seedance 2.5 · 特价按秒",
+      "category": "video",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "5",
+        "mode": "text-to-video",
+        "resolution": "720p",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / generated output second, averaged over native clip",
+      "nativeQuantity": 5,
+      "procurementTotalCny": 4.995,
+      "retailTotalCny": 6.66,
+      "officialTotalCny": 7.56,
+      "procurementCny": 0.999,
+      "retailCny": 1.332,
+      "officialCny": 1.512,
+      "procurementZhe": 6.607142857143,
+      "retailZhe": 8.80952380952381,
+      "laneId": "seedance-2-5-promo@example:demo-079",
+      "requiresPinnedLane": true,
+      "source": "https://docs.volcengine.com/docs/ark/model-pricing?lang=zh",
+      "officialOriginal": {
+        "amount": 7.56,
+        "currency": "CNY"
+      },
+      "officialConditions": "无参考视频、16:9。按官方公布 5 秒价格示例及按 token 的线性输出时长公式比较，保留官方示例的较低舍入值。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0013",
+      "modelId": "seedance-2-5-promo",
+      "name": "Seedance 2.5 · 特价按秒",
+      "category": "video",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "10",
+        "mode": "text-to-video",
+        "resolution": "720p",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / generated output second, averaged over native clip",
+      "nativeQuantity": 10,
+      "procurementTotalCny": 9.99,
+      "retailTotalCny": 13.32,
+      "officialTotalCny": 15.12,
+      "procurementCny": 0.999,
+      "retailCny": 1.332,
+      "officialCny": 1.512,
+      "procurementZhe": 6.607142857143,
+      "retailZhe": 8.80952380952381,
+      "laneId": "seedance-2-5-promo@example:demo-079",
+      "requiresPinnedLane": true,
+      "source": "https://docs.volcengine.com/docs/ark/model-pricing?lang=zh",
+      "officialOriginal": {
+        "amount": 15.12,
+        "currency": "CNY"
+      },
+      "officialConditions": "无参考视频、16:9。按官方公布 5 秒价格示例及按 token 的线性输出时长公式比较，保留官方示例的较低舍入值。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0009",
+      "modelId": "seedance-2-5-special",
+      "name": "Seedance 2.5 · 特价按次",
+      "category": "video",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "30",
+        "mode": "text-to-video",
+        "resolution": "1080p",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / generated output second, averaged over native clip",
+      "nativeQuantity": 30,
+      "procurementTotalCny": 14.535,
+      "retailTotalCny": 19.38,
+      "officialTotalCny": 112.26000000000002,
+      "procurementCny": 0.4845,
+      "retailCny": 0.646,
+      "officialCny": 3.7420000000000004,
+      "procurementZhe": 1.294762159273,
+      "retailZhe": 1.7263495456974876,
+      "laneId": "seedance-2-5-special@example:demo-080",
+      "requiresPinnedLane": true,
+      "source": "https://docs.volcengine.com/docs/ark/model-pricing?lang=zh",
+      "officialOriginal": {
+        "amount": 112.26000000000002,
+        "currency": "CNY"
+      },
+      "officialConditions": "无参考视频、16:9。按官方公布 5 秒价格示例及按 token 的线性输出时长公式比较，保留官方示例的较低舍入值。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0007",
+      "modelId": "seedance-2-5-special",
+      "name": "Seedance 2.5 · 特价按次",
+      "category": "video",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "30",
+        "mode": "text-to-video",
+        "resolution": "480p",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / generated output second, averaged over native clip",
+      "nativeQuantity": 30,
+      "procurementTotalCny": 8.3925,
+      "retailTotalCny": 11.19,
+      "officialTotalCny": 20.16,
+      "procurementCny": 0.27975,
+      "retailCny": 0.373,
+      "officialCny": 0.672,
+      "procurementZhe": 4.162946428571,
+      "retailZhe": 5.550595238095238,
+      "laneId": "seedance-2-5-special@example:demo-080",
+      "requiresPinnedLane": true,
+      "source": "https://docs.volcengine.com/docs/ark/model-pricing?lang=zh",
+      "officialOriginal": {
+        "amount": 20.16,
+        "currency": "CNY"
+      },
+      "officialConditions": "无参考视频、16:9。按官方公布 5 秒价格示例及按 token 的线性输出时长公式比较，保留官方示例的较低舍入值。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "quoteId": "q0008",
+      "modelId": "seedance-2-5-special",
+      "name": "Seedance 2.5 · 特价按次",
+      "category": "video",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "30",
+        "mode": "text-to-video",
+        "resolution": "720p",
+        "prompt": "A calm white ceramic cup on a table."
+      },
+      "unit": "CNY / generated output second, averaged over native clip",
+      "nativeQuantity": 30,
+      "procurementTotalCny": 9.075,
+      "retailTotalCny": 12.1,
+      "officialTotalCny": 45.36,
+      "procurementCny": 0.3025,
+      "retailCny": 0.4033333333333333,
+      "officialCny": 1.512,
+      "procurementZhe": 2.000661375661,
+      "retailZhe": 2.667548500881834,
+      "laneId": "seedance-2-5-special@example:demo-081",
+      "requiresPinnedLane": true,
+      "source": "https://docs.volcengine.com/docs/ark/model-pricing?lang=zh",
+      "officialOriginal": {
+        "amount": 45.36,
+        "currency": "CNY"
+      },
+      "officialConditions": "无参考视频、16:9。按官方公布 5 秒价格示例及按 token 的线性输出时长公式比较，保留官方示例的较低舍入值。",
+      "rateVerifiedAt": "2026-10-29T16:30:01.021Z"
+    },
+    {
+      "modelId": "gemini-2.5-pro-tts",
+      "name": "GM-2.5 Pro TTS",
+      "category": "audio",
+      "parameter": "文本输入",
+      "direction": "input",
+      "unit": "CNY / million tokens",
+      "procurementCny": 4.39425,
+      "retailCny": 5.859,
+      "officialCny": 6.6611,
+      "procurementZhe": 6.596883397637,
+      "retailZhe": 8.795844530182702,
+      "laneId": "gemini-2.5-pro-tts@example:demo-082",
+      "requiresPinnedLane": true,
+      "source": "https://ai.google.dev/gemini-api/docs/pricing?hl=en",
+      "officialOriginal": {
+        "amount": 1,
+        "currency": "USD"
+      },
+      "params": {
+        "input": "Hello, this is a pricing check.",
+        "count": 1,
+        "voice": "Zephyr",
+        "response_format": "wav"
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "gemini-2.5-pro-tts",
+      "name": "GM-2.5 Pro TTS",
+      "category": "audio",
+      "parameter": "音频输出",
+      "direction": "output",
+      "unit": "CNY / million tokens",
+      "procurementCny": 87.884625,
+      "retailCny": 117.1795,
+      "officialCny": 133.222,
+      "procurementZhe": 6.596855249133,
+      "retailZhe": 8.795806998844034,
+      "laneId": "gemini-2.5-pro-tts@example:demo-082",
+      "requiresPinnedLane": true,
+      "source": "https://ai.google.dev/gemini-api/docs/pricing?hl=en",
+      "officialOriginal": {
+        "amount": 20,
+        "currency": "USD"
+      },
+      "params": {
+        "input": "Hello, this is a pricing check.",
+        "count": 1,
+        "voice": "Zephyr",
+        "response_format": "wav"
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "gemini-3.1-flash-tts",
+      "name": "GM-3.1 Flash TTS",
+      "category": "audio",
+      "parameter": "文本输入",
+      "direction": "input",
+      "unit": "CNY / million tokens",
+      "procurementCny": 2.49795,
+      "retailCny": 3.3306,
+      "officialCny": 6.6611,
+      "procurementZhe": 3.750056297008,
+      "retailZhe": 5.000075062677335,
+      "laneId": "gemini-3.1-flash-tts@example:demo-083",
+      "requiresPinnedLane": true,
+      "source": "https://ai.google.dev/gemini-api/docs/pricing?hl=en",
+      "officialOriginal": {
+        "amount": 1,
+        "currency": "USD"
+      },
+      "params": {
+        "input": "Hello, this is a pricing check.",
+        "count": 1,
+        "voice": "Zephyr",
+        "response_format": "wav"
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "gemini-3.1-flash-tts",
+      "name": "GM-3.1 Flash TTS",
+      "category": "audio",
+      "parameter": "音频输出",
+      "direction": "output",
+      "unit": "CNY / million tokens",
+      "procurementCny": 49.95825,
+      "retailCny": 66.611,
+      "officialCny": 133.222,
+      "procurementZhe": 3.75,
+      "retailZhe": 5,
+      "laneId": "gemini-3.1-flash-tts@example:demo-083",
+      "requiresPinnedLane": true,
+      "source": "https://ai.google.dev/gemini-api/docs/pricing?hl=en",
+      "officialOriginal": {
+        "amount": 20,
+        "currency": "USD"
+      },
+      "params": {
+        "input": "Hello, this is a pricing check.",
+        "count": 1,
+        "voice": "Zephyr",
+        "response_format": "wav"
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "gpt-4o-mini-tts",
+      "name": "GT-4o Mini TTS",
+      "category": "audio",
+      "parameter": "文本输入",
+      "direction": "input",
+      "unit": "CNY / million tokens",
+      "procurementCny": 2.560725,
+      "retailCny": 3.4143,
+      "officialCny": 3.99666,
+      "procurementZhe": 6.407162480671,
+      "retailZhe": 8.542883307561814,
+      "laneId": "gpt-4o-mini-tts@example:demo-084",
+      "requiresPinnedLane": true,
+      "source": "https://developers.openai.com/api/docs/models/gpt-4o-mini-tts",
+      "officialOriginal": {
+        "amount": 0.6,
+        "currency": "USD"
+      },
+      "params": {
+        "input": "Hello, this is a pricing check.",
+        "count": 1,
+        "voice": "alloy",
+        "response_format": "mp3",
+        "speed": "1.0"
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    },
+    {
+      "modelId": "gpt-4o-mini-tts",
+      "name": "GT-4o Mini TTS",
+      "category": "audio",
+      "parameter": "音频输出",
+      "direction": "output",
+      "unit": "CNY / million tokens",
+      "procurementCny": 29.97495,
+      "retailCny": 39.9666,
+      "officialCny": 79.9332,
+      "procurementZhe": 3.75,
+      "retailZhe": 5,
+      "laneId": "gpt-4o-mini-tts@example:demo-084",
+      "requiresPinnedLane": true,
+      "source": "https://developers.openai.com/api/docs/models/gpt-4o-mini-tts",
+      "officialOriginal": {
+        "amount": 12,
+        "currency": "USD"
+      },
+      "params": {
+        "input": "Hello, this is a pricing check.",
+        "count": 1,
+        "voice": "alloy",
+        "response_format": "mp3",
+        "speed": "1.0"
+      },
+      "rateVerifiedAt": "2026-10-29T16:22:53.957Z"
+    }
+  ]
+}

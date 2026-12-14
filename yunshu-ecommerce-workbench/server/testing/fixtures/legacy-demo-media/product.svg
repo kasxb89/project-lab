@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000">
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#f7f5ef"/><stop offset="1" stop-color="#e9eddf"/></linearGradient>
+    <linearGradient id="bottle"><stop stop-color="#254731"/><stop offset=".35" stop-color="#719165"/><stop offset=".72" stop-color="#436948"/><stop offset="1" stop-color="#203c2b"/></linearGradient>
+    <linearGradient id="cap"><stop stop-color="#bac6a7"/><stop offset=".3" stop-color="#ebeddc"/><stop offset="1" stop-color="#a8b59a"/></linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <ellipse cx="400" cy="831" rx="210" ry="32" fill="#546847" opacity=".12"/>
+  <rect x="272" y="354" width="256" height="462" rx="46" fill="url(#bottle)"/>
+  <rect x="327" y="202" width="146" height="158" rx="15" fill="url(#cap)"/>
+  <rect x="327" y="349" width="146" height="16" fill="#9aa98a"/>
+  <rect x="302" y="529" width="196" height="175" rx="5" fill="#f5f0df"/>
+  <g text-anchor="middle" fill="#35513a" font-family="Georgia,serif">
+    <text x="400" y="582" font-size="24" font-weight="600">PURE LEAF</text>
+    <text x="400" y="622" font-family="Arial,sans-serif" font-size="13" letter-spacing="1.1">BOTANICAL SERUM</text>
+    <text x="400" y="670" font-family="Arial,sans-serif" font-size="13">30 ML</text>
+  </g>
+  <rect x="290" y="385" width="22" height="368" rx="11" fill="#e9f1d0" opacity=".18"/>
+  <rect x="35" y="35" width="112" height="35" rx="18" fill="white" opacity=".8"/>
+  <text x="91" y="58" text-anchor="middle" fill="#62765e" font-family="Arial,sans-serif" font-size="13" letter-spacing="1">SAMPLE</text>
+</svg>

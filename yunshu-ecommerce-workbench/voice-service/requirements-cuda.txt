@@ -1,0 +1,6 @@
+# Install the matching CUDA torch wheel for the host before this file.
+qwen-tts==0.1.1
+fastapi==0.135.1
+uvicorn==0.42.0
+soundfile==0.13.1
+

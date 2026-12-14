@@ -1,0 +1,48 @@
+services:
+  workbench:
+    build: .
+    restart: unless-stopped
+    init: true
+    env_file: .env.server
+    environment:
+      HOST: 0.0.0.0
+      PORT: 4174
+      DATA_DIR: /var/lib/reframe
+      FFMPEG_PATH: /usr/bin/ffmpeg
+      MEDIA_AI_PYTHON: /opt/media-ai/bin/python
+      MEDIA_AI_MODEL_DIR: /app/.models/media-ai
+      VISION_MEDIA_PYTHON: /opt/vision/bin/python
+      VISION_MEDIA_MODEL_DIR: /app/.models/vision
+    ports:
+      - "127.0.0.1:4174:4174"
+    volumes:
+      - workspace-data:/var/lib/reframe
+      - ./.models/media-ai:/app/.models/media-ai:ro
+      - ./.models/vision:/app/.models/vision:ro
+    stop_grace_period: 45s
+    security_opt:
+      - no-new-privileges:true
+
+  voice:
+    profiles: [voice]
+    build:
+      context: .
+      dockerfile: voice-service/Dockerfile.cuda
+    restart: unless-stopped
+    init: true
+    env_file: .env.voice-server
+    network_mode: service:workbench
+    environment:
+      VOICE_HOST: 127.0.0.1
+      VOICE_PORT: 4191
+    gpus: all
+    volumes:
+      - voice-data:/data
+      - ./models/qwen3-tts-cuda:/models/qwen3-tts-cuda:ro
+    stop_grace_period: 45s
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  workspace-data:
+  voice-data:

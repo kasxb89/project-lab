@@ -1,0 +1,50 @@
+/* Captured reference: maolong.da-ai.cc, 2026-10-21, 1280 × 720. */
+.replica-shell.parity-shell{--replica-top:0px;--workspace-nav:52px;background:#fcfcfc;color:#18181b}
+.parity-shell .replica-nav{width:52px;padding:14px 6px 16px;background:#f8f8f8;border:0;gap:0}
+.parity-shell .replica-logo{width:28px;height:28px;min-height:28px;margin:0 0 26px;padding:0}
+.parity-shell .replica-logo img{width:25px;height:25px;object-fit:contain}
+.parity-shell .replica-nav nav{width:40px;gap:12px}
+.parity-shell .replica-nav nav>button{width:36px;height:40px;min-height:40px;margin:0 auto;padding:8px;border-radius:12px;position:relative;display:grid;place-items:center}
+.parity-shell .replica-nav nav>button img{width:20px;height:20px;object-fit:contain}
+.parity-shell .replica-nav nav>button>span{position:absolute;opacity:0;pointer-events:none;left:44px;top:9px;background:#262626;color:white;border-radius:5px;white-space:nowrap;padding:4px 7px;font-size:11px;z-index:100}
+.parity-shell .replica-nav nav>button:hover>span,.parity-shell .replica-nav nav>button:focus-visible>span{opacity:1}
+.parity-shell .replica-nav nav>button.selected{background:#ededed}
+.parity-shell .replica-nav-bottom{margin-top:auto;gap:2px;flex:none;padding-top:12px}
+.parity-shell .replica-nav-balance{height:14px;min-height:14px;max-width:40px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 2px;font-size:10px!important;font-variant-numeric:tabular-nums;line-height:14px;color:#18181b;border-radius:3px}
+.parity-shell .replica-nav-subscribe{height:18px;min-height:18px;padding:0 2px;font-size:12px!important;line-height:18px;color:#3b82c4;border-radius:3px}
+.parity-shell .replica-nav nav{min-height:0;flex-shrink:1}
+.parity-shell .replica-nav nav::-webkit-scrollbar{display:none}
+.parity-shell .replica-nav-bottom .replica-user{width:36px;height:36px;padding:4px;border-radius:50%;background:#fff}
+.parity-shell .replica-main{margin-left:52px;padding:0;min-height:100dvh;border-radius:20px 0 0 20px;border-left:1px solid #eee;box-shadow:-2px 0 5px #00000003;background:#fcfcfc}
+.parity-shell.with-subnav .replica-main{margin-left:308px;border-radius:0;border:0;box-shadow:none}
+.workspace-navigation{position:fixed;left:52px;top:0;bottom:0;width:256px;background:#fcfcfc;border-right:1px solid #eee;border-radius:20px 0 0 20px;z-index:35;display:flex;flex-direction:column}
+.workspace-navigation>header{height:56px;min-height:56px;padding:16px;display:flex;justify-content:space-between;align-items:center}
+.workspace-navigation h2{font-size:16px!important;font-weight:600!important;margin:0!important}
+.workspace-navigation>header button{display:grid;place-items:center;padding:0;width:24px;height:24px;color:#777}
+.workspace-navigation-scroll{overflow:auto;min-height:0;flex:1;scrollbar-width:thin;padding:0 16px 24px}
+.workspace-navigation section{margin:12px 0 28px}
+.workspace-navigation h3{font-size:14px!important;color:#8a8a8a;font-weight:400!important;margin:0 0 12px!important}
+.workspace-navigation section>button{width:100%;display:flex;gap:10px;align-items:center;padding:7px 2px;text-align:left;border-radius:8px!important;min-height:49px}
+.workspace-navigation section>button:hover,.workspace-navigation section>button.selected{background:#f0f0f0}
+.workspace-navigation section>button>img{width:30px;height:30px;object-fit:cover;border-radius:4px;flex:none}
+.workspace-navigation section>button>svg{flex:none;color:#777}
+.workspace-navigation section>button>span{display:flex;min-width:0;flex-direction:column;gap:3px}
+.workspace-navigation strong{font-size:13px;font-weight:500;line-height:1.3}
+.workspace-navigation small{font-size:10px;line-height:1.4;color:#8a8a8a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.workspace-navigation-open{position:fixed;z-index:42;top:5px;left:57px;width:24px;height:24px;display:grid;place-items:center;background:#fff!important;border:1px solid #eee!important;border-radius:5px!important;color:#777}
+.parity-shell .replica-nav-popover{left:50px;bottom:18px;max-height:calc(100dvh - 40px);overflow:auto}
+.parity-shell .replica-nav-popover hr{border:0;border-top:1px solid #eee;margin:4px}
+.parity-shell .pc-tool-workspace,.parity-shell .pc-editor,.parity-shell .aw-workspace,.parity-shell .cw-list{background:#fcfcfc}
+.parity-shell .pc-tool-input,.parity-shell .pc-tool-preview,.parity-shell .pc-tool-queue{background:#fcfcfc;border-color:#eaeaea}
+.parity-shell .pc-guide,.parity-shell .pc-upload{background:#fcfcfc}
+.parity-shell .cw-workspace{height:100dvh;background-color:#f7f7f7}
+@media(max-width:1100px) and (min-width:701px){.workspace-navigation{width:212px}.parity-shell.with-subnav .replica-main{margin-left:264px}.workspace-navigation-scroll{padding-left:12px;padding-right:12px}.workspace-navigation small{max-width:148px}}
+@media(max-width:700px){.parity-shell .replica-nav{display:none}.parity-shell .replica-main,.parity-shell.with-subnav .replica-main{margin-left:0;border:0;border-radius:0;min-height:calc(100dvh - 58px)}.workspace-navigation{display:none}.workspace-navigation-open{display:none}.parity-shell .replica-mobile-nav{display:flex;z-index:60}.parity-shell .replica-main{padding-bottom:58px}.parity-shell .replica-nav-popover{left:auto;right:12px;bottom:66px}}
+
+.workspace-login-required{position:absolute;z-index:12;top:12px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:16px;max-width:calc(100% - 24px);padding:10px 16px;border:1px solid #e7dfc1;border-radius:12px;background:#fffdf3;box-shadow:0 4px 20px #00000008;color:#5a5132;font-size:13px}.workspace-login-required button{border:0;border-radius:8px;background:#1d1d1f;color:#fff;padding:7px 12px;white-space:nowrap}
+
+.parity-shell.canvas-detail-shell .replica-main{margin-left:0;padding:0;min-height:100dvh;border:0;border-radius:0;box-shadow:none}
+.parity-shell .cw-workspace{background-color:#f5f5f5}
+.parity-shell .cw-viewport{background-image:radial-gradient(#e6e7e9 .8px,transparent .8px);background-size:16px 16px}
+
+@media(max-height:540px) and (min-width:701px){.parity-shell .replica-logo{margin-bottom:12px}.parity-shell .replica-nav nav{gap:5px;overflow-y:auto;scrollbar-width:none}.parity-shell .replica-nav-bottom{padding-top:8px}}

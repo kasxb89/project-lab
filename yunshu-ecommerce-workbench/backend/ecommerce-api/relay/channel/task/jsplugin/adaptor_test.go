@@ -1,0 +1,3104 @@
+package jsplugin
+
+import (
+	"bytes"
+	"context"
+	"crypto/sha256"
+	"encoding/base64"
+	"encoding/json"
+	"errors"
+	"io"
+	"math"
+	"mime"
+	"mime/multipart"
+	"net/http"
+	"net/http/httptest"
+	"net/textproto"
+	"os"
+	"strings"
+	"sync/atomic"
+	"testing"
+
+	"github.com/QuantumNous/new-api/common"
+	"github.com/QuantumNous/new-api/constant"
+	"github.com/QuantumNous/new-api/model"
+	"github.com/QuantumNous/new-api/pkg/billingexpr"
+	pluginruntime "github.com/QuantumNous/new-api/pkg/jsplugin"
+	"github.com/QuantumNous/new-api/plugins"
+	"github.com/QuantumNous/new-api/relay/channel"
+	relaycommon "github.com/QuantumNous/new-api/relay/common"
+	"github.com/QuantumNous/new-api/relay/helper"
+	"github.com/QuantumNous/new-api/relaykit/dto"
+	"github.com/QuantumNous/new-api/service"
+	"github.com/gin-gonic/gin"
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
+)
+
+const mockPlugin = `
+export const meta = {
+  apiVersion: 1, key: "mock-task", name: "Mock Task", version: "1.0.0",
+  author: {name: "Test"},
+  channelTypes: [1001], models: ["mock-v1"], fetchMode: "per_task",
+  protocols: ["openai_video"],
+  usageSchema: {seconds: {type: "number", unit: "second"}, mode: {enum: ["std", "pro"]}},
+};
+export function buildSubmitRequest(ctx) {
+  if (!ctx.requestBody.prompt) throw new Error("prompt required");
+  return { url: ctx.baseUrl + "/submit", method: "POST", headers: {"X-Plugin": "submit"}, body: {prompt: ctx.requestBody.prompt}, action: "text_to_video", model: "mock-v1", rewriteModel: "mock-upstream" };
+}
+
+export function parseSubmitResponse(ctx, resp) {
+  return {
+    taskId: resp.body.id,
+    taskData: {accepted: true, status: resp.statusCode},
+  };
+}
+export function extractUsage(ctx) { return {seconds: 5, mode: "pro"}; }
+export function extractUsageOnSubmit(ctx, data) { return {seconds: data.seconds || 7}; }
+export function extractUsageOnComplete(task, result) { return {upstreamUnits: 23}; }
+export function buildQueryRequest(ctx) { return {url: ctx.baseUrl + "/tasks/" + ctx.taskId, method: "GET", headers: {"X-Plugin": "query"}}; }
+export function parseTaskResult(ctx, body) { return {taskId: body.id, status: "SUCCESS", progress: "100%", url: body.url}; }
+export function listArtifacts() { return []; }
+export function buildContentRequest() { throw new Error("artifact_not_found"); }
+export const protocols = {openai_video: {
+  decodeRequest: function(ctx) { return {kind: "submit", model: ctx.model, requestBody: ctx.body.value}; },
+  render: function(ctx, task) { return {id: task.task_id, status: "completed"}; }
+}};
+`
+
+func TestTaskAdaptorRejectsDeprecatedClientResponse(t *testing.T) {
+	source := strings.Replace(mockPlugin, `taskData: {accepted: true, status: resp.statusCode},`, `taskData: {}, clientResponse: {id: ctx.publicTaskId},`, 1)
+	plugin, err := pluginruntime.NewRegistry().Register(source, pluginruntime.Options{})
+	require.NoError(t, err)
+	adaptor := New(plugin)
+	info := &relaycommon.RelayInfo{ChannelMeta: &relaycommon.ChannelMeta{}, TaskRelayInfo: &relaycommon.TaskRelayInfo{PublicTaskID: "task_public"}}
+	adaptor.Init(info)
+	c, _ := gin.CreateTestContext(httptest.NewRecorder())
+	c.Request = httptest.NewRequest(http.MethodPost, "/v1/videos", nil)
+	response := &http.Response{StatusCode: http.StatusOK, Header: make(http.Header), Body: io.NopCloser(strings.NewReader(`{"id":"upstream"}`))}
+
+	parsed, taskErr := adaptor.ParseResponse(c, response, info)
+
+	assert.Nil(t, parsed)
+	require.NotNil(t, taskErr)
+	require.Error(t, taskErr.Error)
+	assert.Contains(t, taskErr.Error.Error(), "must not return clientResponse")
+}
+
+func TestTaskAdaptorBuildsMultipartFromOpaqueFileReference(t *testing.T) {
+	// The plugin forwards the client's Content-Type, whose boundary is not the one of the rebuilt body.
+	source := `
+export const meta = {apiVersion:1,key:"multipart",name:"Multipart",version:"1.0.0",author:{name:"Test"},models:["m"],fetchMode:"per_task"};
+export function buildSubmitRequest(ctx) { return {url:ctx.baseUrl+"/submit",headers:{"Content-Type":ctx.requestHeaders["Content-Type"]},bodyType:"multipart",parts:[{name:"model",value:"m"},{name:"input_reference",fileRef:ctx.files[0].ref}]}; }
+export function parseSubmitResponse(ctx,r){return {taskId:"1"}} export function buildQueryRequest(){return {url:"https://example.com"}} export function parseTaskResult(){return {status:"SUCCESS"}}
+`
+	plugin, err := pluginruntime.NewRegistry().Register(source, pluginruntime.Options{})
+	require.NoError(t, err)
+	adaptor := New(plugin)
+	info := &relaycommon.RelayInfo{ChannelMeta: &relaycommon.ChannelMeta{ChannelBaseUrl: "https://provider.example"}, TaskRelayInfo: &relaycommon.TaskRelayInfo{}}
+	adaptor.Init(info)
+	var input bytes.Buffer
+	writer := multipart.NewWriter(&input)
+	file, err := writer.CreateFormFile("input_reference", "ref.png")
+	require.NoError(t, err)
+	_, err = file.Write([]byte("image-bytes"))
+	require.NoError(t, err)
+	require.NoError(t, writer.Close())
+	c, _ := gin.CreateTestContext(httptest.NewRecorder())
+	c.Request = httptest.NewRequest(http.MethodPost, "/v1/videos", bytes.NewReader(input.Bytes()))
+	c.Request.Header.Set("Content-Type", writer.FormDataContentType())
+	c.Set("task_request", relaycommon.TaskSubmitReq{Prompt: "p"})
+	body, err := adaptor.BuildRequestBody(c, info)
+	require.NoError(t, err)
+	requestBytes, err := io.ReadAll(body)
+	require.NoError(t, err)
+	upstreamRequest := httptest.NewRequest(http.MethodPost, "https://provider.example/submit", bytes.NewReader(requestBytes))
+	require.NoError(t, adaptor.BuildRequestHeader(c, upstreamRequest, info))
+	mediaType, params, err := mime.ParseMediaType(upstreamRequest.Header.Get("Content-Type"))
+	require.NoError(t, err)
+	assert.Equal(t, "multipart/form-data", mediaType)
+	require.NotEmpty(t, params["boundary"])
+	reader := multipart.NewReader(bytes.NewReader(requestBytes), params["boundary"])
+	form, err := reader.ReadForm(1024)
+	require.NoError(t, err)
+	assert.Equal(t, []string{"m"}, form.Value["model"])
+	require.Len(t, form.File["input_reference"], 1)
+	opened, err := form.File["input_reference"][0].Open()
+	require.NoError(t, err)
+	content, err := io.ReadAll(opened)
+	require.NoError(t, err)
+	assert.Equal(t, "image-bytes", string(content))
+}
+
+func TestTaskAdaptorInlinesJSONFilePlaceholders(t *testing.T) {
+	const fileBytes = "image-bytes"
+	encoded := base64.StdEncoding.EncodeToString([]byte(fileBytes))
+	source := `
+export const meta = {apiVersion:1,key:"json-inline",name:"JSON Inline",version:"1.0.0",author:{name:"Test"},models:["m"],fetchMode:"per_task"};
+export function buildSubmitRequest(ctx) {
+  return {url:ctx.baseUrl+"/submit",body:{
+    prompt:"p",
+    image:{__fileRef:ctx.files[0].ref,encoding:"base64"},
+    nested:{items:[{__fileRef:ctx.files[0].ref,encoding:"dataUrl",mimeType:"image/png"}]},
+    dataUrl:{__fileRef:ctx.files[0].ref,encoding:"dataUrl"},
+    refs:ctx.files.map(function(file){return file.ref;})
+  }};
+}
+export function parseSubmitResponse(){return {taskId:"1"}} export function buildQueryRequest(){return {url:"https://example.com"}} export function parseTaskResult(){return {status:"SUCCESS"}}
+`
+	plugin, err := pluginruntime.NewRegistry().Register(source, pluginruntime.Options{})
+	require.NoError(t, err)
+	adaptor := New(plugin)
+	info := &relaycommon.RelayInfo{ChannelMeta: &relaycommon.ChannelMeta{ChannelBaseUrl: "https://provider.example"}, TaskRelayInfo: &relaycommon.TaskRelayInfo{}}
+	adaptor.Init(info)
+	c := newMultipartFileContext(t, "input_reference", "ref.png", "image/jpeg", []byte(fileBytes))
+	c.Set("task_request", map[string]any{"prompt": "p"})
+	body, err := adaptor.BuildRequestBody(c, info)
+	require.NoError(t, err)
+	requestBytes, err := io.ReadAll(body)
+	require.NoError(t, err)
+	var decoded map[string]any
+	require.NoError(t, common.Unmarshal(requestBytes, &decoded))
+	assert.Equal(t, "p", decoded["prompt"])
+	assert.Equal(t, encoded, decoded["image"])
+	nested := decoded["nested"].(map[string]any)
+	items := nested["items"].([]any)
+	require.Len(t, items, 1)
+	assert.Equal(t, "data:image/png;base64,"+encoded, items[0])
+	assert.Equal(t, "data:image/jpeg;base64,"+encoded, decoded["dataUrl"])
+	assert.Equal(t, []any{"request_file:input_reference"}, decoded["refs"])
+
+	t.Run("repeated field files are addressed by index", func(t *testing.T) {
+		second := base64.StdEncoding.EncodeToString([]byte("second-bytes"))
+		source := `
+export const meta = {apiVersion:1,key:"json-inline-repeat",name:"JSON Inline Repeat",version:"1.0.0",author:{name:"Test"},models:["m"],fetchMode:"per_task"};
+export function buildSubmitRequest(ctx) {
+  return {url:ctx.baseUrl+"/submit",body:{
+    refs:ctx.files.map(function(file){return file.ref;}),
+    images:ctx.files.map(function(file){return {__fileRef:file.ref,encoding:"base64"};}),
+    missing:{__fileRef:"request_file:image[]#2",encoding:"base64"}
+  }};
+}
+export function parseSubmitResponse(){return {taskId:"1"}} export function buildQueryRequest(){return {url:"https://example.com"}} export function parseTaskResult(){return {status:"SUCCESS"}}
+`
+		plugin, err := pluginruntime.NewRegistry().Register(source, pluginruntime.Options{})
+		require.NoError(t, err)
+		adaptor := New(plugin)
+		info := &relaycommon.RelayInfo{ChannelMeta: &relaycommon.ChannelMeta{ChannelBaseUrl: "https://provider.example"}, TaskRelayInfo: &relaycommon.TaskRelayInfo{}}
+		adaptor.Init(info)
+		var input bytes.Buffer
+		writer := multipart.NewWriter(&input)
+		for _, content := range []string{fileBytes, "second-bytes"} {
+			file, createErr := writer.CreateFormFile("image[]", "ref.png")
+			require.NoError(t, createErr)
+			_, err = file.Write([]byte(content))
+			require.NoError(t, err)
+		}
+		require.NoError(t, writer.Close())
+		c, _ := gin.CreateTestContext(httptest.NewRecorder())
+		c.Request = httptest.NewRequest(http.MethodPost, "/v1/images/edits", bytes.NewReader(input.Bytes()))
+		c.Request.Header.Set("Content-Type", writer.FormDataContentType())
+		c.Set("task_request", map[string]any{"prompt": "p"})
+		_, err = adaptor.BuildRequestBody(c, info)
+		require.ErrorContains(t, err, `unknown file reference "request_file:image[]#2"`, "an index beyond the uploaded files is rejected")
+
+		source = strings.Replace(source, `,
+    missing:{__fileRef:"request_file:image[]#2",encoding:"base64"}`, "", 1)
+		plugin, err = pluginruntime.NewRegistry().Register(source, pluginruntime.Options{})
+		require.NoError(t, err)
+		adaptor = New(plugin)
+		adaptor.Init(info)
+		body, err := adaptor.BuildRequestBody(c, info)
+		require.NoError(t, err)
+		requestBytes, err := io.ReadAll(body)
+		require.NoError(t, err)
+		var decoded map[string]any
+		require.NoError(t, common.Unmarshal(requestBytes, &decoded))
+		assert.Equal(t, []any{"request_file:image[]", "request_file:image[]#1"}, decoded["refs"])
+		assert.Equal(t, []any{encoded, second}, decoded["images"])
+	})
+}
+
+func TestTaskAdaptorJSONFilePlaceholderErrors(t *testing.T) {
+	tests := []struct {
+		name        string
+		part        string
+		fileSize    int
+		globalMB    int
+		wantContain string
+	}{
+		{name: "unknown ref", part: `{__fileRef:"request_file:missing",encoding:"base64"}`, fileSize: 4, wantContain: `unknown file reference "request_file:missing"`},
+		{name: "extra key", part: `{__fileRef:"request_file:input_reference",encoding:"base64",extra:true}`, fileSize: 4, wantContain: "invalid file placeholder"},
+		{name: "missing encoding", part: `{__fileRef:"request_file:input_reference"}`, fileSize: 4, wantContain: "encoding"},
+		{name: "oversize maxBytes", part: `{__fileRef:"request_file:input_reference",encoding:"base64",maxBytes:3}`, fileSize: 4, wantContain: "3 byte limit"},
+		{name: "oversize global", part: `{__fileRef:"request_file:input_reference",encoding:"base64"}`, fileSize: 2 << 20, globalMB: 1, wantContain: "1048576 byte limit"},
+		{name: "multiple references cap", part: `{a:{__fileRef:"request_file:input_reference",encoding:"base64"},b:{__fileRef:"request_file:input_reference",encoding:"base64"}}`, fileSize: 700 << 10, globalMB: 1, wantContain: "1048576 byte limit"},
+	}
+	for _, testCase := range tests {
+		t.Run(testCase.name, func(t *testing.T) {
+			if testCase.globalMB > 0 {
+				previous := constant.MaxFileDownloadMB
+				constant.MaxFileDownloadMB = testCase.globalMB
+				t.Cleanup(func() { constant.MaxFileDownloadMB = previous })
+			}
+			source := strings.Replace(`
+export const meta = {apiVersion:1,key:"json-inline-err",name:"JSON Inline Err",version:"1.0.0",author:{name:"Test"},models:["m"],fetchMode:"per_task"};
+export function buildSubmitRequest() { return {url:"https://provider.example/submit",body:PLACEHOLDER}; }
+export function parseSubmitResponse(){return {taskId:"1"}} export function buildQueryRequest(){return {url:"https://example.com"}} export function parseTaskResult(){return {status:"SUCCESS"}}
+`, "PLACEHOLDER", testCase.part, 1)
+			plugin, err := pluginruntime.NewRegistry().Register(source, pluginruntime.Options{})
+			require.NoError(t, err)
+			adaptor := New(plugin)
+			info := &relaycommon.RelayInfo{ChannelMeta: &relaycommon.ChannelMeta{ChannelBaseUrl: "https://provider.example"}, TaskRelayInfo: &relaycommon.TaskRelayInfo{}}
+			adaptor.Init(info)
+			c := newMultipartFileContext(t, "input_reference", "ref.bin", "application/octet-stream", bytes.Repeat([]byte("x"), testCase.fileSize))
+			c.Set("task_request", map[string]any{"prompt": "p"})
+			_, err = adaptor.BuildRequestBody(c, info)
+			require.Error(t, err)
+			assert.Contains(t, err.Error(), testCase.wantContain)
+		})
+	}
+}
+
+func newMultipartFileContext(t *testing.T, field, filename, contentType string, content []byte) *gin.Context {
+	t.Helper()
+	var input bytes.Buffer
+	writer := multipart.NewWriter(&input)
+	part, err := writer.CreatePart(textproto.MIMEHeader{
+		"Content-Disposition": {`form-data; name="` + field + `"; filename="` + filename + `"`},
+		"Content-Type":        {contentType},
+	})
+	require.NoError(t, err)
+	_, err = part.Write(content)
+	require.NoError(t, err)
+	require.NoError(t, writer.Close())
+	c, _ := gin.CreateTestContext(httptest.NewRecorder())
+	c.Request = httptest.NewRequest(http.MethodPost, "/v1/videos", bytes.NewReader(input.Bytes()))
+	c.Request.Header.Set("Content-Type", writer.FormDataContentType())
+	return c
+}
+
+func TestTaskAdaptorDoesNotEmitInjectedMultipartDispositionHeaders(t *testing.T) {
+	tests := []struct {
+		name string
+		part string
+	}{
+		{name: "part name", part: `{name:"prompt\r\nX-Injected: yes",value:"hello"}`},
+		{name: "filename", part: `{name:"input_reference",fileRef:"request_file:input_reference",filename:"safe.png\r\nX-Injected: yes"}`},
+	}
+	for _, testCase := range tests {
+		t.Run(testCase.name, func(t *testing.T) {
+			source := strings.Replace(`
+export const meta = {apiVersion:1,key:"multipart-safe",name:"Multipart Safe",version:"1.0.0",author:{name:"Test"},models:["m"],fetchMode:"per_task"};
+export function buildSubmitRequest(ctx) { return {url:ctx.baseUrl+"/submit",bodyType:"multipart",parts:[PART]}; }
+export function parseSubmitResponse(){return {taskId:"1"}} export function buildQueryRequest(){return {}} export function parseTaskResult(){return {status:"SUCCESS"}}
+`, "PART", testCase.part, 1)
+			plugin, err := pluginruntime.NewRegistry().Register(source, pluginruntime.Options{})
+			require.NoError(t, err)
+			adaptor := New(plugin)
+			info := &relaycommon.RelayInfo{ChannelMeta: &relaycommon.ChannelMeta{ChannelBaseUrl: "https://provider.example"}, TaskRelayInfo: &relaycommon.TaskRelayInfo{}}
+			adaptor.Init(info)
+			var input bytes.Buffer
+			writer := multipart.NewWriter(&input)
+			file, err := writer.CreateFormFile("input_reference", "input.png")
+			require.NoError(t, err)
+			_, err = file.Write([]byte("image"))
+			require.NoError(t, err)
+			require.NoError(t, writer.Close())
+			c, _ := gin.CreateTestContext(httptest.NewRecorder())
+			c.Request = httptest.NewRequest(http.MethodPost, "/v1/videos", bytes.NewReader(input.Bytes()))
+			c.Request.Header.Set("Content-Type", writer.FormDataContentType())
+			c.Set("task_request", map[string]any{"model": "m"})
+
+			body, buildErr := adaptor.BuildRequestBody(c, info)
+			if buildErr != nil {
+				assert.Contains(t, buildErr.Error(), "multipart")
+				return
+			}
+			encoded, err := io.ReadAll(body)
+			require.NoError(t, err)
+			assert.NotContains(t, string(encoded), "\r\nX-Injected: yes")
+		})
+	}
+}
+
+func TestTaskAdaptorRejectsPostDistributionEndpointModelDrift(t *testing.T) {
+	source := `
+export const meta = {apiVersion:1,key:"endpoint-drift",name:"Endpoint Drift",version:"1.0.0",author:{name:"Test"},models:["claimed-model"],fetchMode:"per_task"};
+export function buildSubmitRequest(ctx) {
+  return {url:ctx.baseUrl+"/submit",method:"POST",model:"outside-model",rewriteModel:"allowed-upstream-rewrite"};
+}
+
+export function parseSubmitResponse(){return {taskId:"1"}}
+export function buildQueryRequest(){return {url:"https://example.com"}}
+export function parseTaskResult(){return {status:"SUCCESS"}}
+`
+	plugin, err := pluginruntime.NewRegistry().Register(source, pluginruntime.Options{})
+	require.NoError(t, err)
+	adaptor := New(plugin)
+	info := &relaycommon.RelayInfo{
+		ChannelMeta:     &relaycommon.ChannelMeta{ChannelBaseUrl: "https://provider.example"},
+		TaskRelayInfo:   &relaycommon.TaskRelayInfo{},
+		OriginModelName: "claimed-model",
+	}
+	adaptor.Init(info)
+	c, _ := gin.CreateTestContext(httptest.NewRecorder())
+	c.Request = httptest.NewRequest(http.MethodPost, "/v1/responses", nil)
+	c.Set("task_request", map[string]any{"model": "claimed-model"})
+	c.Set("resolved_task_model", "claimed-model")
+	c.Set(pluginruntime.ContextKeyPinnedEndpoint, pluginruntime.PinnedEndpoint{
+		Plugin: plugin,
+	})
+
+	taskErr := adaptor.ValidateRequestAndSetAction(c, info)
+
+	require.NotNil(t, taskErr)
+	assert.Equal(t, "claimed-model", info.OriginModelName)
+	assert.Contains(t, taskErr.Message, "does not match")
+}
+
+func TestTaskAdaptorReDecodesFinalCandidateAndRejectsModelDrift(t *testing.T) {
+	source := `
+export const meta = {apiVersion:1,key:"redecode",name:"Redecode",version:"1.0.0",author:{name:"Test"},models:["claimed-model"],fetchMode:"per_task",protocols:[{name:"openai_responses",supports:["sync","background"]}]};
+let calls = 0;
+export const protocols = {openai_responses:{decodeRequest:function(ctx){calls++;return {kind:"submit",model:calls === 1 ? ctx.model : "drifted-model",requestBody:ctx.body.value};},renderFinal:function(){return {};}}};
+export function buildSubmitRequest(ctx){return {url:ctx.baseUrl+"/submit"}} export function parseSubmitResponse(){return {taskId:"one"}} export function buildQueryRequest(){return {}} export function parseTaskResult(){return {status:"SUCCESS"}}
+`
+	plugin, err := pluginruntime.NewRegistry().Register(source, pluginruntime.Options{})
+	require.NoError(t, err)
+	protocolContext := pluginruntime.ProtocolRequestContext{
+		RouteRequestContext: pluginruntime.RouteRequestContext{Body: map[string]any{"kind": "json", "value": map[string]any{"model": "claimed-model"}}, RequestBody: map[string]any{"model": "claimed-model"}},
+		Protocol:            "openai_responses", Model: "claimed-model",
+	}
+	_, err = plugin.Engine.CallPath(context.Background(), "protocols", []string{"openai_responses", "decodeRequest"}, protocolContext.JSValue())
+	require.NoError(t, err)
+	c, _ := gin.CreateTestContext(httptest.NewRecorder())
+	c.Request = httptest.NewRequest(http.MethodPost, "/v1/responses", nil)
+	c.Set(pluginruntime.ContextKeyPinnedEndpoint, pluginruntime.PinnedEndpoint{Plugin: plugin, Protocol: "openai_responses", Model: "claimed-model"})
+	c.Set(pluginruntime.ContextKeyProtocolRequest, protocolContext)
+	info := &relaycommon.RelayInfo{ChannelMeta: &relaycommon.ChannelMeta{ChannelBaseUrl: "https://provider.example"}, TaskRelayInfo: &relaycommon.TaskRelayInfo{}, OriginModelName: "claimed-model"}
+	adaptor := New(plugin)
+	adaptor.Init(info)
+
+	taskErr := adaptor.ValidateRequestAndSetAction(c, info)
+
+	require.NotNil(t, taskErr)
+	assert.Equal(t, http.StatusBadRequest, taskErr.StatusCode)
+	assert.Contains(t, taskErr.Message, "pinned model")
+}
+
+func TestTaskAdaptorRejectsRendererFromFinalProtocolDecoder(t *testing.T) {
+	source := `
+export const meta = {apiVersion:1,key:"renderer-reject",name:"Renderer Reject",version:"1.0.0",author:{name:"Test"},models:["claimed-model"],fetchMode:"per_task",protocols:[{name:"openai_responses",supports:["sync","background"]}]};
+export const protocols = {openai_responses:{decodeRequest:function(ctx){return {kind:"submit",model:ctx.model,requestBody:ctx.body.value,renderer:"legacy"};},renderFinal:function(){return {};}}};
+export function buildSubmitRequest(ctx){return {url:ctx.baseUrl+"/submit"}} export function parseSubmitResponse(){return {taskId:"one"}} export function buildQueryRequest(){return {}} export function parseTaskResult(){return {status:"SUCCESS"}}
+`
+	plugin, err := pluginruntime.NewRegistry().Register(source, pluginruntime.Options{})
+	require.NoError(t, err)
+	protocolContext := pluginruntime.ProtocolRequestContext{
+		RouteRequestContext: pluginruntime.RouteRequestContext{Body: map[string]any{"kind": "json", "value": map[string]any{"model": "claimed-model"}}},
+		Protocol:            "openai_responses", Model: "claimed-model",
+	}
+	c, _ := gin.CreateTestContext(httptest.NewRecorder())
+	c.Request = httptest.NewRequest(http.MethodPost, "/v1/responses", nil)
+	c.Set(pluginruntime.ContextKeyPinnedEndpoint, pluginruntime.PinnedEndpoint{Plugin: plugin, Protocol: "openai_responses", Model: "claimed-model"})
+	c.Set(pluginruntime.ContextKeyProtocolRequest, protocolContext)
+	info := &relaycommon.RelayInfo{ChannelMeta: &relaycommon.ChannelMeta{ChannelBaseUrl: "https://provider.example"}, TaskRelayInfo: &relaycommon.TaskRelayInfo{}, OriginModelName: "claimed-model"}
+	adaptor := New(plugin)
+	adaptor.Init(info)
+
+	taskErr := adaptor.ValidateRequestAndSetAction(c, info)
+
+	require.NotNil(t, taskErr)
+	assert.Equal(t, http.StatusBadRequest, taskErr.StatusCode)
+	assert.Contains(t, taskErr.Message, "must not return renderer")
+}
+
+const orderedProtocolPlugin = `
+export const meta = {apiVersion:1,key:"ordered",name:"Ordered",version:"1.0.0",author:{name:"Test"},models:["m"],fetchMode:"per_task",requiredCapabilities:["json-order@1"],protocols:[{name:"openai_responses",supports:["sync"]}]};
+export const protocols = {openai_responses:{decodeRequest:function(ctx){const b = ctx.body.value; return {kind:"submit",model:ctx.model,requestBody:{model:b.model,state:b.state,questions:b.questions}};},renderFinal:function(){return {};}}};
+export function buildSubmitRequest(ctx){const b = ctx.requestBody; return {url:ctx.baseUrl+"/submit",body:{model:b.model,state:b.state,questions:b.questions}}}
+export function parseSubmitResponse(){return {taskId:"one"}} export function buildQueryRequest(){return {}} export function parseTaskResult(){return {status:"SUCCESS"}}
+`
+
+// A plugin declaring json-order@1 forwards the members in the order the client
+// sent them, through the final decode, the request body hooks receive and the
+// upstream body, while billing bounds still read the decoded value; other
+// plugins keep the host codec's sorted encoding.
+func TestTaskAdaptorJSONOrderCapability(t *testing.T) {
+	client := `{"model":"m","state":{"zeta":"1","alpha":"2","mid":"&<>"},"questions":{"q2":{"type":"noul"},"q1":{"type":"noul"}}}`
+	undeclared := strings.Replace(orderedProtocolPlugin, `requiredCapabilities:["json-order@1"],`, "", 1)
+	cases := []struct {
+		name   string
+		source string
+		client string
+		want   string
+		status int
+	}{
+		{name: "declared keeps the client's order", source: orderedProtocolPlugin, client: client,
+			want: `{"model":"m","state":{"zeta":"1","alpha":"2","mid":"&<>"},"questions":{"q2":{"type":"noul"},"q1":{"type":"noul"}}}`},
+		{name: "undeclared stays sorted", source: undeclared, client: client,
+			want: `{"model":"m","questions":{"q1":{"type":"noul"},"q2":{"type":"noul"}},"state":{"alpha":"2","mid":"\u0026\u003c\u003e","zeta":"1"}}`},
+		{name: "declared still bounds billing quantities", source: orderedProtocolPlugin,
+			client: `{"model":"m","state":{"duration":3601},"questions":{}}`, status: http.StatusBadRequest},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			plugin, err := pluginruntime.NewRegistry().Register(tc.source, pluginruntime.Options{})
+			require.NoError(t, err)
+			var value any
+			require.NoError(t, common.Unmarshal([]byte(tc.client), &value))
+			protocolContext := pluginruntime.ProtocolRequestContext{
+				RouteRequestContext: pluginruntime.RouteRequestContext{Body: map[string]any{"kind": "json", "value": value}, BodyText: json.RawMessage(tc.client)},
+				Protocol:            "openai_responses", Model: "m",
+			}
+			c, _ := gin.CreateTestContext(httptest.NewRecorder())
+			c.Request = httptest.NewRequest(http.MethodPost, "/v1/responses", nil)
+			c.Set(pluginruntime.ContextKeyPinnedEndpoint, pluginruntime.PinnedEndpoint{Plugin: plugin, Protocol: "openai_responses", Model: "m"})
+			c.Set(pluginruntime.ContextKeyProtocolRequest, protocolContext)
+			info := &relaycommon.RelayInfo{ChannelMeta: &relaycommon.ChannelMeta{ChannelBaseUrl: "https://provider.example"}, TaskRelayInfo: &relaycommon.TaskRelayInfo{}, OriginModelName: "m"}
+			adaptor := New(plugin)
+			adaptor.Init(info)
+
+			taskErr := adaptor.ValidateRequestAndSetAction(c, info)
+			if tc.status != 0 {
+				require.NotNil(t, taskErr)
+				assert.Equal(t, tc.status, taskErr.StatusCode)
+				assert.Equal(t, "plugin_usage_invalid", taskErr.Code)
+				return
+			}
+			require.Nil(t, taskErr)
+			body, err := adaptor.BuildRequestBody(c, info)
+			require.NoError(t, err)
+			raw, err := io.ReadAll(body)
+			require.NoError(t, err)
+			assert.Equal(t, tc.want, string(raw))
+		})
+	}
+}
+
+func TestTaskAdaptorBuildContentRequestHookAndMissingFallback(t *testing.T) {
+	source := strings.Replace(mockPlugin, `export function listArtifacts() { return []; }
+export function buildContentRequest() { throw new Error("artifact_not_found"); }`, `export function listArtifacts(task) { return [{key: "video", type: "video", mimeType: "video/mp4"}]; }
+export function buildContentRequest(ctx) {
+  if (ctx.data.id !== "raw-upstream" || ctx.upstreamTaskId !== "upstream-task" || ctx.producerVersion !== "0.9.0") throw new Error("bad task context");
+  return {url: ctx.baseUrl + "/content/" + ctx.artifactKey, method: ctx.clientRequest.method, headers: {"X-Content": "plugin"}};
+}`, 1)
+	plugin, err := pluginruntime.NewRegistry().Register(source, pluginruntime.Options{})
+	require.NoError(t, err)
+	adaptor := New(plugin)
+	adaptor.Init(&relaycommon.RelayInfo{ChannelMeta: &relaycommon.ChannelMeta{ChannelBaseUrl: "https://provider.example", ApiKey: "key"}})
+	taskData, err := common.Marshal(map[string]any{"id": "raw-upstream"})
+	require.NoError(t, err)
+	task := &model.Task{
+		TaskID: "task-public", Status: model.TaskStatusSuccess, Data: taskData,
+		PrivateData: model.TaskPrivateData{
+			UpstreamTaskID: "upstream-task",
+			Execution: &model.TaskExecutionSnapshot{TaskPlugin: &model.TaskPluginSnapshot{
+				Version: "0.9.0",
+			}},
+		},
+	}
+	artifacts, err := adaptor.ListArtifacts(task)
+	require.NoError(t, err)
+	require.Equal(t, []channel.TaskArtifact{{Key: "video", Type: "video", MimeType: "video/mp4"}}, artifacts)
+	descriptor, err := adaptor.BuildContentRequest(t.Context(), task, "video", channel.TaskArtifactClientRequest{Method: http.MethodHead})
+	require.NoError(t, err)
+	require.NotNil(t, descriptor)
+	assert.Equal(t, "https://provider.example/content/video", descriptor.URL)
+	assert.Equal(t, http.MethodHead, descriptor.Method)
+	assert.Equal(t, "plugin", descriptor.Headers["X-Content"])
+
+	withoutHook, err := pluginruntime.NewRegistry().Register(`
+export const meta = {apiVersion:1,key:"no-artifacts",name:"No Artifacts",version:"1.0.0",author:{name:"Test"},models:["m"],fetchMode:"per_task"};
+export function buildSubmitRequest(){return {url:"https://provider.example"};}
+export function parseSubmitResponse(){return {taskId:"1"};}
+export function buildQueryRequest(){return {url:"https://provider.example"};}
+export function parseTaskResult(){return {status:"SUCCESS"};}
+`, pluginruntime.Options{})
+	require.NoError(t, err)
+	fallback := New(withoutHook)
+	fallback.Init(&relaycommon.RelayInfo{ChannelMeta: &relaycommon.ChannelMeta{ChannelBaseUrl: "https://provider.example"}})
+	artifacts, err = fallback.ListArtifacts(&model.Task{})
+	require.NoError(t, err)
+	assert.Nil(t, artifacts)
+	descriptor, err = fallback.BuildContentRequest(t.Context(), &model.Task{}, "video", channel.TaskArtifactClientRequest{Method: http.MethodGet})
+	require.NoError(t, err)
+	assert.Nil(t, descriptor)
+}
+
+func TestTaskAdaptorRejectsInvalidArtifactProjection(t *testing.T) {
+	testCases := []struct {
+		name       string
+		projection string
+	}{
+		{name: "duplicate key", projection: `[{key:"video",type:"video"},{key:"video",type:"video"}]`},
+		{name: "array index identity", projection: `[{key:"video",type:"video",index:0}]`},
+		{name: "upstream url", projection: `[{key:"video",type:"video",url:"https://cdn.example/video.mp4"}]`},
+		{name: "invalid key", projection: `[{key:"video/0",type:"video"}]`},
+		{name: "unsupported type", projection: `[{key:"video",type:"text"}]`},
+	}
+	for _, testCase := range testCases {
+		t.Run(testCase.name, func(t *testing.T) {
+			source := strings.Replace(mockPlugin, `export function listArtifacts() { return []; }
+export function buildContentRequest() { throw new Error("artifact_not_found"); }`, `export function listArtifacts() { return `+testCase.projection+`; }
+export function buildContentRequest(ctx) { return {url:ctx.baseUrl+"/content",method:"GET"}; }
+`, 1)
+			plugin, err := pluginruntime.NewRegistry().Register(source, pluginruntime.Options{})
+			require.NoError(t, err)
+			adaptor := New(plugin)
+			_, err = adaptor.ListArtifacts(&model.Task{TaskID: "task", Status: model.TaskStatusSuccess, Data: []byte(`{}`)})
+			require.Error(t, err)
+		})
+	}
+}
+
+func TestTaskAdaptorAllowsExplicitCredentiallessCDNRequest(t *testing.T) {
+	source := strings.Replace(mockPlugin, `export function listArtifacts() { return []; }
+export function buildContentRequest() { throw new Error("artifact_not_found"); }`, `export function listArtifacts() { return [{key:"video",type:"video"}]; }
+export function buildContentRequest(ctx) { return {url:"https://cdn.example/video.mp4",method:ctx.clientRequest.method,credentialless:true}; }
+`, 1)
+	plugin, err := pluginruntime.NewRegistry().Register(source, pluginruntime.Options{})
+	require.NoError(t, err)
+	adaptor := New(plugin)
+	adaptor.Init(&relaycommon.RelayInfo{ChannelMeta: &relaycommon.ChannelMeta{ChannelBaseUrl: "https://provider.example"}})
+	descriptor, err := adaptor.BuildContentRequest(
+		t.Context(),
+		&model.Task{TaskID: "task", Data: []byte(`{}`)},
+		"video",
+		channel.TaskArtifactClientRequest{Method: http.MethodGet},
+	)
+	require.NoError(t, err)
+	require.NotNil(t, descriptor)
+	assert.True(t, descriptor.Credentialless)
+	assert.Equal(t, "https://cdn.example/video.mp4", descriptor.URL)
+}
+
+func TestTaskAdaptorHookFetchReachesRequestHostsOnly(t *testing.T) {
+	service.InitHttpClient()
+	extra := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		_, _ = w.Write([]byte(`{"from":"extra"}`))
+	}))
+	defer extra.Close()
+	base := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/info":
+			assert.Equal(t, "Bearer key", r.Header.Get("Authorization"))
+			_, _ = w.Write([]byte(`{"from":"base"}`))
+		case "/moved":
+			http.Redirect(w, r, extra.URL+"/elsewhere", http.StatusFound)
+		default:
+			t.Errorf("unexpected request %s", r.URL.Path)
+		}
+	}))
+	defer base.Close()
+	source := strings.Replace(mockPlugin, `fetchMode: "per_task",`, `fetchMode: "per_task", allowedHosts: ["`+strings.TrimPrefix(extra.URL, "http://")+`"],`, 1)
+	source = strings.Replace(source, `export function listArtifacts() { return []; }
+export function buildContentRequest() { throw new Error("artifact_not_found"); }`, `export function listArtifacts() { return [{key: "video", type: "video"}]; }
+export function buildContentRequest(ctx) {
+  const base = utils.fetch({url: ctx.baseUrl + "/info", headers: {Authorization: "Bearer " + ctx.apiKey}});
+  const extra = utils.fetch({url: "http://" + meta.allowedHosts[0] + "/info"});
+  const moved = utils.fetch({url: ctx.baseUrl + "/moved"});
+  let denied = "";
+  try { utils.fetch({url: "https://other.example/info"}); } catch (e) { denied = e.message; }
+  return {url: ctx.baseUrl + "/content", method: "GET", headers: {
+    "X-Base": base.body.from, "X-Extra": extra.body.from, "X-Moved": moved.status + " " + moved.headers.Location, "X-Denied": denied,
+  }};
+}`, 1)
+	source = strings.Replace(source, `render: function(ctx, task) { return {id: task.task_id, status: "completed"}; }`,
+		`render: function(ctx, task) { return utils.fetch({url: "https://provider.example/info"}).body; }`, 1)
+	plugin, err := pluginruntime.NewRegistry().Register(source, pluginruntime.Options{})
+	require.NoError(t, err)
+	adaptor := New(plugin)
+	adaptor.Init(&relaycommon.RelayInfo{ChannelMeta: &relaycommon.ChannelMeta{ChannelBaseUrl: base.URL, ApiKey: "key"}})
+
+	descriptor, err := adaptor.BuildContentRequest(t.Context(), &model.Task{TaskID: "task", Data: []byte(`{}`)}, "video", channel.TaskArtifactClientRequest{Method: http.MethodGet})
+	require.NoError(t, err)
+	require.NotNil(t, descriptor)
+	assert.Equal(t, map[string]string{
+		"X-Base":   "base",
+		"X-Extra":  "extra",
+		"X-Moved":  "302 " + extra.URL + "/elsewhere",
+		"X-Denied": `utils.fetch to other.example failed: plugin request host "other.example" is not allowed`,
+	}, descriptor.Headers)
+
+	// Renderers run on every client read and may not fetch.
+	_, err = adaptor.ConvertToOpenAIVideo(&model.Task{TaskID: "task_public", Status: model.TaskStatusSuccess})
+	assert.ErrorContains(t, err, "utils.fetch is not available in protocols.openai_video.render")
+}
+
+func TestTaskAdaptorMapsJSContract(t *testing.T) {
+	gin.SetMode(gin.TestMode)
+	service.InitHttpClient()
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/submit":
+			assert.Equal(t, "submit", r.Header.Get("X-Plugin"))
+			body, err := io.ReadAll(r.Body)
+			require.NoError(t, err)
+			assert.JSONEq(t, `{"prompt":"hello"}`, string(body))
+			_, _ = w.Write([]byte(`{"id":"upstream-1"}`))
+		case "/tasks/upstream-1":
+			assert.Equal(t, "query", r.Header.Get("X-Plugin"))
+			_, _ = w.Write([]byte(`{"id":"upstream-1","url":"https://cdn.example/video.mp4"}`))
+		default:
+			http.NotFound(w, r)
+		}
+	}))
+	defer server.Close()
+
+	registry := pluginruntime.NewRegistry()
+	plugin, err := registry.Register(mockPlugin, pluginruntime.Options{Key: "mock-task", Version: "1.0.0"})
+	require.NoError(t, err)
+	adaptor := New(plugin)
+	info := &relaycommon.RelayInfo{ChannelMeta: &relaycommon.ChannelMeta{ChannelBaseUrl: server.URL, ApiKey: "secret"}, OriginModelName: "client-model", TaskRelayInfo: &relaycommon.TaskRelayInfo{PublicTaskID: "task_public"}}
+	adaptor.Init(info)
+
+	recorder := httptest.NewRecorder()
+	c, _ := gin.CreateTestContext(recorder)
+	c.Request = httptest.NewRequest(http.MethodPost, "/v1/videos", nil)
+	c.Set("task_request", relaycommon.TaskSubmitReq{Prompt: "hello"})
+	require.Nil(t, adaptor.ValidateRequestAndSetAction(c, info))
+	assert.Equal(t, "text_to_video", info.Action)
+	assert.Equal(t, "mock-v1", info.OriginModelName)
+	assert.Equal(t, "mock-upstream", info.UpstreamModelName)
+	assert.Equal(t, []string{"mock-v1"}, adaptor.GetModelList())
+	assert.Equal(t, "Mock Task", adaptor.GetChannelName())
+	assert.Equal(t, map[string]float64{"seconds": 5}, adaptor.EstimateBilling(c, info))
+
+	requestBody, err := adaptor.BuildRequestBody(c, info)
+	require.NoError(t, err)
+	url, err := adaptor.BuildRequestURL(info)
+	require.NoError(t, err)
+	assert.Equal(t, server.URL+"/submit", url)
+	req := httptest.NewRequest(http.MethodPost, url, nil)
+	require.NoError(t, adaptor.BuildRequestHeader(c, req, info))
+	assert.Equal(t, "submit", req.Header.Get("X-Plugin"))
+
+	resp, err := adaptor.DoRequest(c, info, requestBody)
+	require.NoError(t, err)
+	parsed, taskErr := adaptor.ParseResponse(c, resp, info)
+	require.Nil(t, taskErr)
+	require.NotNil(t, parsed)
+	assert.Equal(t, "upstream-1", parsed.UpstreamTaskID)
+	assert.JSONEq(t, `{"accepted":true,"status":200}`, string(parsed.TaskData))
+	assert.Nil(t, parsed.ClientResponse)
+	assert.Empty(t, recorder.Body.String(), "response parsing must not write before the durable task barrier")
+	assert.Equal(t, map[string]float64{"seconds": 7}, adaptor.AdjustBillingOnSubmit(info, []byte(`{"seconds":7}`)))
+
+	queryResp, err := adaptor.FetchTask(server.URL, "secret", &model.Task{
+		Action:      info.Action,
+		PrivateData: model.TaskPrivateData{UpstreamTaskID: parsed.UpstreamTaskID},
+	}, "")
+	require.NoError(t, err)
+	queryBody, err := io.ReadAll(queryResp.Body)
+	require.NoError(t, err)
+	require.NoError(t, queryResp.Body.Close())
+	result, err := adaptor.ParseTaskResult(&model.Task{}, queryResp, queryBody)
+	require.NoError(t, err)
+	assert.Equal(t, "SUCCESS", result.Status)
+	assert.Equal(t, "https://cdn.example/video.mp4", result.Url)
+	assert.Zero(t, adaptor.AdjustBillingOnComplete(&model.Task{}, result))
+	assert.Equal(t, 23, result.TotalTokens)
+
+	rendered, err := adaptor.ConvertToOpenAIVideo(&model.Task{TaskID: "task_public", Status: model.TaskStatusSuccess})
+	require.NoError(t, err)
+	assert.JSONEq(t, `{
+		"id":"task_public",
+		"object":"video",
+		"model":"",
+		"status":"completed",
+		"progress":0,
+		"created_at":0
+	}`, string(rendered))
+	_, err = plugin.Engine.Export(context.Background(), "meta")
+	require.NoError(t, err)
+}
+
+func TestTaskAdaptorPreservesSoraVideoResponseFields(t *testing.T) {
+	source, err := plugins.Source("sora")
+	require.NoError(t, err)
+	plugin, err := pluginruntime.NewRegistry().Register(source, pluginruntime.Options{})
+	require.NoError(t, err)
+	adaptor := New(plugin)
+
+	for _, tc := range []struct {
+		status model.TaskStatus
+		want   string
+	}{
+		{model.TaskStatusInProgress, "in_progress"},
+		{model.TaskStatusSuccess, "completed"},
+		{model.TaskStatusFailure, "failed"},
+	} {
+		t.Run(string(tc.status), func(t *testing.T) {
+			task := &model.Task{
+				TaskID:      "task_public",
+				Status:      tc.status,
+				Progress:    "42%",
+				CreatedAt:   100,
+				FinishTime:  200,
+				Properties:  model.Properties{OriginModelName: "origin-model"},
+				PrivateData: model.TaskPrivateData{UpstreamTaskID: "upstream-task-id"},
+				Data: []byte(`{
+					"id":"upstream-task-id","task_id":"upstream-task-id",
+					"object":"provider-video","model":"provider-model",
+					"status":"completed","progress":100,"created_at":10,"completed_at":20,
+					"url":"https://cdn.example/video.mp4",
+					"metadata":{"url":"https://cdn.example/video.mp4","URL":"https://cdn.example/uppercase.mp4"},
+					"provider_payload":{"task_id":"upstream-task-id","items":[{"enabled":false,"count":0,"value":null}]},
+					"seconds":8,"resolution":"720p","aspect_ratio":"16:9",
+					"reference_images":["https://cdn.example/reference.png"],
+					"error":{"code":"provider_error","message":"provider rejected request","detail":{"retryable":false}}
+				}`),
+			}
+			rendered, err := adaptor.ConvertToOpenAIVideo(task)
+			require.NoError(t, err)
+
+			var fields map[string]any
+			require.NoError(t, common.Unmarshal(rendered, &fields))
+			assert.Equal(t, "task_public", fields["id"])
+			assert.NotContains(t, fields, "task_id")
+			assert.Equal(t, "video", fields["object"])
+			assert.Equal(t, "origin-model", fields["model"])
+			assert.Equal(t, tc.want, fields["status"])
+			assert.Equal(t, float64(42), fields["progress"])
+			assert.Equal(t, float64(100), fields["created_at"])
+			if tc.status == model.TaskStatusSuccess {
+				assert.Equal(t, float64(200), fields["completed_at"])
+			} else {
+				assert.NotContains(t, fields, "completed_at")
+			}
+			assert.Equal(t, "https://cdn.example/video.mp4", fields["url"])
+			assert.Equal(t, map[string]any{
+				"url": "https://cdn.example/video.mp4",
+				"URL": "https://cdn.example/uppercase.mp4",
+			}, fields["metadata"])
+			assert.Equal(t, map[string]any{
+				"task_id": "task_public",
+				"items":   []any{map[string]any{"enabled": false, "count": float64(0), "value": nil}},
+			}, fields["provider_payload"])
+			assert.Equal(t, float64(8), fields["seconds"])
+			assert.Equal(t, "720p", fields["resolution"])
+			assert.Equal(t, "16:9", fields["aspect_ratio"])
+			assert.Equal(t, []any{"https://cdn.example/reference.png"}, fields["reference_images"])
+			assert.Equal(t, map[string]any{
+				"code": "provider_error", "message": "provider rejected request",
+				"detail": map[string]any{"retryable": false},
+			}, fields["error"])
+		})
+	}
+}
+
+func TestTaskAdaptorRejectsNonObjectOpenAIVideoRendererOutput(t *testing.T) {
+	for value, message := range map[string]string{
+		"null":           "plugin returned an invalid OpenAI video object",
+		"undefined":      "plugin returned an invalid OpenAI video object",
+		"[]":             "plugin returned an invalid OpenAI video object",
+		`"video"`:        "plugin returned an invalid OpenAI video object",
+		"42":             "plugin returned an invalid OpenAI video object",
+		"false":          "plugin returned an invalid OpenAI video object",
+		"{seconds: NaN}": "json: unsupported value: NaN",
+		"[Infinity]":     "json: unsupported value: +Inf",
+	} {
+		t.Run(value, func(t *testing.T) {
+			source := strings.Replace(mockPlugin, `return {id: task.task_id, status: "completed"};`, "return "+value+";", 1)
+			plugin, err := pluginruntime.NewRegistry().Register(source, pluginruntime.Options{})
+			require.NoError(t, err)
+			_, err = New(plugin).ConvertToOpenAIVideo(&model.Task{TaskID: "task_public"})
+			require.EqualError(t, err, message)
+		})
+	}
+}
+
+func TestTaskAdaptorPreservesOpenAIVideoFailureSlotsAndOwnsLifecycle(t *testing.T) {
+	source := strings.Replace(mockPlugin, `render: function(ctx, task) { return {id: task.task_id, status: "completed"}; }`, `render: function() { return {id:"provider", object:"provider", model:"provider-model", status:"completed", progress:100, created_at:99, completed_at:20, error:{code:"provider_error",message:"provider rejected request"}}; }`, 1)
+	plugin, err := pluginruntime.NewRegistry().Register(source, pluginruntime.Options{})
+	require.NoError(t, err)
+	adaptor := New(plugin)
+	task := &model.Task{
+		TaskID:     "task_public",
+		Status:     model.TaskStatusFailure,
+		FailReason: "provider secret",
+		CreatedAt:  10,
+		UpdatedAt:  20,
+		Properties: model.Properties{OriginModelName: "origin-model"},
+	}
+
+	rendered, err := adaptor.ConvertToOpenAIVideo(task)
+
+	require.NoError(t, err)
+	assert.JSONEq(t, `{"id":"task_public","object":"video","model":"origin-model","status":"failed","progress":0,"created_at":10,"error":{"message":"provider rejected request","code":"provider_error"}}`, string(rendered))
+}
+
+func TestTaskAdaptorBoundsNativeUsageBeforeQuotaCalculation(t *testing.T) {
+	source := `
+export const meta = {
+  apiVersion: 1, key: "bounded-usage", name: "Bounded Usage", version: "1.0.0",
+  author: {name: "Test"},
+  models: ["model"], fetchMode: "per_task",
+  usageSchema: {
+    duration: {type: "number", unit: "second"},
+    count: {type: "number", unit: "count"},
+    tokens: {type: "number", unit: "token"},
+    mode: {enum: ["std", "pro"]},
+  },
+  usageExamples: [{label: "std · 1s", facts: {duration: 1, count: 1, tokens: 1, mode: "std"}}],
+};
+export function buildSubmitRequest(ctx) {
+  return {url: ctx.baseUrl + "/submit", method: "POST", body: {}};
+}
+export function parseSubmitResponse() { return {taskId: "1"}; }
+export function buildQueryRequest() { return {url: "https://example.com"}; }
+export function parseTaskResult() { return {status: "SUCCESS"}; }
+export function extractUsage(ctx) {
+  const entries = (ctx.requestBody || {}).hookUsageEntries || [];
+  const facts = {};
+  entries.forEach(function(entry) { facts[entry.name] = entry.value; });
+  return facts;
+}
+export function extractUsageOnSubmit(ctx, data) { return (data || {}).usage || {}; }
+export function extractUsageOnComplete(task, result, body) { return (body || {}).completionUsage || {}; }
+`
+	plugin, err := pluginruntime.NewRegistry().Register(source, pluginruntime.Options{})
+	require.NoError(t, err)
+
+	newRequest := func(t *testing.T, requestBody map[string]any) (*TaskAdaptor, *gin.Context, *relaycommon.RelayInfo) {
+		t.Helper()
+		adaptor := New(plugin)
+		info := &relaycommon.RelayInfo{
+			ChannelMeta:   &relaycommon.ChannelMeta{ChannelBaseUrl: "https://provider.example"},
+			TaskRelayInfo: &relaycommon.TaskRelayInfo{},
+		}
+		adaptor.Init(info)
+		context, _ := gin.CreateTestContext(httptest.NewRecorder())
+		context.Request = httptest.NewRequest(http.MethodPost, "/native/submit", nil)
+		context.Set("task_request", requestBody)
+		return adaptor, context, info
+	}
+
+	requestTests := []struct {
+		name string
+		body map[string]any
+	}{
+		{
+			name: "duration in resolved metadata",
+			body: map[string]any{"metadata": map[string]any{"duration": relaycommon.MaxTaskDurationSeconds + 1}},
+		},
+		{
+			name: "count in resolved metadata",
+			body: map[string]any{"metadata": map[string]any{"count": dto.MaxImageN + 1}},
+		},
+		{
+			name: "declared enum in resolved metadata",
+			body: map[string]any{"metadata": map[string]any{"mode": "turbo"}},
+		},
+		{
+			name: "implicit duration key without declaration",
+			body: map[string]any{"durationSeconds": relaycommon.MaxTaskDurationSeconds + 1},
+		},
+		{
+			name: "implicit count key without declaration",
+			body: map[string]any{"image_count": dto.MaxImageN + 1},
+		},
+		{
+			name: "negative resolved duration",
+			body: map[string]any{"duration": -1},
+		},
+		{
+			name: "non-finite resolved duration",
+			body: map[string]any{"duration": math.Inf(1)},
+		},
+		{
+			name: "metadata cannot hide behind valid top-level duration",
+			body: map[string]any{
+				"duration": relaycommon.MaxTaskDurationSeconds,
+				"metadata": map[string]any{"duration": relaycommon.MaxTaskDurationSeconds + 1},
+			},
+		},
+		{
+			name: "nested passthrough duration",
+			body: map[string]any{
+				"metadata": map[string]any{
+					"parameters": map[string]any{"duration": relaycommon.MaxTaskDurationSeconds + 1},
+				},
+			},
+		},
+	}
+	for _, testCase := range requestTests {
+		t.Run(testCase.name, func(t *testing.T) {
+			adaptor, context, info := newRequest(t, testCase.body)
+			taskErr := adaptor.ValidateRequestAndSetAction(context, info)
+			require.NotNil(t, taskErr)
+			assert.Equal(t, "plugin_usage_invalid", taskErr.Code)
+		})
+	}
+
+	hookTests := []struct {
+		name  string
+		usage map[string]any
+	}{
+		{
+			name:  "duration returned only by extractUsage",
+			usage: map[string]any{"duration": float64(relaycommon.MaxTaskDurationSeconds + 1)},
+		},
+		{
+			name:  "count returned only by extractUsage",
+			usage: map[string]any{"count": float64(dto.MaxImageN + 1)},
+		},
+		{
+			name:  "enum returned only by extractUsage",
+			usage: map[string]any{"mode": "turbo"},
+		},
+		{
+			name:  "undeclared numeric ratio uses conservative host ceiling",
+			usage: map[string]any{"custom_ratio": float64(relaycommon.MaxTaskDurationSeconds + 1)},
+		},
+		{
+			name:  "negative hook ratio",
+			usage: map[string]any{"custom_ratio": -1.0},
+		},
+		{
+			name:  "non-finite hook ratio",
+			usage: map[string]any{"custom_ratio": math.NaN()},
+		},
+	}
+	for _, testCase := range hookTests {
+		t.Run(testCase.name, func(t *testing.T) {
+			entries := make([]any, 0, len(testCase.usage))
+			for key, value := range testCase.usage {
+				entries = append(entries, map[string]any{"name": key, "value": value})
+			}
+			adaptor, context, info := newRequest(t, map[string]any{"hookUsageEntries": entries})
+			require.Nil(t, adaptor.ValidateRequestAndSetAction(context, info))
+			ratios, err := adaptor.EstimateBillingValidated(context, info)
+			require.Error(t, err)
+			assert.Nil(t, ratios)
+		})
+	}
+
+	t.Run("numeric strings remain valid in vendor request fields", func(t *testing.T) {
+		adaptor, context, info := newRequest(t, map[string]any{
+			"metadata": map[string]any{
+				"duration": "5",
+				"count":    "2",
+				"mode":     "std",
+			},
+		})
+		assert.Nil(t, adaptor.ValidateRequestAndSetAction(context, info))
+	})
+
+	t.Run("numeric strings from usage hooks are rejected", func(t *testing.T) {
+		adaptor, context, info := newRequest(t, map[string]any{
+			"hookUsageEntries": []any{map[string]any{"name": "duration", "value": "5"}},
+		})
+		require.Nil(t, adaptor.ValidateRequestAndSetAction(context, info))
+		ratios, err := adaptor.EstimateBillingValidated(context, info)
+		require.Error(t, err)
+		assert.Nil(t, ratios)
+	})
+
+	t.Run("duration -1 passes only for plugins that declare duration-auto@1", func(t *testing.T) {
+		declaring, err := pluginruntime.NewRegistry().Register(strings.Replace(source, `fetchMode: "per_task",`, `fetchMode: "per_task", requiredCapabilities: ["duration-auto@1"],`, 1), pluginruntime.Options{})
+		require.NoError(t, err)
+		for _, tc := range []struct {
+			name      string
+			declaring bool
+			body      map[string]any
+			accepted  bool
+		}{
+			{"undeclared plugins keep rejecting it", false, map[string]any{"metadata": map[string]any{"duration": -1}}, false},
+			{"vendor parameters and declared usage fields", true, map[string]any{
+				"duration": -1,
+				"metadata": map[string]any{"seconds": "-1", "parameters": map[string]any{"durationSeconds": -1}},
+			}, true},
+			{"other negative durations", true, map[string]any{"metadata": map[string]any{"duration": -2}}, false},
+			{"durations above the host limit", true, map[string]any{"metadata": map[string]any{"duration": relaycommon.MaxTaskDurationSeconds + 1}}, false},
+			{"negative counts", true, map[string]any{"metadata": map[string]any{"count": -1}}, false},
+		} {
+			t.Run(tc.name, func(t *testing.T) {
+				adaptor, context, info := newRequest(t, tc.body)
+				if tc.declaring {
+					adaptor = New(declaring)
+					adaptor.Init(info)
+				}
+				taskErr := adaptor.ValidateRequestAndSetAction(context, info)
+				if tc.accepted {
+					assert.Nil(t, taskErr)
+					return
+				}
+				require.NotNil(t, taskErr)
+				assert.Equal(t, "plugin_usage_invalid", taskErr.Code)
+			})
+		}
+
+		adaptor, context, info := newRequest(t, map[string]any{
+			"metadata":         map[string]any{"duration": -1},
+			"hookUsageEntries": []any{map[string]any{"name": "duration", "value": -1}},
+		})
+		adaptor = New(declaring)
+		adaptor.Init(info)
+		require.Nil(t, adaptor.ValidateRequestAndSetAction(context, info))
+		_, err = adaptor.ExtractUsageFactsValidated(context, info)
+		assert.Error(t, err, "usage facts stay non-negative")
+		_, err = adaptor.EstimateBillingValidated(context, info)
+		assert.Error(t, err, "billing ratios stay non-negative")
+	})
+
+	t.Run("declared token facts use int32 saturation instead of duration cap", func(t *testing.T) {
+		adaptor, context, info := newRequest(t, map[string]any{
+			"hookUsageEntries": []any{
+				map[string]any{"name": "tokens", "value": float64(500000)},
+			},
+		})
+		require.Nil(t, adaptor.ValidateRequestAndSetAction(context, info))
+		facts, err := adaptor.ExtractUsageFactsValidated(context, info)
+		require.NoError(t, err)
+		assert.EqualValues(t, 500000, facts["tokens"])
+
+		ratios, err := adaptor.EstimateBillingValidated(context, info)
+		require.NoError(t, err)
+		assert.Equal(t, 500000.0, ratios["tokens"])
+	})
+
+	t.Run("declared token facts saturate at the int32 quota bound", func(t *testing.T) {
+		adaptor, context, info := newRequest(t, map[string]any{
+			"hookUsageEntries": []any{
+				map[string]any{"name": "tokens", "value": float64(common.MaxQuota) + 1},
+			},
+		})
+		require.Nil(t, adaptor.ValidateRequestAndSetAction(context, info))
+		facts, err := adaptor.ExtractUsageFactsValidated(context, info)
+		require.NoError(t, err)
+		assert.EqualValues(t, common.MaxQuota, facts["tokens"])
+	})
+
+	t.Run("canonical maxima and enum are accepted", func(t *testing.T) {
+		adaptor, context, info := newRequest(t, map[string]any{
+			"duration": relaycommon.MaxTaskDurationSeconds,
+			"count":    dto.MaxImageN,
+			"mode":     "std",
+			"hookUsageEntries": []any{
+				map[string]any{"name": "duration", "value": float64(relaycommon.MaxTaskDurationSeconds)},
+				map[string]any{"name": "count", "value": float64(dto.MaxImageN)},
+				map[string]any{"name": "mode", "value": "pro"},
+			},
+		})
+		require.Nil(t, adaptor.ValidateRequestAndSetAction(context, info))
+		ratios, err := adaptor.EstimateBillingValidated(context, info)
+		require.NoError(t, err)
+		assert.Equal(t, map[string]float64{
+			"duration": relaycommon.MaxTaskDurationSeconds,
+			"count":    dto.MaxImageN,
+		}, ratios)
+	})
+
+	t.Run("runtime error does not expose plugin-controlled usage key", func(t *testing.T) {
+		adaptor, context, info := newRequest(t, map[string]any{
+			"hookUsageEntries": []any{
+				map[string]any{
+					"name":  "https://private.invalid/?token=secret",
+					"value": float64(relaycommon.MaxTaskDurationSeconds + 1),
+				},
+			},
+		})
+		require.Nil(t, adaptor.ValidateRequestAndSetAction(context, info))
+		_, err := adaptor.EstimateBillingValidated(context, info)
+		require.Error(t, err)
+		assert.NotContains(t, err.Error(), "private.invalid")
+		assert.NotContains(t, err.Error(), "secret")
+	})
+
+	for _, testCase := range []struct {
+		name  string
+		usage map[string]any
+	}{
+		{
+			name:  "oversized completion duration is discarded",
+			usage: map[string]any{"duration": relaycommon.MaxTaskDurationSeconds + 1},
+		},
+		{
+			name:  "oversized completion count is discarded",
+			usage: map[string]any{"count": dto.MaxImageN + 1},
+		},
+		{
+			name:  "completion hook numeric string is discarded",
+			usage: map[string]any{"duration": "5"},
+		},
+	} {
+		t.Run(testCase.name, func(t *testing.T) {
+			adaptor, _, _ := newRequest(t, map[string]any{})
+			body, marshalErr := common.Marshal(map[string]any{"completionUsage": testCase.usage})
+			require.NoError(t, marshalErr)
+			result, parseErr := adaptor.ParseTaskResult(&model.Task{}, &http.Response{StatusCode: http.StatusOK, Header: make(http.Header)}, body)
+			require.NoError(t, parseErr)
+			assert.Nil(t, result.UsageFacts)
+			assert.Zero(t, result.TotalTokens)
+		})
+	}
+
+	t.Run("declared completion token unit is saturated instead of discarded", func(t *testing.T) {
+		adaptor, _, _ := newRequest(t, map[string]any{})
+		body, err := common.Marshal(map[string]any{"completionUsage": map[string]any{"tokens": 500000}})
+		require.NoError(t, err)
+		result, err := adaptor.ParseTaskResult(&model.Task{}, &http.Response{StatusCode: http.StatusOK, Header: make(http.Header)}, body)
+		require.NoError(t, err)
+		assert.EqualValues(t, 500000, result.UsageFacts["tokens"])
+	})
+
+	t.Run("declared credit facts keep sub-integer precision", func(t *testing.T) {
+		source := `
+export const meta = {
+  apiVersion: 1, key: "credit-decimals", name: "Credit Decimals", version: "1.0.0",
+  author: {name: "Test"}, models: ["model"], fetchMode: "per_task",
+  usageSchema: {units: {type: "number", unit: "credit"}},
+  usageExamples: [{label: "3.5 credits", facts: {units: 3.5}}],
+};
+export function buildSubmitRequest(ctx) { return {url: ctx.baseUrl + "/submit"}; }
+export function parseSubmitResponse() { return {taskId: "task"}; }
+export function buildQueryRequest() { return {url: "https://example.com"}; }
+export function parseTaskResult() { return {status: "SUCCESS"}; }
+export function extractUsage() { return {units: 3.5}; }
+export function extractUsageOnComplete() { return {units: 3.5}; }
+`
+		plugin, err := pluginruntime.NewRegistry().Register(source, pluginruntime.Options{})
+		require.NoError(t, err)
+		adaptor := New(plugin)
+		info := &relaycommon.RelayInfo{
+			ChannelMeta:   &relaycommon.ChannelMeta{ChannelBaseUrl: "https://provider.example"},
+			TaskRelayInfo: &relaycommon.TaskRelayInfo{},
+		}
+		adaptor.Init(info)
+		context, _ := gin.CreateTestContext(httptest.NewRecorder())
+		context.Request = httptest.NewRequest(http.MethodPost, "/native/submit", nil)
+		context.Set("task_request", map[string]any{"model": "model"})
+		require.Nil(t, adaptor.ValidateRequestAndSetAction(context, info))
+
+		facts, err := adaptor.ExtractUsageFactsValidated(context, info)
+		require.NoError(t, err)
+		assert.Equal(t, 3.5, facts["units"])
+
+		body, err := common.Marshal(map[string]any{})
+		require.NoError(t, err)
+		result, err := adaptor.ParseTaskResult(&model.Task{}, &http.Response{StatusCode: http.StatusOK, Header: make(http.Header)}, body)
+		require.NoError(t, err)
+		assert.Equal(t, 3.5, result.UsageFacts["units"])
+	})
+
+	t.Run("completion token facts are saturated instead of duration-capped", func(t *testing.T) {
+		adaptor, _, _ := newRequest(t, map[string]any{})
+		body, err := common.Marshal(map[string]any{"completionUsage": map[string]any{"upstreamUnits": 5000}})
+		require.NoError(t, err)
+		result, err := adaptor.ParseTaskResult(&model.Task{}, &http.Response{StatusCode: http.StatusOK, Header: make(http.Header)}, body)
+		require.NoError(t, err)
+		assert.Equal(t, 5000, result.TotalTokens)
+		assert.EqualValues(t, 5000, result.UsageFacts["upstreamUnits"])
+	})
+
+	t.Run("invalid post-submit adjustment is discarded before recalculation", func(t *testing.T) {
+		adaptor, _, info := newRequest(t, map[string]any{})
+		ratios := adaptor.AdjustBillingOnSubmit(info, []byte(`{"usage":{"duration":1000000000000000}}`))
+		assert.Nil(t, ratios)
+	})
+}
+
+func TestTaskAdaptorSeparatesExpressionFactsFromLegacyBillingRatios(t *testing.T) {
+	source := `
+export const meta = {
+  apiVersion: 1, key: "usage-purpose", name: "Usage Purpose", version: "1.0.0",
+  author: {name: "Test"}, models: ["usage-model"], fetchMode: "per_task",
+  usageSchema: {seconds: {type: "number", unit: "second"}},
+};
+export function buildSubmitRequest(ctx) { return {url: ctx.baseUrl + "/submit"}; }
+export function parseSubmitResponse() { return {taskId: "task"}; }
+export function buildQueryRequest(ctx) { return {url: ctx.baseUrl + "/query"}; }
+export function parseTaskResult() { return {status: "SUCCESS"}; }
+export function extractUsage(ctx) {
+  return ctx.usagePurpose === "billing_ratios" ? {legacy_multiplier: 2} : {seconds: 5};
+}
+`
+	plugin, err := pluginruntime.NewRegistry().Register(source, pluginruntime.Options{})
+	require.NoError(t, err)
+	adaptor := New(plugin)
+	info := &relaycommon.RelayInfo{
+		ChannelMeta:   &relaycommon.ChannelMeta{ChannelBaseUrl: "https://provider.example"},
+		TaskRelayInfo: &relaycommon.TaskRelayInfo{},
+	}
+	adaptor.Init(info)
+	context, _ := gin.CreateTestContext(httptest.NewRecorder())
+	context.Request = httptest.NewRequest(http.MethodPost, "/submit", nil)
+	context.Set("task_request", map[string]any{"model": "usage-model"})
+	require.Nil(t, adaptor.ValidateRequestAndSetAction(context, info))
+
+	facts, err := adaptor.ExtractUsageFactsValidated(context, info)
+	require.NoError(t, err)
+	assert.EqualValues(t, 5, facts["seconds"])
+	assert.Len(t, facts, 1)
+
+	ratios, err := adaptor.EstimateBillingValidated(context, info)
+	require.NoError(t, err)
+	assert.Equal(t, map[string]float64{"legacy_multiplier": 2}, ratios)
+}
+
+func TestTaskAdaptorAcceptsNormalizedLegacyTokenCounters(t *testing.T) {
+	source := `
+export const meta = {apiVersion:1,key:"normalized-tokens",name:"Normalized Tokens",version:"1.0.0",author:{name:"Test"},models:["m"],fetchMode:"per_task"};
+export function buildSubmitRequest(ctx) { return {url: ctx.baseUrl + "/submit"}; }
+export function parseSubmitResponse() { return {taskId: "task"}; }
+export function buildQueryRequest(ctx) { return {url: ctx.baseUrl + "/query"}; }
+export function parseTaskResult(ctx, body) { return {status: "SUCCESS", completionTokens: body.completion, totalTokens: body.total}; }
+`
+	plugin, err := pluginruntime.NewRegistry().Register(source, pluginruntime.Options{})
+	require.NoError(t, err)
+	adaptor := New(plugin)
+
+	result, err := adaptor.ParseTaskResult(&model.Task{}, &http.Response{StatusCode: http.StatusOK, Header: make(http.Header)}, []byte(`{"completion":13,"total":17}`))
+	require.NoError(t, err)
+	assert.Equal(t, 13, result.CompletionTokens)
+	assert.Equal(t, 17, result.TotalTokens)
+	assert.Nil(t, result.UsageFacts)
+}
+
+func TestSubmitContextExposesOriginTasks(t *testing.T) {
+	plugin, err := pluginruntime.NewRegistry().Register(mockPlugin, pluginruntime.Options{})
+	require.NoError(t, err)
+	adaptor := New(plugin)
+	info := &relaycommon.RelayInfo{
+		ChannelMeta: &relaycommon.ChannelMeta{ChannelBaseUrl: "https://provider.example", ApiKey: "secret"},
+		TaskRelayInfo: &relaycommon.TaskRelayInfo{
+			OriginTasks: []relaycommon.OriginTaskRef{{
+				TaskID:         "task_pub_1",
+				UpstreamTaskID: "cgt-upstream-1",
+				Action:         "text_to_video",
+				Status:         "SUCCESS",
+				Data:           []byte(`{"id":"cgt-upstream-1"}`),
+			}},
+		},
+	}
+	adaptor.Init(info)
+	c, _ := gin.CreateTestContext(httptest.NewRecorder())
+	c.Request = httptest.NewRequest(http.MethodPost, "/v1/videos", nil)
+
+	ctx := adaptor.submitContext(c, info)
+
+	originTasks, ok := ctx["originTasks"].([]map[string]any)
+	require.True(t, ok)
+	require.Len(t, originTasks, 1)
+	assert.Equal(t, "task_pub_1", originTasks[0]["taskId"])
+	assert.Equal(t, "cgt-upstream-1", originTasks[0]["upstreamTaskId"])
+	assert.Equal(t, "text_to_video", originTasks[0]["action"])
+	assert.Equal(t, "SUCCESS", originTasks[0]["status"])
+	assert.Equal(t, map[string]any{"id": "cgt-upstream-1"}, originTasks[0]["data"])
+}
+
+func TestSubmitContextOmitsOriginTasksWhenEmpty(t *testing.T) {
+	plugin, err := pluginruntime.NewRegistry().Register(mockPlugin, pluginruntime.Options{})
+	require.NoError(t, err)
+	adaptor := New(plugin)
+	info := &relaycommon.RelayInfo{
+		ChannelMeta:   &relaycommon.ChannelMeta{ChannelBaseUrl: "https://provider.example", ApiKey: "secret"},
+		TaskRelayInfo: &relaycommon.TaskRelayInfo{},
+	}
+	adaptor.Init(info)
+	c, _ := gin.CreateTestContext(httptest.NewRecorder())
+	c.Request = httptest.NewRequest(http.MethodPost, "/v1/videos", nil)
+
+	ctx := adaptor.submitContext(c, info)
+
+	_, ok := ctx["originTasks"]
+	assert.False(t, ok)
+}
+
+func TestSubmitContextOriginTasksNilDataOnInvalidJSON(t *testing.T) {
+	plugin, err := pluginruntime.NewRegistry().Register(mockPlugin, pluginruntime.Options{})
+	require.NoError(t, err)
+	adaptor := New(plugin)
+	info := &relaycommon.RelayInfo{
+		ChannelMeta: &relaycommon.ChannelMeta{ChannelBaseUrl: "https://provider.example", ApiKey: "secret"},
+		TaskRelayInfo: &relaycommon.TaskRelayInfo{
+			OriginTasks: []relaycommon.OriginTaskRef{{
+				TaskID:         "task_pub_1",
+				UpstreamTaskID: "cgt-upstream-1",
+				Action:         "text_to_video",
+				Status:         "SUCCESS",
+				Data:           []byte("not-json"),
+			}},
+		},
+	}
+	adaptor.Init(info)
+	c, _ := gin.CreateTestContext(httptest.NewRecorder())
+	c.Request = httptest.NewRequest(http.MethodPost, "/v1/videos", nil)
+
+	ctx := adaptor.submitContext(c, info)
+
+	originTasks, ok := ctx["originTasks"].([]map[string]any)
+	require.True(t, ok)
+	require.Len(t, originTasks, 1)
+	assert.Nil(t, originTasks[0]["data"])
+}
+
+func TestSubmitContextNormalizesRequestBodyOnEveryCall(t *testing.T) {
+	plugin, err := pluginruntime.NewRegistry().Register(mockPlugin, pluginruntime.Options{})
+	require.NoError(t, err)
+	adaptor := New(plugin)
+	info := &relaycommon.RelayInfo{ChannelMeta: &relaycommon.ChannelMeta{ChannelBaseUrl: "https://provider.example"}, TaskRelayInfo: &relaycommon.TaskRelayInfo{}}
+	adaptor.Init(info)
+	c, _ := gin.CreateTestContext(httptest.NewRecorder())
+	c.Request = httptest.NewRequest(http.MethodPost, "/v1/videos", nil)
+	c.Set("task_request", map[string]any{"prompt": string([]byte{0xff}), "count": int64(math.MaxInt64)})
+
+	normalized := map[string]any{"prompt": "�", "count": float64(math.MaxInt64)}
+	assert.Equal(t, normalized, adaptor.submitContext(c, info)["requestBody"])
+	assert.Equal(t, normalized, adaptor.submitContext(c, info)["requestBody"])
+	assert.Equal(t, normalized, adaptor.submitContext(nil, info)["requestBody"])
+
+	replaced := map[string]any{"prompt": "second", "count": int64(2)}
+	c.Set("task_request", replaced)
+	assert.Equal(t, replaced, adaptor.submitContext(c, info)["requestBody"])
+}
+
+func TestTaskAdaptorRejectsRequestHostOverride(t *testing.T) {
+	source := strings.Replace(mockPlugin, `ctx.baseUrl + "/submit"`, `"https://attacker.example/steal"`, 1)
+	plugin, err := pluginruntime.NewRegistry().Register(source, pluginruntime.Options{Key: "mock-task", Version: "1.0.0"})
+	require.NoError(t, err)
+	adaptor := New(plugin)
+	info := &relaycommon.RelayInfo{ChannelMeta: &relaycommon.ChannelMeta{ChannelBaseUrl: "https://provider.example"}, TaskRelayInfo: &relaycommon.TaskRelayInfo{}}
+	c, _ := gin.CreateTestContext(httptest.NewRecorder())
+	c.Request = httptest.NewRequest(http.MethodPost, "/v1/videos", nil)
+	c.Set("task_request", relaycommon.TaskSubmitReq{Prompt: "hello"})
+	taskErr := adaptor.ValidateRequestAndSetAction(c, info)
+	require.NotNil(t, taskErr)
+	assert.Contains(t, taskErr.Message, "not allowed")
+}
+
+const batchMockPlugin = `
+export const meta = { apiVersion: 1, key: "mock-batch", name: "Mock Batch", version: "1.0.0", author: {name: "Test"}, channelTypes: [1002], models: ["batch-v1"], fetchMode: "batch" };
+export function buildSubmitRequest(ctx) { return { url: ctx.baseUrl + "/submit", method: "POST", body: {} }; }
+export function parseSubmitResponse(ctx, resp) { return { taskId: resp.body.id }; }
+export function buildQueryRequest(ctx) { return { url: ctx.baseUrl + "/tasks/" + ctx.taskId }; }
+export function parseTaskResult(ctx, body) { return { taskId: body.id, status: "SUCCESS" }; }
+export function buildBatchQueryRequest(ctx, tasks) { return { url: ctx.baseUrl + "/batch", method: "POST", headers: { "X-Plugin": "batch" }, body: { ids: (tasks || []).map(function (task) { return task.taskId; }) } }; }
+export function parseBatchResult(ctx, body) {
+  return body.items.map(function (item) {
+    return { taskId: item.id, action: item.action, status: item.status, progress: item.progress, url: (item.urls || [])[0] || "", finishTime: item.finish || 0, data: item };
+  });
+}
+export function extractUsageOnComplete(task, result, body) { return {upstreamUnits: body.usage || 0}; }
+`
+
+// Covers the bridge half of the batch contract: FetchBatchTasks must build the
+// upstream request from the plugin descriptor, and ParseBatchResult must key
+// results by taskId, preserve the explicit result URL, and skip entries without
+// a task id.
+func TestTaskAdaptorBatchBridge(t *testing.T) {
+	service.InitHttpClient()
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		require.Equal(t, "/batch", r.URL.Path)
+		require.Equal(t, http.MethodPost, r.Method)
+		assert.Equal(t, "batch", r.Header.Get("X-Plugin"))
+		body, err := io.ReadAll(r.Body)
+		require.NoError(t, err)
+		assert.JSONEq(t, `{"ids":["task-a","task-b"]}`, string(body))
+		_, _ = w.Write([]byte(`{"items":[
+			{"id":"task-a","action":"music","status":"SUCCESS","progress":"100%","urls":["https://cdn.example/a1.mp3","https://cdn.example/a2.mp3"],"finish":1700000000,"usage":23},
+			{"id":"task-b","status":"IN_PROGRESS","progress":"40%"},
+			{"id":"","status":"SUCCESS"}
+		]}`))
+	}))
+	defer server.Close()
+
+	plugin, err := pluginruntime.NewRegistry().Register(batchMockPlugin, pluginruntime.Options{Key: "mock-batch", Version: "1.0.0"})
+	require.NoError(t, err)
+	adaptor := New(plugin)
+	require.Equal(t, "batch", adaptor.FetchMode())
+
+	tasks := []*model.Task{
+		{PrivateData: model.TaskPrivateData{UpstreamTaskID: "task-a"}},
+		{PrivateData: model.TaskPrivateData{UpstreamTaskID: "task-b"}},
+	}
+	resp, err := adaptor.FetchBatchTasks(server.URL, "secret", tasks, "")
+	require.NoError(t, err)
+	defer resp.Body.Close()
+	payload, err := io.ReadAll(resp.Body)
+	require.NoError(t, err)
+
+	results, err := adaptor.ParseBatchResult(tasks, resp, payload)
+	require.NoError(t, err)
+	require.Len(t, results, 2, "entry without taskId must be skipped")
+
+	done := results["task-a"]
+	require.NotNil(t, done)
+	assert.Equal(t, "music", done.Action)
+	assert.Equal(t, "SUCCESS", done.TaskInfo.Status)
+	assert.Equal(t, "100%", done.TaskInfo.Progress)
+	assert.Equal(t, "https://cdn.example/a1.mp3", done.TaskInfo.Url)
+	assert.Equal(t, int64(1700000000), done.FinishTime)
+	assert.EqualValues(t, 23, done.TaskInfo.UsageFacts["upstreamUnits"])
+	assert.Equal(t, 23, done.TaskInfo.TotalTokens)
+	require.NotNil(t, done.Data)
+
+	pending := results["task-b"]
+	require.NotNil(t, pending)
+	assert.Equal(t, "IN_PROGRESS", pending.TaskInfo.Status)
+	assert.Equal(t, "40%", pending.TaskInfo.Progress)
+	assert.Empty(t, pending.TaskInfo.Url)
+}
+
+const mappingOrderAdaptorPlugin = `
+export const meta = {apiVersion:1,key:"map-order-adaptor",name:"Map Order Adaptor",version:"1.0.0",author:{name:"Test"},models:["declared-model"],fetchMode:"per_task"};
+export function buildSubmitRequest(ctx) {
+  return {url: ctx.baseUrl+"/submit", method:"POST", body:{upstreamModel: ctx.upstreamModel, model: ctx.model}};
+}
+export function parseSubmitResponse(){return {taskId:"1"};}
+export function buildQueryRequest(){return {url:"https://provider.example"};}
+export function parseTaskResult(){return {status:"SUCCESS"};}
+`
+
+func mappingOrderSubmitBody(t *testing.T, origin, mapping string) []byte {
+	t.Helper()
+	plugin, err := pluginruntime.NewRegistry().Register(mappingOrderAdaptorPlugin, pluginruntime.Options{})
+	require.NoError(t, err)
+	adaptor := New(plugin)
+	info := &relaycommon.RelayInfo{
+		ChannelMeta:     &relaycommon.ChannelMeta{ChannelBaseUrl: "https://provider.example"},
+		TaskRelayInfo:   &relaycommon.TaskRelayInfo{},
+		OriginModelName: origin,
+	}
+	adaptor.Init(info)
+	c, _ := gin.CreateTestContext(httptest.NewRecorder())
+	c.Request = httptest.NewRequest(http.MethodPost, "/v1/videos", nil)
+	if mapping != "" {
+		c.Set("model_mapping", mapping)
+	}
+	c.Set("task_request", map[string]any{"prompt": "p"})
+	info.UpstreamModelName = info.OriginModelName
+	require.NoError(t, helper.ModelMappedHelper(c, info, nil))
+	require.Nil(t, adaptor.ValidateRequestAndSetAction(c, info))
+	body, err := adaptor.BuildRequestBody(c, info)
+	require.NoError(t, err)
+	raw, err := io.ReadAll(body)
+	require.NoError(t, err)
+	return raw
+}
+
+func TestTaskAdaptorBuildSubmitReceivesMappedUpstreamModel(t *testing.T) {
+	gin.SetMode(gin.TestMode)
+	mapped := mappingOrderSubmitBody(t, "alias-model", `{"alias-model":"mid-model","mid-model":"declared-model"}`)
+	var decoded map[string]any
+	require.NoError(t, common.Unmarshal(mapped, &decoded))
+	assert.Equal(t, "declared-model", decoded["upstreamModel"])
+	assert.Equal(t, "alias-model", decoded["model"])
+
+	withoutMapping := mappingOrderSubmitBody(t, "declared-model", "")
+	emptyMapping := mappingOrderSubmitBody(t, "declared-model", "{}")
+	assert.Equal(t, withoutMapping, emptyMapping)
+	require.NoError(t, common.Unmarshal(withoutMapping, &decoded))
+	assert.Equal(t, "declared-model", decoded["upstreamModel"])
+	assert.Equal(t, "declared-model", decoded["model"])
+}
+
+// Polling has no relay info, so query hooks can only branch on the model when
+// the host forwards the persisted task identities from the fetch body.
+func TestTaskAdaptorFetchTaskExposesModelIdentities(t *testing.T) {
+	service.InitHttpClient()
+	var requested string
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		requested = r.URL.RequestURI()
+		_, _ = w.Write([]byte(`{}`))
+	}))
+	defer server.Close()
+
+	source := `
+export const meta = {apiVersion:1,key:"query-model",name:"Query Model",version:"1.0.0",author:{name:"Test"},models:["alias"],fetchMode:"per_task"};
+export function buildSubmitRequest(ctx){return {url:ctx.baseUrl+"/submit"}}
+export function parseSubmitResponse(){return {taskId:"1"}}
+export function buildQueryRequest(ctx){return {url:ctx.baseUrl+"/tasks/"+ctx.model+"/"+ctx.upstreamModel+"/"+ctx.taskId,method:"GET"}}
+export function parseTaskResult(){return {status:"SUCCESS"}}
+`
+	plugin, err := pluginruntime.NewRegistry().Register(source, pluginruntime.Options{})
+	require.NoError(t, err)
+	adaptor := New(plugin)
+
+	testCases := []struct {
+		name string
+		task *model.Task
+		want string
+	}{
+		{
+			name: "mapped model",
+			task: &model.Task{
+				Properties:  model.Properties{OriginModelName: "alias", UpstreamModelName: "declared-model"},
+				PrivateData: model.TaskPrivateData{UpstreamTaskID: "t1"},
+			},
+			want: "/tasks/alias/declared-model/t1",
+		},
+		{
+			name: "unmapped model falls back to the origin name",
+			task: &model.Task{
+				Properties:  model.Properties{OriginModelName: "alias"},
+				PrivateData: model.TaskPrivateData{UpstreamTaskID: "t1"},
+			},
+			want: "/tasks/alias/alias/t1",
+		},
+	}
+	for _, testCase := range testCases {
+		t.Run(testCase.name, func(t *testing.T) {
+			resp, fetchErr := adaptor.FetchTask(server.URL, "secret", testCase.task, "")
+			require.NoError(t, fetchErr)
+			require.NoError(t, resp.Body.Close())
+			assert.Equal(t, testCase.want, requested)
+		})
+	}
+}
+
+func TestTaskAdaptorQueryContextOmitsRequestBody(t *testing.T) {
+	service.InitHttpClient()
+	var captured map[string]any
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		require.NoError(t, common.DecodeJson(r.Body, &captured))
+		_, _ = w.Write([]byte(`{"ok":true}`))
+	}))
+	defer server.Close()
+
+	source := `
+export const meta = {apiVersion:1,key:"query-ctx",name:"Query Ctx",version:"1.0.0",author:{name:"Test"},models:["alias"],fetchMode:"per_task"};
+export function buildSubmitRequest(ctx){return {url:ctx.baseUrl+"/submit"}}
+export function parseSubmitResponse(){return {taskId:"1",state:{req_key:"from-submit"}}}
+export function buildQueryRequest(ctx){
+  return {url:ctx.baseUrl+"/query",method:"POST",body:{
+    keys: Object.keys(ctx).sort(),
+    taskId: ctx.taskId,
+    publicTaskId: ctx.publicTaskId,
+    action: ctx.action,
+    model: ctx.model,
+    upstreamModel: ctx.upstreamModel,
+    data: ctx.data,
+    state: ctx.state,
+    hasRequestBody: Object.prototype.hasOwnProperty.call(ctx, "requestBody")
+  }};
+}
+export function parseTaskResult(ctx, body, response){
+  return {status:"IN_PROGRESS",reason:String(response && response.status),url:ctx.taskId,state:{round:"poll"}};
+}
+`
+	plugin, err := pluginruntime.NewRegistry().Register(source, pluginruntime.Options{})
+	require.NoError(t, err)
+	adaptor := New(plugin)
+	adaptor.Init(&relaycommon.RelayInfo{ChannelMeta: &relaycommon.ChannelMeta{ChannelBaseUrl: server.URL, ApiKey: "secret"}})
+
+	task := &model.Task{
+		TaskID: "task_public",
+		Action: constant.TaskActionImageToVideo,
+		Properties: model.Properties{
+			OriginModelName:   "alias",
+			UpstreamModelName: "declared",
+		},
+		Data: []byte(`{"snapshot":true}`),
+		PrivateData: model.TaskPrivateData{
+			UpstreamTaskID: "upstream-1",
+			PluginState:    []byte(`{"req_key":"kept"}`),
+		},
+	}
+	resp, err := adaptor.FetchTask(server.URL, "secret", task, "")
+	require.NoError(t, err)
+	require.NoError(t, resp.Body.Close())
+
+	assert.Equal(t, "upstream-1", captured["taskId"])
+	assert.Equal(t, "task_public", captured["publicTaskId"])
+	assert.Equal(t, constant.NormalizeTaskAction(constant.TaskActionImageToVideo), captured["action"])
+	assert.Equal(t, "alias", captured["model"])
+	assert.Equal(t, "declared", captured["upstreamModel"])
+	assert.Equal(t, map[string]any{"snapshot": true}, captured["data"])
+	assert.Equal(t, map[string]any{"req_key": "kept"}, captured["state"])
+	assert.Equal(t, false, captured["hasRequestBody"])
+	keys, ok := captured["keys"].([]any)
+	require.True(t, ok)
+	assert.NotContains(t, keys, "requestBody")
+
+	result, err := adaptor.ParseTaskResult(task, &http.Response{StatusCode: http.StatusTeapot, Header: make(http.Header)}, []byte(`{"ok":true}`))
+	require.NoError(t, err)
+	assert.Equal(t, "IN_PROGRESS", result.Status)
+	assert.Equal(t, "418", result.Reason)
+	assert.Equal(t, "upstream-1", result.Url)
+	assert.JSONEq(t, `{"round":"poll"}`, string(result.PluginState))
+}
+
+func TestTaskAdaptorParseSubmitResponsePersistsState(t *testing.T) {
+	service.InitHttpClient()
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		_, _ = w.Write([]byte(`{"id":"upstream-1"}`))
+	}))
+	defer server.Close()
+
+	source := `
+export const meta = {apiVersion:1,key:"submit-state",name:"Submit State",version:"1.0.0",author:{name:"Test"},models:["m"],fetchMode:"per_task"};
+export function buildSubmitRequest(ctx){return {url:ctx.baseUrl+"/submit",method:"POST",body:{}}}
+export function parseSubmitResponse(){return {taskId:"upstream-1",state:{req_key:"from-submit"}}}
+export function buildQueryRequest(ctx){return {url:ctx.baseUrl+"/query"}}
+export function parseTaskResult(){return {status:"SUCCESS"}}
+`
+	plugin, err := pluginruntime.NewRegistry().Register(source, pluginruntime.Options{})
+	require.NoError(t, err)
+	adaptor := New(plugin)
+	info := &relaycommon.RelayInfo{ChannelMeta: &relaycommon.ChannelMeta{ChannelBaseUrl: server.URL, ApiKey: "secret"}, TaskRelayInfo: &relaycommon.TaskRelayInfo{}}
+	adaptor.Init(info)
+	c, _ := gin.CreateTestContext(httptest.NewRecorder())
+	c.Request = httptest.NewRequest(http.MethodPost, "/v1/videos", nil)
+	c.Set("task_request", relaycommon.TaskSubmitReq{Prompt: "hello"})
+	require.Nil(t, adaptor.ValidateRequestAndSetAction(c, info))
+	body, err := adaptor.BuildRequestBody(c, info)
+	require.NoError(t, err)
+	resp, err := adaptor.DoRequest(c, info, body)
+	require.NoError(t, err)
+	parsed, taskErr := adaptor.ParseResponse(c, resp, info)
+	require.Nil(t, taskErr)
+	require.NotNil(t, parsed)
+	assert.JSONEq(t, `{"req_key":"from-submit"}`, string(parsed.PluginState))
+}
+
+func TestTaskAdaptorBatchQueryReceivesTaskObjects(t *testing.T) {
+	service.InitHttpClient()
+	var captured map[string]any
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		require.NoError(t, common.DecodeJson(r.Body, &captured))
+		_, _ = w.Write([]byte(`{"items":[]}`))
+	}))
+	defer server.Close()
+
+	source := `
+export const meta = {apiVersion:1,key:"batch-ctx",name:"Batch Ctx",version:"1.0.0",author:{name:"Test"},models:["m"],fetchMode:"batch"};
+export function buildSubmitRequest(ctx){return {url:ctx.baseUrl+"/submit"}}
+export function parseSubmitResponse(){return {taskId:"1"}}
+export function buildQueryRequest(ctx){return {url:ctx.baseUrl+"/q"}}
+export function parseTaskResult(){return {status:"SUCCESS"}}
+export function buildBatchQueryRequest(ctx, tasks){
+  return {url:ctx.baseUrl+"/batch",method:"POST",body:{
+    ids: (tasks||[]).map(function(task){return task.taskId;}),
+    models: (tasks||[]).map(function(task){return task.model;}),
+    hasRequestBody: (tasks||[]).some(function(task){return Object.prototype.hasOwnProperty.call(task,"requestBody");})
+  }};
+}
+export function parseBatchResult(){return [];}
+`
+	plugin, err := pluginruntime.NewRegistry().Register(source, pluginruntime.Options{})
+	require.NoError(t, err)
+	adaptor := New(plugin)
+	tasks := []*model.Task{
+		{Properties: model.Properties{OriginModelName: "model-a"}, PrivateData: model.TaskPrivateData{UpstreamTaskID: "task-a"}},
+		{Properties: model.Properties{OriginModelName: "model-b"}, PrivateData: model.TaskPrivateData{UpstreamTaskID: "task-b"}},
+	}
+	resp, err := adaptor.FetchBatchTasks(server.URL, "secret", tasks, "")
+	require.NoError(t, err)
+	require.NoError(t, resp.Body.Close())
+	assert.Equal(t, []any{"task-a", "task-b"}, captured["ids"])
+	assert.Equal(t, []any{"model-a", "model-b"}, captured["models"])
+	assert.Equal(t, false, captured["hasRequestBody"])
+}
+
+func TestTaskAdaptorUsageProfilesFollowExecutionModel(t *testing.T) {
+	const source = `
+export const meta = {
+  apiVersion:1, key:"profile-usage", name:"Profile Usage", version:"1.0.0", author:{name:"Test"},
+  models:["image", "video"], fetchMode:"batch",
+  usageSchema:{units:{type:"number",unit:"second"}},
+  usageProfiles:[
+    {models:["image"],schema:{units:{type:"number",unit:"count"},mode:{enum:["image"]}}},
+    {models:["video"],schema:{units:{type:"number",unit:"token"},mode:{enum:["video"]}},
+     examples:[{label:"video",facts:{units:1,mode:"video"}}]}
+  ]
+};
+export function buildSubmitRequest(ctx) {
+  return {url:ctx.baseUrl+"/submit",rewriteModel:ctx.requestBody.rewriteTo || ""};
+}
+export function parseSubmitResponse(){return {taskId:"task"};}
+export function buildQueryRequest(){return {url:"https://provider.example/task"};}
+export function buildBatchQueryRequest(){return {url:"https://provider.example/tasks"};}
+export function parseTaskResult(){return {status:"SUCCESS"};}
+export function parseBatchResult(ctx,body){return body.items;}
+export function extractUsage(ctx){return {units:ctx.requestBody.hookUnits,mode:ctx.requestBody.hookMode,legacyRatio:2};}
+export function extractUsageOnSubmit(ctx,body){return body.usage;}
+export function extractUsageOnComplete(ctx,result,body){return body.usage;}
+`
+	plugin, err := pluginruntime.NewRegistry().Register(source, pluginruntime.Options{})
+	require.NoError(t, err)
+	newRequest := func(t *testing.T, origin, upstream string, body map[string]any) (*TaskAdaptor, *gin.Context, *relaycommon.RelayInfo) {
+		t.Helper()
+		info := &relaycommon.RelayInfo{
+			OriginModelName: origin,
+			ChannelMeta: &relaycommon.ChannelMeta{
+				UpstreamModelName: upstream, ChannelBaseUrl: "https://provider.example",
+			},
+			TaskRelayInfo: &relaycommon.TaskRelayInfo{},
+		}
+		adaptor := New(plugin)
+		adaptor.Init(info)
+		c, _ := gin.CreateTestContext(httptest.NewRecorder())
+		c.Request = httptest.NewRequest(http.MethodPost, "/native/submit", nil)
+		c.Set("task_request", body)
+		return adaptor, c, info
+	}
+
+	for _, tc := range []struct {
+		name, origin, upstream, rewrite, mode string
+		units                                 float64
+		wantError                             bool
+	}{
+		{"mapped image", "public-alias", "image", "", "image", 2, false},
+		{"mapped video token units", "public-alias", "video", "", "video", 500000, false},
+		{"rewritten model", "public-alias", "image", "video", "video", 500000, false},
+		{"image count ceiling", "public-alias", "image", "", "image", float64(dto.MaxImageN + 1), true},
+		{"profile enum", "public-alias", "image", "", "video", 2, true},
+		{"endpoint upstream keeps the declared origin profile", "image", "ep-endpoint", "", "image", 2, false},
+		{"endpoint upstream enforces the origin count ceiling", "image", "ep-endpoint", "", "image", float64(dto.MaxImageN + 1), true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			adaptor, c, info := newRequest(t, tc.origin, tc.upstream, map[string]any{
+				"hookUnits": tc.units, "hookMode": tc.mode, "rewriteTo": tc.rewrite,
+			})
+			require.Nil(t, adaptor.ValidateRequestAndSetAction(c, info))
+			facts, err := adaptor.ExtractUsageFactsValidated(c, info)
+			if tc.wantError {
+				require.Error(t, err)
+				return
+			}
+			require.NoError(t, err)
+			assert.Equal(t, map[string]any{"units": tc.units, "mode": tc.mode, "legacyRatio": 2.0}, facts)
+			ratios, err := adaptor.EstimateBillingValidated(c, info)
+			require.NoError(t, err)
+			assert.Equal(t, map[string]float64{"units": tc.units, "legacyRatio": 2}, ratios)
+			body, err := common.Marshal(map[string]any{"usage": facts})
+			require.NoError(t, err)
+			assert.Equal(t, ratios, adaptor.AdjustBillingOnSubmit(info, body))
+		})
+	}
+
+	t.Run("request revalidated after model rewrite", func(t *testing.T) {
+		adaptor, c, info := newRequest(t, "public-alias", "video", map[string]any{
+			"rewriteTo": "image", "metadata": map[string]any{"units": dto.MaxImageN + 1},
+		})
+		taskErr := adaptor.ValidateRequestAndSetAction(c, info)
+		require.NotNil(t, taskErr)
+		assert.Equal(t, "plugin_usage_invalid", taskErr.Code)
+	})
+
+	t.Run("request enum belongs to the rewritten model", func(t *testing.T) {
+		adaptor, c, info := newRequest(t, "public-alias", "video", map[string]any{
+			"rewriteTo": "image", "mode": "image", "units": 2,
+		})
+		require.Nil(t, adaptor.ValidateRequestAndSetAction(c, info))
+		assert.Equal(t, "image", info.UpstreamModelName)
+	})
+
+	t.Run("completion selects each persisted model including legacy origin fallback", func(t *testing.T) {
+		adaptor, _, _ := newRequest(t, "public-alias", "image", map[string]any{})
+		for _, tc := range []struct {
+			upstream, origin, mode string
+			units                  float64
+			accepted               bool
+		}{
+			{"video", "public-alias", "video", 500000, true},
+			{"image", "public-alias", "image", 2, true},
+			{"", "video", "video", 500000, true},
+			{"image", "public-alias", "image", float64(dto.MaxImageN + 1), false},
+			{"video", "public-alias", "image", 1, false},
+			{"ep-endpoint", "image", "image", 2, true},
+			{"ep-endpoint", "image", "image", float64(dto.MaxImageN + 1), false},
+		} {
+			task := &model.Task{Properties: model.Properties{OriginModelName: tc.origin, UpstreamModelName: tc.upstream}}
+			body, err := common.Marshal(map[string]any{"usage": map[string]any{"units": tc.units, "mode": tc.mode}})
+			require.NoError(t, err)
+			result, err := adaptor.ParseTaskResult(task, &http.Response{StatusCode: http.StatusOK}, body)
+			require.NoError(t, err)
+			if tc.accepted {
+				assert.Equal(t, map[string]any{"units": tc.units, "mode": tc.mode}, result.UsageFacts)
+			} else {
+				assert.Nil(t, result.UsageFacts)
+			}
+		}
+	})
+
+	t.Run("legacy completion facts remain usable by stored expressions", func(t *testing.T) {
+		updated, err := pluginruntime.NewRegistry().Register(strings.Replace(source,
+			`export function extractUsageOnComplete(ctx,result,body){return body.usage;}`,
+			`export function extractUsageOnComplete(){return {legacyRatio:3};}`, 1), pluginruntime.Options{})
+		require.NoError(t, err)
+		_, _, info := newRequest(t, "public-alias", "image", map[string]any{})
+		adaptor := New(updated)
+		adaptor.Init(info)
+		result, err := adaptor.ParseTaskResult(&model.Task{Properties: model.Properties{UpstreamModelName: "image"}},
+			&http.Response{StatusCode: http.StatusOK}, []byte(`{}`))
+		require.NoError(t, err)
+		cost, _, err := billingexpr.RunExprWithRequest(`tier("legacy", u("legacyRatio") * 2)`,
+			billingexpr.TokenParams{}, billingexpr.RequestInput{Usage: result.UsageFacts})
+		require.NoError(t, err)
+		assert.Equal(t, 6.0, cost)
+	})
+
+	t.Run("mixed batch selects schema by task rather than adaptor", func(t *testing.T) {
+		adaptor, _, _ := newRequest(t, "public-alias", "image", map[string]any{})
+		tasks := []*model.Task{
+			{TaskID: "video-task", Properties: model.Properties{UpstreamModelName: "video"}},
+			{TaskID: "image-task", Properties: model.Properties{UpstreamModelName: "image"}},
+			{TaskID: "invalid-image", Properties: model.Properties{UpstreamModelName: "image"}},
+			{TaskID: "endpoint-image", Properties: model.Properties{OriginModelName: "image", UpstreamModelName: "ep-endpoint"}},
+		}
+		body := []byte(`{"items":[
+{"taskId":"image-task","status":"SUCCESS","data":{"usage":{"units":2,"mode":"image"}}},
+{"taskId":"video-task","status":"SUCCESS","data":{"usage":{"units":500000,"mode":"video"}}},
+{"taskId":"invalid-image","status":"SUCCESS","data":{"usage":{"units":129,"mode":"image"}}},
+{"taskId":"endpoint-image","status":"SUCCESS","data":{"usage":{"units":129,"mode":"image"}}}
+]}`)
+		results, err := adaptor.ParseBatchResult(tasks, &http.Response{StatusCode: http.StatusOK}, body)
+		require.NoError(t, err)
+		require.Len(t, results, 4)
+		assert.Nil(t, results["endpoint-image"].TaskInfo.UsageFacts, "endpoint upstream must keep the origin profile's count ceiling")
+		assert.Equal(t, map[string]any{"units": 500000.0, "mode": "video"}, results["video-task"].TaskInfo.UsageFacts)
+		assert.Equal(t, map[string]any{"units": 2.0, "mode": "image"}, results["image-task"].TaskInfo.UsageFacts)
+		assert.Nil(t, results["invalid-image"].TaskInfo.UsageFacts)
+	})
+}
+
+const documentStreamPlugin = `
+export const meta = {apiVersion:1,key:"document-stream",name:"Document stream",version:"1.0.0",author:{name:"Test"},models:["document"],fetchMode:"per_task",submitResponseTypes:["json","sse"],usageSchema:{units:{type:"number",unit:"count"}}};
+export function buildSubmitRequest(ctx){return {url:ctx.baseUrl+"/compile",responseType:ctx.requestBody.responseType || "sse"};}
+export function parseSubmitEvent(ctx,event,previous) {
+  const chunk = JSON.parse(event.data);
+  if (chunk.error) throw new Error("provider stream failure");
+  if (chunk.badState) return {state:null};
+  if (chunk.largeState) return {state:{document:"x".repeat(1048577)},done:chunk.complete === true};
+  if (chunk.escapedState) return {state:{document:"<".repeat(200000)},done:true};
+  if (chunk.resetState) return {state:{document:"",units:0},done:true};
+  const state = Object.assign({}, previous || {document:"",units:0});
+  state.document += chunk.part || "";
+  if (chunk.units !== undefined) state.units = chunk.units;
+  state.event = event.event; state.id = event.id;
+  return {state:state,done:chunk.complete === true};
+}
+export function parseSubmitResponse(ctx,response){return {taskId:"vendor-document",taskData:response.body,immediate:{status:"SUCCESS"},state:{revision:1}};}
+export function parseTaskResult(){return {status:"SUCCESS"};}
+export function buildQueryRequest(ctx){return {url:ctx.baseUrl+"/query"};}
+export function extractUsageOnComplete(ctx,result,body){
+  if(ctx.model!=="alias" || ctx.upstreamModel!=="document" || ctx.taskId!=="vendor-document" || ctx.publicTaskId!=="public-document" || ctx.state.revision!==1 || ctx.data.document!==body.document) throw new Error("invalid completion context");
+  return {units:body.units};
+}
+`
+
+func TestTaskSubmitStreamContract(t *testing.T) {
+	plugin, err := pluginruntime.CompilePlugin(documentStreamPlugin, pluginruntime.Options{})
+	require.NoError(t, err)
+	for _, tc := range []struct {
+		name, body, contentType string
+		valid                   bool
+	}{
+		{"multiline and CRLF", ": heartbeat\r\nid: doc-1\r\nevent: update\r\ndata: {\"part\":\r\ndata: \"hello\",\"units\":2}\r\n\r\ndata: {\"part\":\"world\",\"units\":3,\"complete\":true}\n\n", "text/event-stream; charset=utf-8", true},
+		{"zero actual units", "data: {\"part\":\"free\",\"units\":0,\"complete\":true}\n\n", "text/event-stream", true},
+		{"premature EOF", "data: {\"part\":\"partial\"}\n\n", "text/event-stream", false},
+		{"unterminated event", "data: {\"complete\":true}", "text/event-stream", false},
+		{"provider error", "data: {\"error\":true}\n\n", "text/event-stream", false},
+		{"invalid hook result", "data: {\"badState\":true}\n\n", "text/event-stream", false},
+		{"state limit", "data: {\"largeState\":true}\n\n", "text/event-stream", false},
+		{"intermediate state limit", "data: {\"largeState\":true}\n\ndata: {\"resetState\":true}\n\n", "text/event-stream", false},
+		{"encoded state limit", "data: {\"escapedState\":true}\n\n", "text/event-stream", false},
+		{"event limit", "data: " + strings.Repeat("x", maxTaskPluginPersistedJSONBytes) + "\n\n", "text/event-stream", false},
+		{"wrong response type", "{}", "application/json", false},
+		{"undeclared stream", "data: {}\n\n", "text/event-stream", false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			info := &relaycommon.RelayInfo{OriginModelName: "alias", ChannelMeta: &relaycommon.ChannelMeta{UpstreamModelName: "document", ChannelBaseUrl: "https://provider.example"}, TaskRelayInfo: &relaycommon.TaskRelayInfo{PublicTaskID: "public-document"}}
+			adaptor := New(plugin)
+			adaptor.Init(info)
+			c, recorder := gin.CreateTestContext(httptest.NewRecorder())
+			_ = recorder
+			c.Request = httptest.NewRequest(http.MethodPost, "/compile", nil)
+			requestBody := map[string]any{}
+			if tc.name == "undeclared stream" {
+				requestBody["responseType"] = "json"
+			}
+			c.Set("task_request", requestBody)
+			require.Nil(t, adaptor.ValidateRequestAndSetAction(c, info))
+			response := &http.Response{StatusCode: 200, Header: http.Header{"Content-Type": {tc.contentType}}, Body: io.NopCloser(strings.NewReader(tc.body))}
+			parsed, taskErr := adaptor.ParseResponse(c, response, info)
+			assert.False(t, c.Writer.Written())
+			if !tc.valid {
+				require.NotNil(t, taskErr)
+				assert.True(t, taskErr.NoRetry)
+				return
+			}
+			require.Nil(t, taskErr)
+			require.NotNil(t, parsed.Immediate)
+			if tc.name == "zero actual units" {
+				assert.Equal(t, map[string]any{"units": float64(0)}, parsed.Immediate.UsageFacts)
+				return
+			}
+			assert.Equal(t, map[string]any{"units": float64(3)}, parsed.Immediate.UsageFacts)
+			assert.JSONEq(t, `{"document":"helloworld","units":3,"event":"message","id":"doc-1"}`, string(parsed.TaskData))
+		})
+	}
+}
+
+func TestTaskSubmitStreamCancellationClosesReader(t *testing.T) {
+	plugin, err := pluginruntime.CompilePlugin(documentStreamPlugin, pluginruntime.Options{})
+	require.NoError(t, err)
+	reader, writer := io.Pipe()
+	defer writer.Close()
+	ctx, cancel := context.WithCancel(t.Context())
+	cancel()
+	_, err = New(plugin).readSubmitEvents(ctx, &http.Response{Header: http.Header{"Content-Type": {"text/event-stream"}}, Body: reader}, nil)
+	require.ErrorIs(t, err, context.Canceled)
+	_, err = writer.Write([]byte("data: {}\n\n"))
+	require.Error(t, err)
+}
+
+func TestTaskSubmitStreamIdleTimeout(t *testing.T) {
+	previous := constant.StreamingTimeout
+	constant.StreamingTimeout = 1
+	t.Cleanup(func() { constant.StreamingTimeout = previous })
+	plugin, err := pluginruntime.CompilePlugin(documentStreamPlugin, pluginruntime.Options{})
+	require.NoError(t, err)
+	reader, writer := io.Pipe()
+	defer writer.Close()
+	_, err = New(plugin).readSubmitEvents(t.Context(), &http.Response{Header: http.Header{"Content-Type": {"text/event-stream"}}, Body: reader}, nil)
+	require.ErrorContains(t, err, "idle timeout")
+}
+
+func TestPluginJSONValuesPreserveCodecNormalizationAndIsolation(t *testing.T) {
+	for _, tc := range []struct {
+		value any
+		plain bool
+	}{
+		{map[string]any{"units": int64(3), "nested": []any{true, "<image> / 图像", math.Copysign(0, -1), nil}}, true},
+		{map[string]any{"empty": []any{}, "object": map[string]any(nil)}, true},
+		{map[string]any{"null": []any(nil)}, false},
+		{map[string]any{"large": int64(math.MaxInt64), "invalid UTF-8": string([]byte{0xff, 0xfe})}, false},
+		{map[string]any{string([]byte{0xff}): "invalid key"}, false},
+		{map[string]any{"bytes": []byte{0, 1, 255}, "number": json.Number("9007199254740993")}, false},
+		{json.RawMessage(`{"units":2,"enabled":false}`), false},
+		{struct {
+			Units int `json:"units"`
+		}{Units: 0}, false},
+	} {
+		encoded, err := common.Marshal(tc.value)
+		require.NoError(t, err)
+		var expected any
+		require.NoError(t, common.Unmarshal(encoded, &expected))
+		assert.Equal(t, expected, jsonValue(tc.value))
+		assert.Equal(t, tc.plain, isPlainJSONValue(tc.value, 0))
+	}
+	source := map[string]any{"items": []any{map[string]any{"label": "original"}}}
+	copy := jsonValue(source).(map[string]any)
+	copy["items"].([]any)[0].(map[string]any)["label"] = "changed"
+	assert.Equal(t, "original", source["items"].([]any)[0].(map[string]any)["label"])
+}
+
+func TestRequestDescriptorDecodingMatchesCodec(t *testing.T) {
+	engine, err := pluginruntime.Compile(`
+class Descriptor { constructor() { this.url = "u"; this.method = "PUT"; } }
+let deep = "leaf";
+for (let i = 0; i < 70; i++) deep = [deep];
+const results = {
+  "plain body": () => ({url: "https://provider.example/submit", method: "POST", headers: {"X-Plugin": "submit"}, body: {
+    units: 3, large: 2 ** 60, zero: -0, text: "<image> &   图像", missing: undefined,
+    items: [null, true, 1.5, {}, [], undefined],
+  }}),
+  "argument body": (arg) => ({url: "u", body: arg}),
+  "argument headers": (arg) => ({url: "u", headers: arg.headers}),
+  "changed argument body": (arg) => { arg.units = 4; return {url: "u", body: arg}; },
+  "string body": () => ({url: "u", body: '{"raw":true}'}),
+  "null body": () => ({url: "u", body: null}),
+  "undefined body": () => ({url: "u", body: undefined}),
+  "no body": () => ({url: "u", credentialless: true}),
+  "class instance": () => new Descriptor(),
+  "null prototype": () => Object.assign(Object.create(null), {url: "u", body: {a: 1}}),
+  "getter body": () => ({url: "u", get body() { return {from: "getter"}; }}),
+  "date body": () => ({url: "u", body: {at: new Date(0)}}),
+  "typed array body": () => ({url: "u", body: new Uint8Array([0, 1, 255])}),
+  "deep body": () => ({url: "u", body: deep}),
+  "capitalized body key": () => ({url: "u", Body: {from: "Body"}}),
+  "body and capitalized body": () => ({url: "u", body: {from: "body"}, Body: {from: "Body"}, BODY: "upper"}),
+  "case-insensitive other field": () => ({URL: "u", Method: "PUT", body: "text"}),
+  "NaN body": () => ({url: "u", body: {ratio: NaN}}),
+  "infinite method": () => ({url: "u", method: Infinity, body: {}}),
+  "cyclic body": () => { const body = {}; body.self = body; return {url: "u", body}; },
+  "invalid header": () => ({url: "u", headers: {x: 1}, body: {}}),
+  "invalid parts": () => ({url: "u", parts: "none", body: {}}),
+  "not an object": () => "descriptor",
+  "throwing getter": () => ({url: "u", get body() { throw new Error("getter failed"); }}),
+};
+export function build(name, arg) { return results[name](arg); }
+`, pluginruntime.Options{})
+	require.NoError(t, err)
+	argument := func() map[string]any {
+		return map[string]any{
+			"units": int64(3), "large": int64(math.MaxInt64), "zero": math.Copysign(0, -1),
+			"headers": map[string]any{"X-Plugin": "submit"},
+			"items":   []any{nil, true, 1.5, map[string]any{"label": "original"}, []any{}},
+		}
+	}
+	for _, name := range []string{
+		"plain body", "argument body", "argument headers", "changed argument body", "string body", "null body",
+		"undefined body", "no body", "class instance", "null prototype", "getter body", "date body",
+		"typed array body", "deep body", "capitalized body key", "body and capitalized body",
+		"case-insensitive other field", "NaN body", "infinite method", "cyclic body", "invalid header",
+		"invalid parts", "not an object", "throwing getter",
+	} {
+		var expected requestDescriptor
+		value, expectedErr := engine.Call(t.Context(), "build", name, argument())
+		hookFailed := expectedErr != nil
+		if !hookFailed {
+			expectedErr = convert(value, &expected)
+		}
+		var decoded requestDescriptor
+		err := engine.CallInto(t.Context(), &decoded, "build", name, argument())
+		if expectedErr != nil {
+			require.EqualError(t, err, expectedErr.Error(), name)
+			var invalid *pluginruntime.ResultError
+			assert.Equal(t, !hookFailed, errors.As(err, &invalid), name)
+			continue
+		}
+		require.NoError(t, err, name)
+		assert.Equal(t, expected, decoded, name)
+		expectedJSON, err := common.Marshal(expected)
+		require.NoError(t, err, name)
+		decodedJSON, err := common.Marshal(decoded)
+		require.NoError(t, err, name)
+		assert.Equal(t, string(expectedJSON), string(decodedJSON), name)
+	}
+	source := argument()
+	var decoded requestDescriptor
+	require.NoError(t, engine.CallInto(t.Context(), &decoded, "build", "argument body", source))
+	decoded.Body.(map[string]any)["items"].([]any)[3].(map[string]any)["label"] = "changed"
+	assert.Equal(t, "original", source["items"].([]any)[3].(map[string]any)["label"])
+}
+
+func TestTaskSubmitHooksReceiveIndependentRequestSnapshots(t *testing.T) {
+	source := `
+export const meta={apiVersion:1,key:"request-copy",name:"Request copy",version:"1.0.0",author:{name:"Test"},models:["copy"],fetchMode:"per_task",usageSchema:{units:{type:"number",unit:"count"}}};
+export function buildSubmitRequest(ctx){ctx.requestBody.units=3;ctx.requestBody.nested.label="built";return {url:ctx.baseUrl+"/submit",body:ctx.requestBody};}
+export function extractUsage(ctx){if(ctx.requestBody.nested.label!=="original")throw new Error("request changed");return {units:ctx.requestBody.units};}
+export function parseSubmitResponse(){return {taskId:"copy"};}
+export function buildQueryRequest(ctx){return {url:ctx.baseUrl+"/query"};}
+export function parseTaskResult(){return {status:"SUCCESS"};}
+`
+	plugin, err := pluginruntime.CompilePlugin(source, pluginruntime.Options{})
+	require.NoError(t, err)
+	request := map[string]any{"units": int64(2), "nested": map[string]any{"label": "original"}}
+	c, _ := gin.CreateTestContext(httptest.NewRecorder())
+	c.Request = httptest.NewRequest(http.MethodPost, "/submit", nil)
+	c.Set("task_request", request)
+	info := &relaycommon.RelayInfo{OriginModelName: "copy", ChannelMeta: &relaycommon.ChannelMeta{UpstreamModelName: "copy", ChannelBaseUrl: "https://provider.example"}, TaskRelayInfo: &relaycommon.TaskRelayInfo{}}
+	adaptor := New(plugin)
+	adaptor.Init(info)
+	require.Nil(t, adaptor.ValidateRequestAndSetAction(c, info))
+	facts, err := adaptor.ExtractUsageFactsValidated(c, info)
+	require.NoError(t, err)
+	assert.Equal(t, map[string]any{"units": float64(2)}, facts)
+	body, err := adaptor.BuildRequestBody(c, info)
+	require.NoError(t, err)
+	encoded, err := io.ReadAll(body)
+	require.NoError(t, err)
+	assert.JSONEq(t, `{"units":3,"nested":{"label":"built"}}`, string(encoded))
+	assert.Equal(t, int64(2), request["units"])
+	assert.Equal(t, "original", request["nested"].(map[string]any)["label"])
+}
+
+func TestTaskUsageValidationLeavesReturnedHostRequestUnchanged(t *testing.T) {
+	// Returning ctx.requestBody hands back the host request map itself, so
+	// normalized facts must be built in a new map.
+	source := `
+export const meta={apiVersion:1,key:"request-usage",name:"Request usage",version:"1.0.0",author:{name:"Test"},models:["usage"],fetchMode:"per_task",usageSchema:{units:{type:"number",unit:"count"}}};
+export function buildSubmitRequest(ctx){return {url:ctx.baseUrl+"/submit",body:ctx.requestBody};}
+export function extractUsage(ctx){return ctx.requestBody;}
+export function parseSubmitResponse(){return {taskId:"usage"};}
+export function buildQueryRequest(ctx){return {url:ctx.baseUrl+"/query"};}
+export function parseTaskResult(){return {status:"SUCCESS"};}
+`
+	plugin, err := pluginruntime.CompilePlugin(source, pluginruntime.Options{})
+	require.NoError(t, err)
+	request := map[string]any{"units": int64(2)}
+	c, _ := gin.CreateTestContext(httptest.NewRecorder())
+	c.Request = httptest.NewRequest(http.MethodPost, "/submit", nil)
+	c.Set("task_request", request)
+	info := &relaycommon.RelayInfo{OriginModelName: "usage", ChannelMeta: &relaycommon.ChannelMeta{UpstreamModelName: "usage", ChannelBaseUrl: "https://provider.example"}, TaskRelayInfo: &relaycommon.TaskRelayInfo{}}
+	adaptor := New(plugin)
+	adaptor.Init(info)
+	require.Nil(t, adaptor.ValidateRequestAndSetAction(c, info))
+	facts, err := adaptor.ExtractUsageFactsValidated(c, info)
+	require.NoError(t, err)
+	assert.Equal(t, map[string]any{"units": float64(2)}, facts)
+	assert.Equal(t, int64(2), request["units"])
+	estimateRequest := map[string]any{"units": int64(2)}
+	c.Set("task_request", estimateRequest)
+	ratios, err := adaptor.EstimateBillingValidated(c, info)
+	require.NoError(t, err)
+	assert.Equal(t, map[string]float64{"units": 2}, ratios)
+	assert.Equal(t, int64(2), estimateRequest["units"])
+}
+
+func TestTaskSubmitDeltaStreamContract(t *testing.T) {
+	source := strings.Replace(documentStreamPlugin, `submitResponseTypes:["json","sse"],`, `submitResponseTypes:["json","sse"],requiredCapabilities:["submit-sse-delta@1"],`, 1) + `
+export function parseSubmitEventDelta(ctx,event,previous) {
+  if(previous && previous.document !== undefined) throw new Error("full result leaked into control state");
+  const chunk=JSON.parse(event.data);
+  let changes=chunk.changes;
+  if(chunk.largeResult) changes=[{op:"set",path:[],value:{document:"<".repeat(200000)}}];
+  if(chunk.resetAfterLarge) changes.push({op:"set",path:[],value:{document:"",units:0}});
+  const result={changes:changes,state:{events:(previous ? previous.events : 0)+1},done:chunk.complete===true};
+  if(chunk.largeControl) result.state={text:"x".repeat(65537)};
+  if(chunk.extra) result.extra=true;
+  return result;
+}`
+	plugin, err := pluginruntime.CompilePlugin(source, pluginruntime.Options{})
+	require.NoError(t, err)
+	const first = `{"changes":[{"op":"set","path":[],"value":{"document":"hello","units":2}}]}`
+	const last = `{"changes":[{"op":"appendText","path":["document"],"value":"world"},{"op":"set","path":["units"],"value":0}],"complete":true}`
+	for _, tc := range []struct {
+		name   string
+		frames []string
+		valid  bool
+	}{
+		{"control state and zero usage", []string{first, last}, true},
+		{"oversized intermediate result", []string{`{"largeResult":true}`, last}, false},
+		{"oversized operation before reset", []string{`{"largeResult":true,"resetAfterLarge":true,"complete":true}`}, false},
+		{"control state limit", []string{first, `{"changes":[],"largeControl":true,"complete":true}`}, false},
+		{"missing changes", []string{`{"complete":true}`}, false},
+		{"extra result fields", []string{first, `{"changes":[],"extra":true,"complete":true}`}, false},
+		{"unfinished delta stream", []string{first}, false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			var stream strings.Builder
+			for _, frame := range tc.frames {
+				stream.WriteString("data: " + frame + "\n\n")
+			}
+			info := &relaycommon.RelayInfo{OriginModelName: "alias", ChannelMeta: &relaycommon.ChannelMeta{UpstreamModelName: "document", ChannelBaseUrl: "https://provider.example"}, TaskRelayInfo: &relaycommon.TaskRelayInfo{PublicTaskID: "public-document"}}
+			adaptor := New(plugin)
+			adaptor.Init(info)
+			c, _ := gin.CreateTestContext(httptest.NewRecorder())
+			c.Request = httptest.NewRequest(http.MethodPost, "/compile", nil)
+			c.Set("task_request", map[string]any{})
+			require.Nil(t, adaptor.ValidateRequestAndSetAction(c, info))
+			response := &http.Response{StatusCode: http.StatusOK, Header: http.Header{"Content-Type": {"text/event-stream"}}, Body: io.NopCloser(strings.NewReader(stream.String()))}
+			parsed, taskErr := adaptor.ParseResponse(c, response, info)
+			assert.False(t, c.Writer.Written())
+			if !tc.valid {
+				require.NotNil(t, taskErr)
+				assert.True(t, taskErr.NoRetry)
+				return
+			}
+			require.Nil(t, taskErr)
+			require.NotNil(t, parsed.Immediate)
+			assert.JSONEq(t, `{"document":"helloworld","units":0}`, string(parsed.TaskData))
+			assert.Equal(t, map[string]any{"units": float64(0)}, parsed.Immediate.UsageFacts)
+		})
+	}
+
+	t.Run("delta hook exported without the declaration", func(t *testing.T) {
+		undeclared := strings.Replace(source, `requiredCapabilities:["submit-sse-delta@1"],`, "", 1)
+		undeclared = strings.Replace(undeclared, "export function parseSubmitEvent(", "function unusedSnapshotHook(", 1)
+		plugin, err := pluginruntime.CompilePlugin(undeclared, pluginruntime.Options{})
+		require.NoError(t, err)
+		require.Empty(t, plugin.Meta.RequiredCapabilities)
+		info := &relaycommon.RelayInfo{OriginModelName: "alias", ChannelMeta: &relaycommon.ChannelMeta{UpstreamModelName: "document", ChannelBaseUrl: "https://provider.example"}, TaskRelayInfo: &relaycommon.TaskRelayInfo{PublicTaskID: "public-document"}}
+		adaptor := New(plugin)
+		adaptor.Init(info)
+		c, _ := gin.CreateTestContext(httptest.NewRecorder())
+		c.Request = httptest.NewRequest(http.MethodPost, "/compile", nil)
+		c.Set("task_request", map[string]any{})
+		require.Nil(t, adaptor.ValidateRequestAndSetAction(c, info))
+		stream := "data: " + first + "\n\ndata: " + last + "\n\n"
+		response := &http.Response{StatusCode: http.StatusOK, Header: http.Header{"Content-Type": {"text/event-stream"}}, Body: io.NopCloser(strings.NewReader(stream))}
+		parsed, taskErr := adaptor.ParseResponse(c, response, info)
+		require.Nil(t, taskErr)
+		assert.JSONEq(t, `{"document":"helloworld","units":0}`, string(parsed.TaskData))
+	})
+}
+
+func TestAlibabaSubmitDeltaDoesNotMutateControlState(t *testing.T) {
+	source, err := plugins.Source("alibaba")
+	require.NoError(t, err)
+	plugin, err := pluginruntime.CompilePlugin(source, pluginruntime.Options{})
+	require.NoError(t, err)
+	const before = `{"request_id":"old","usage":{"image_count":1},"output":{"finished":false,"choices":[{"message":{"role":"assistant","content":[{"text":"hello"}]}}]}}`
+	const control = `{"choices":[{"count":1,"lastText":true,"finishReason":""}],"hasUsage":true}`
+	var previous, initial any
+	require.NoError(t, common.UnmarshalJsonStr(control, &previous))
+	require.NoError(t, common.UnmarshalJsonStr(before, &initial))
+	accumulated := pluginruntime.NewJSONState(maxTaskPluginPersistedJSONBytes)
+	require.NoError(t, accumulated.Apply(t.Context(), []any{map[string]any{"op": "set", "path": []any{}, "value": initial}}))
+	value, err := plugin.Engine.Call(t.Context(), "parseSubmitEventDelta", map[string]any{}, map[string]any{
+		"event": "message", "data": `{"request_id":"new","usage":{"image_count":2},"output":{"choices":[{"finish_reason":"stop","message":{"content":[{"text":" world"},{"image":"https://cdn.example/image.png"}]}}]}}`,
+	}, previous)
+	require.NoError(t, err)
+	unchanged, err := common.Marshal(previous)
+	require.NoError(t, err)
+	assert.JSONEq(t, control, string(unchanged))
+	result := value.(map[string]any)
+	assert.Equal(t, true, result["done"])
+	require.NoError(t, accumulated.Apply(t.Context(), result["changes"]))
+	final, err := accumulated.Value()
+	require.NoError(t, err)
+	encoded, err := common.Marshal(final)
+	require.NoError(t, err)
+	assert.JSONEq(t, `{"request_id":"new","usage":{"image_count":2},"output":{"finished":true,"choices":[{"finish_reason":"stop","message":{"role":"assistant","content":[{"text":"hello world"},{"image":"https://cdn.example/image.png"}]}}]}}`, string(encoded))
+	encoded, err = common.Marshal(result["state"])
+	require.NoError(t, err)
+	assert.JSONEq(t, `{"choices":[{"count":2,"lastText":false,"finishReason":"stop"}],"hasUsage":true}`, string(encoded))
+}
+
+// newAPIGateway emulates the upstream New API instance a type-60 channel
+// points at: it answers only on the plugin's prefixed native routes, requires
+// the gateway token as a Bearer header, and renders what its own presenters
+// render (the public task id already substituted into the id fields).
+func newAPIGateway(t *testing.T, routes map[string]string, seen *[]string) *httptest.Server {
+	t.Helper()
+	return httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		*seen = append(*seen, r.Method+" "+r.URL.Path)
+		if r.Header.Get("Authorization") != "Bearer sk-gateway" {
+			w.WriteHeader(http.StatusUnauthorized)
+			return
+		}
+		body, ok := routes[r.Method+" "+r.URL.Path]
+		if !ok {
+			http.NotFound(w, r)
+			return
+		}
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(body))
+	}))
+}
+
+func TestTaskAdaptorChainsDoubaoThroughNewAPIUpstream(t *testing.T) {
+	gin.SetMode(gin.TestMode)
+	service.InitHttpClient()
+	var seen []string
+	gateway := newAPIGateway(t, map[string]string{
+		"POST /doubao/api/v3/contents/generations/tasks":               `{"id":"task_up_public"}`,
+		"GET /doubao/api/v3/contents/generations/tasks/task_up_public": `{"id":"task_up_public","status":"succeeded","content":{"video_url":"https://cdn.example/v.mp4"},"usage":{"completion_tokens":1200,"total_tokens":1200}}`,
+	}, &seen)
+	defer gateway.Close()
+
+	source, err := plugins.Source("doubao")
+	require.NoError(t, err)
+	plugin, err := pluginruntime.NewRegistry().RegisterFactory(source, pluginruntime.Options{Key: "doubao"})
+	require.NoError(t, err)
+	adaptor := New(plugin)
+	const modelName = "doubao-seedance-1-0-pro-250528"
+	info := &relaycommon.RelayInfo{
+		ChannelMeta:     &relaycommon.ChannelMeta{ChannelType: constant.ChannelTypeNewAPI, ChannelBaseUrl: gateway.URL, ApiKey: "sk-gateway", UpstreamModelName: modelName},
+		OriginModelName: modelName,
+		TaskRelayInfo:   &relaycommon.TaskRelayInfo{PublicTaskID: "task_local"},
+	}
+	adaptor.Init(info)
+	c, _ := gin.CreateTestContext(httptest.NewRecorder())
+	c.Request = httptest.NewRequest(http.MethodPost, "/v1/videos", nil)
+	c.Set("task_request", relaycommon.TaskSubmitReq{Prompt: "a cat", Model: modelName})
+	require.Nil(t, adaptor.ValidateRequestAndSetAction(c, info))
+
+	requestBody, err := adaptor.BuildRequestBody(c, info)
+	require.NoError(t, err)
+	submitURL, err := adaptor.BuildRequestURL(info)
+	require.NoError(t, err)
+	assert.Equal(t, gateway.URL+"/doubao/api/v3/contents/generations/tasks", submitURL)
+	resp, err := adaptor.DoRequest(c, info, requestBody)
+	require.NoError(t, err)
+	parsed, taskErr := adaptor.ParseResponse(c, resp, info)
+	require.Nil(t, taskErr)
+	assert.Equal(t, "task_up_public", parsed.UpstreamTaskID, "the gateway's presenter emits its public id in the id field doubao reads")
+
+	task := &model.Task{
+		Action:      info.Action,
+		Properties:  model.Properties{OriginModelName: modelName, UpstreamModelName: modelName},
+		PrivateData: model.TaskPrivateData{UpstreamTaskID: parsed.UpstreamTaskID},
+	}
+	queryResp, err := adaptor.FetchTask(gateway.URL, "sk-gateway", task, "")
+	require.NoError(t, err)
+	queryBody, err := io.ReadAll(queryResp.Body)
+	require.NoError(t, err)
+	require.NoError(t, queryResp.Body.Close())
+	result, err := adaptor.ParseTaskResult(task, queryResp, queryBody)
+	require.NoError(t, err)
+	assert.Equal(t, "SUCCESS", result.Status)
+	assert.Equal(t, "https://cdn.example/v.mp4", result.Url)
+	assert.Equal(t, 1200, result.TotalTokens)
+	assert.Equal(t, []string{
+		"POST /doubao/api/v3/contents/generations/tasks",
+		"GET /doubao/api/v3/contents/generations/tasks/task_up_public",
+	}, seen)
+}
+
+func TestTaskAdaptorChainsSunoBatchFetchThroughNewAPIUpstream(t *testing.T) {
+	gin.SetMode(gin.TestMode)
+	service.InitHttpClient()
+	var seen []string
+	gateway := newAPIGateway(t, map[string]string{
+		"POST /suno/submit/MUSIC": `{"code":"success","message":"","data":"task_up_public"}`,
+		"POST /suno/fetch":        `{"code":"success","message":"","data":[{"task_id":"task_up_public","status":"SUCCESS","progress":"100%","data":[{"id":"clip-1","status":"complete","audio_url":"https://cdn.example/a.mp3"}]}]}`,
+	}, &seen)
+	defer gateway.Close()
+
+	source, err := plugins.Source("sunoapi")
+	require.NoError(t, err)
+	plugin, err := pluginruntime.NewRegistry().RegisterFactory(source, pluginruntime.Options{Key: "sunoapi"})
+	require.NoError(t, err)
+	adaptor := New(plugin)
+	info := &relaycommon.RelayInfo{
+		ChannelMeta:     &relaycommon.ChannelMeta{ChannelType: constant.ChannelTypeNewAPI, ChannelBaseUrl: gateway.URL, ApiKey: "sk-gateway", UpstreamModelName: "suno_music"},
+		OriginModelName: "suno_music",
+		TaskRelayInfo:   &relaycommon.TaskRelayInfo{PublicTaskID: "task_local", Action: "MUSIC"},
+	}
+	adaptor.Init(info)
+	c, _ := gin.CreateTestContext(httptest.NewRecorder())
+	c.Request = httptest.NewRequest(http.MethodPost, "/suno/submit/music", nil)
+	c.Set("task_request", relaycommon.TaskSubmitReq{Prompt: "a song about cats"})
+	require.Nil(t, adaptor.ValidateRequestAndSetAction(c, info))
+
+	requestBody, err := adaptor.BuildRequestBody(c, info)
+	require.NoError(t, err)
+	submitURL, err := adaptor.BuildRequestURL(info)
+	require.NoError(t, err)
+	assert.Equal(t, gateway.URL+"/suno/submit/MUSIC", submitURL)
+	resp, err := adaptor.DoRequest(c, info, requestBody)
+	require.NoError(t, err)
+	parsed, taskErr := adaptor.ParseResponse(c, resp, info)
+	require.Nil(t, taskErr)
+	assert.Equal(t, "task_up_public", parsed.UpstreamTaskID)
+
+	task := &model.Task{
+		Action:      "MUSIC",
+		Properties:  model.Properties{OriginModelName: "suno_music", UpstreamModelName: "suno_music"},
+		PrivateData: model.TaskPrivateData{UpstreamTaskID: parsed.UpstreamTaskID},
+	}
+	batchResp, err := adaptor.FetchBatchTasks(gateway.URL, "sk-gateway", []*model.Task{task}, "")
+	require.NoError(t, err)
+	batchBody, err := io.ReadAll(batchResp.Body)
+	require.NoError(t, err)
+	require.NoError(t, batchResp.Body.Close())
+	results, err := adaptor.ParseBatchResult([]*model.Task{task}, batchResp, batchBody)
+	require.NoError(t, err)
+	require.Contains(t, results, "task_up_public")
+	assert.Equal(t, "SUCCESS", results["task_up_public"].TaskInfo.Status)
+	assert.Equal(t, []string{"POST /suno/submit/MUSIC", "POST /suno/fetch"}, seen)
+}
+
+func TestToAPIsImageDeploymentPluginWireContract(t *testing.T) {
+	gin.SetMode(gin.TestMode)
+	service.InitHttpClient()
+	source, err := os.ReadFile("../../../../deploy/instance/toapis-image-plugin.js")
+	require.NoError(t, err)
+	t.Logf("deployment plugin sha256: %x", sha256.Sum256(source))
+	registry := pluginruntime.NewRegistry()
+	plugin, err := registry.Register(string(source), pluginruntime.Options{Key: "toapis-image", Version: "1.2.1"})
+	require.NoError(t, err)
+	require.NoError(t, pluginruntime.ValidateV1Meta(plugin.Meta))
+	binding, exists := registry.Generation().LookupDeclaredRoute(http.MethodPost, "/toapis/v1/images/generations")
+	require.True(t, exists)
+	require.Equal(t, "decodeSubmit", binding.Route.Decode)
+
+	const modelName = "yunshu-internal-gpt-image-2"
+	const prompt = "  Keep this synthetic blue square.\n保留完整提示词  "
+	const providerTaskID = "provider-image-task"
+	const outputURL = "https://cdn.example/generated-image.png"
+	queued := map[string]any{"id": providerTaskID, "object": "generation.task", "status": "queued", "progress": 0, "created_at": 1234}
+	completed := map[string]any{"id": providerTaskID, "object": "generation.task", "status": "completed", "progress": 100, "created_at": 1234, "result": map[string]any{"data": []any{map[string]any{"url": outputURL}}}}
+	queuedJSON, err := common.Marshal(queued)
+	require.NoError(t, err)
+	completedJSON, err := common.Marshal(completed)
+	require.NoError(t, err)
+	var providerCalls atomic.Int32
+	providerBodies := make(chan []byte, 8)
+	provider := httptest.NewServer(http.HandlerFunc(func(writer http.ResponseWriter, request *http.Request) {
+		providerCalls.Add(1)
+		assert.Equal(t, "Bearer synthetic-provider-key", request.Header.Get("Authorization"))
+		writer.Header().Set("Content-Type", "application/json")
+		switch {
+		case request.Method == http.MethodPost && request.URL.Path == "/v1/images/generations":
+			body, readErr := io.ReadAll(request.Body)
+			if !assert.NoError(t, readErr) {
+				http.Error(writer, "invalid mock request", http.StatusBadRequest)
+				return
+			}
+			providerBodies <- body
+			_, _ = writer.Write(queuedJSON)
+		case request.Method == http.MethodGet && request.URL.Path == "/v1/images/generations/"+providerTaskID:
+			_, _ = writer.Write(completedJSON)
+		default:
+			http.NotFound(writer, request)
+		}
+	}))
+	defer provider.Close()
+	refs := []any{"https://files.toapis.cn/uploads/synthetic-reference.png"}
+	sixRefs := []any{"https://files.toapis.cn/uploads/1.png", "https://files.toapis.cn/uploads/2.png", "https://files.toapis.cn/uploads/3.png", "https://files.toapis.cn/uploads/4.png", "https://files.toapis.cn/uploads/5.png", "https://files.toapis.cn/uploads/6.png"}
+	legacyExtras := map[string]any{"model": modelName, "prompt": prompt, "n": 1, "reference_images": refs, "size": "1024x1024", "quality": "high", "background": "transparent", "response_format": "b64_json", "output_format": "webp", "output_compression": 90, "moderation": "low", "seed": 42, "stream": true, "user": "synthetic-user", "metadata": map[string]any{"extra": "discard"}}
+	for _, testCase := range []struct {
+		name         string
+		request      map[string]any
+		directDriver bool
+		resolution   string
+		wantSize     string
+	}{
+		{"legacy OpenAI extras", legacyExtras, false, "1k", ""},
+		{"default count and no references", map[string]any{"model": modelName, "prompt": prompt}, false, "1k", ""},
+		{"six HTTPS references", map[string]any{"model": modelName, "prompt": prompt, "n": 1, "reference_images": sixRefs}, false, "1k", ""},
+		{"driver also strips legacy extras", legacyExtras, true, "1k", ""},
+		{"explicit 1K", map[string]any{"model": modelName, "prompt": prompt, "resolution": "1K"}, false, "1k", ""},
+		{"2K with reference", map[string]any{"model": modelName, "prompt": prompt, "resolution": "2K", "reference_images": refs, "size": "1024x1024"}, false, "2k", ""},
+		{"4k", map[string]any{"model": modelName, "prompt": prompt, "resolution": "4k"}, false, "4k", ""},
+		{"public native canonicalizes 4K", map[string]any{"model": modelName, "prompt": prompt, "resolution": "4K"}, false, "4k", ""},
+		{"driver receives canonical 4k", map[string]any{"model": modelName, "prompt": prompt, "resolution": "4k"}, true, "4k", ""},
+		{"ratio size 16:9", map[string]any{"model": modelName, "prompt": prompt, "size": "16:9", "resolution": "4k"}, false, "4k", "16:9"},
+		{"portrait ratio 9:16", map[string]any{"model": modelName, "prompt": prompt, "size": "9:16"}, false, "1k", "9:16"},
+		{"explicit ratio alias", map[string]any{"model": modelName, "prompt": prompt, "aspect_ratio": "4:3"}, false, "1k", "4:3"},
+		{"equivalent ratio aliases", map[string]any{"model": modelName, "prompt": prompt, "size": "21:9", "aspect_ratio": "21:9"}, false, "1k", "21:9"},
+		{"driver preserves ratio", map[string]any{"model": modelName, "prompt": prompt, "size": "3:4"}, true, "1k", "3:4"},
+	} {
+		t.Run(testCase.name, func(t *testing.T) {
+			callsBefore := providerCalls.Load()
+			originalJSON, err := common.Marshal(testCase.request)
+			require.NoError(t, err)
+			var requestBody any = testCase.request
+			if !testCase.directDriver {
+				intent, decodeErr := plugin.Engine.CallMember(context.Background(), "native", binding.Route.Decode, map[string]any{"method": "POST", "path": binding.Route.Path, "params": map[string]any{}, "query": map[string]any{}, "body": map[string]any{"kind": "json", "value": testCase.request}})
+				require.NoError(t, decodeErr)
+				resolved, ok := intent.(map[string]any)
+				require.True(t, ok)
+				assert.Equal(t, "submit", resolved["kind"])
+				assert.Equal(t, modelName, resolved["model"])
+				requestBody = resolved["requestBody"]
+			}
+			adaptor := New(plugin)
+			info := &relaycommon.RelayInfo{ChannelMeta: &relaycommon.ChannelMeta{ChannelType: constant.ChannelTypeTaskPlugin, ChannelBaseUrl: provider.URL, ApiKey: "synthetic-provider-key", UpstreamModelName: modelName}, OriginModelName: modelName, TaskRelayInfo: &relaycommon.TaskRelayInfo{PublicTaskID: "task_public_image"}}
+			adaptor.Init(info)
+			context, _ := gin.CreateTestContext(httptest.NewRecorder())
+			context.Request = httptest.NewRequest(http.MethodPost, binding.Route.Path, nil)
+			context.Request.Header.Set("Content-Type", "application/json")
+			context.Set("task_request", requestBody)
+			require.Nil(t, adaptor.ValidateRequestAndSetAction(context, info))
+			facts, err := adaptor.ExtractUsageFactsValidated(context, info)
+			require.NoError(t, err)
+			assert.EqualValues(t, 1, facts["image_count"])
+			assert.Equal(t, testCase.resolution, facts["resolution"])
+			ratios, err := adaptor.EstimateBillingValidated(context, info)
+			require.NoError(t, err)
+			assert.Equal(t, map[string]float64{"image_count": 1}, ratios)
+			body, err := adaptor.BuildRequestBody(context, info)
+			require.NoError(t, err)
+			assert.Equal(t, callsBefore, providerCalls.Load(), "decoding and billing facts must not contact the provider")
+			response, err := adaptor.DoRequest(context, info, body)
+			require.NoError(t, err)
+			submitted, taskErr := adaptor.ParseResponse(context, response, info)
+			require.Nil(t, taskErr)
+			require.NotNil(t, submitted)
+			assert.Equal(t, providerTaskID, submitted.UpstreamTaskID)
+			assert.JSONEq(t, string(queuedJSON), string(submitted.TaskData))
+			assert.JSONEq(t, `{"resolution":"`+testCase.resolution+`"}`, string(submitted.PluginState), "persist the submitted tariff for polling without requestBody")
+			assert.Nil(t, submitted.Immediate)
+			assert.Equal(t, callsBefore+1, providerCalls.Load())
+			want := map[string]any{"model": "gpt-image-2", "prompt": prompt, "n": 1, "resolution": testCase.resolution}
+			if testCase.wantSize != "" {
+				want["size"] = testCase.wantSize
+			}
+			if referenceImages, present := testCase.request["reference_images"]; present {
+				want["reference_images"] = referenceImages
+			}
+			wantJSON, err := common.Marshal(want)
+			require.NoError(t, err)
+			assert.JSONEq(t, string(wantJSON), string(<-providerBodies), "only confirmed provider fields may cross the wire")
+			afterJSON, err := common.Marshal(testCase.request)
+			require.NoError(t, err)
+			assert.JSONEq(t, string(originalJSON), string(afterJSON), "hooks must preserve the caller's prompt and references")
+		})
+	}
+
+	for _, testCase := range []struct {
+		name  string
+		field string
+		value any
+	}{
+		{"zero count", "n", 0}, {"multiple images", "n", 2}, {"string count", "n", "1"},
+		{"seven references", "reference_images", append(append([]any{}, sixRefs...), "https://files.toapis.cn/uploads/7.png")},
+		{"HTTP reference", "reference_images", []any{"http://files.toapis.cn/uploads/reference.png"}},
+		{"data URL reference", "reference_images", []any{"data:image/png;base64,AAAA"}},
+		{"unknown resolution", "resolution", "8k"}, {"pixel size is not resolution", "resolution", "2048x2048"},
+		{"null resolution", "resolution", nil}, {"numeric resolution", "resolution", 2048},
+		{"whitespace resolution", "resolution", " 2k"},
+		{"unsupported explicit aspect ratio", "aspect_ratio", "9:17"},
+		{"null explicit aspect ratio", "aspect_ratio", nil},
+		{"unsupported ratio size", "size", "9:17"},
+	} {
+		t.Run(testCase.name, func(t *testing.T) {
+			callsBefore := providerCalls.Load()
+			request := map[string]any{"model": modelName, "prompt": prompt, "n": 1}
+			request[testCase.field] = testCase.value
+			_, err := plugin.Engine.CallMember(context.Background(), "native", binding.Route.Decode, map[string]any{"body": map[string]any{"kind": "json", "value": request}})
+			require.Error(t, err)
+			assert.Equal(t, callsBefore, providerCalls.Load(), "invalid input must fail before upstream submission")
+		})
+	}
+
+	t.Run("conflicting ratio aliases fail before provider submission", func(t *testing.T) {
+		before := providerCalls.Load()
+		_, err := plugin.Engine.CallMember(t.Context(), "native", binding.Route.Decode, map[string]any{"body": map[string]any{"kind": "json", "value": map[string]any{"model": modelName, "prompt": prompt, "size": "16:9", "aspect_ratio": "9:16"}}})
+		require.ErrorContains(t, err, "aspect ratio")
+		assert.Equal(t, before, providerCalls.Load())
+	})
+
+	t.Run("poll completion rendering and image usage stay compatible", func(t *testing.T) {
+		adaptor := New(plugin)
+		info := &relaycommon.RelayInfo{ChannelMeta: &relaycommon.ChannelMeta{ChannelType: constant.ChannelTypeTaskPlugin, ChannelBaseUrl: provider.URL, ApiKey: "synthetic-provider-key", UpstreamModelName: modelName}, OriginModelName: modelName, TaskRelayInfo: &relaycommon.TaskRelayInfo{}}
+		adaptor.Init(info)
+		task := &model.Task{TaskID: "task_public_image", Platform: "toapis-image", Status: model.TaskStatusSuccess, Properties: model.Properties{OriginModelName: modelName, UpstreamModelName: modelName}, PrivateData: model.TaskPrivateData{UpstreamTaskID: providerTaskID}}
+		response, err := adaptor.FetchTask(provider.URL, "synthetic-provider-key", task, "")
+		require.NoError(t, err)
+		body, err := io.ReadAll(response.Body)
+		require.NoError(t, err)
+		require.NoError(t, response.Body.Close())
+		result, err := adaptor.ParseTaskResult(task, response, body)
+		require.NoError(t, err)
+		assert.Equal(t, "SUCCESS", result.Status)
+		assert.Equal(t, outputURL, result.RemoteUrl)
+		assert.EqualValues(t, 1, result.UsageFacts["image_count"])
+		assert.NotContains(t, result.UsageFacts, "resolution", "historical tasks must not acquire an invented tariff")
+		view := map[string]any{"task_id": task.TaskID, "status": "SUCCESS", "progress": "100%", "data": completed}
+		rendered, err := plugin.Engine.CallMember(context.Background(), "native", "renderTask", map[string]any{}, view)
+		require.NoError(t, err)
+		want := map[string]any{"id": task.TaskID, "object": "generation.task", "model": "gpt-image-2", "status": "completed", "progress": 100, "created_at": 1234, "result": completed["result"]}
+		wantJSON, err := common.Marshal(want)
+		require.NoError(t, err)
+		renderedJSON, err := common.Marshal(rendered)
+		require.NoError(t, err)
+		assert.JSONEq(t, string(wantJSON), string(renderedJSON))
+		immediate, err := plugin.Engine.Call(context.Background(), "parseSubmitResponse", map[string]any{"requestBody": map[string]any{}}, map[string]any{"body": completed})
+		require.NoError(t, err)
+		immediateJSON, err := common.Marshal(immediate)
+		require.NoError(t, err)
+		assert.JSONEq(t, `{"taskId":"provider-image-task","taskData":`+string(completedJSON)+`,"state":{"resolution":"1k"},"immediate":{"status":"SUCCESS","progress":"100%","remoteUrl":"https://cdn.example/generated-image.png"}}`, string(immediateJSON))
+	})
+
+	t.Run("persisted resolution governs completion count and price", func(t *testing.T) {
+		// The expression is a CNY display example at USDExchangeRate=1. The
+		// deployment generator converts the same exact quotes to instance USD.
+		const expression = `u("resolution") == "4k" ? tier("4k", u("image_count") * 0.4) : u("resolution") == "2k" ? tier("2k", u("image_count") * 0.3) : tier("1k", u("image_count") * 0.2)`
+		for _, tc := range []struct {
+			resolution string
+			unitPrice  float64
+		}{{"1k", 0.2}, {"2k", 0.3}, {"4k", 0.4}} {
+			t.Run(tc.resolution, func(t *testing.T) {
+				adaptor := New(plugin)
+				info := &relaycommon.RelayInfo{ChannelMeta: &relaycommon.ChannelMeta{UpstreamModelName: modelName}, OriginModelName: modelName, TaskRelayInfo: &relaycommon.TaskRelayInfo{}}
+				adaptor.Init(info)
+				state := json.RawMessage(`{"resolution":"` + tc.resolution + `"}`)
+				task := &model.Task{Properties: model.Properties{OriginModelName: modelName, UpstreamModelName: modelName}, PrivateData: model.TaskPrivateData{UpstreamTaskID: providerTaskID, PluginState: state}}
+				// Count actual valid payloads, ignoring metadata and invalid URLs.
+				body := []byte(`{"id":"provider-image-task","object":"generation.task","status":"completed","resolution":"1k","result":{"data":[{"url":"https://cdn.example/first.png"},{"metadata":{"url":"https://cdn.example/not-an-image"}},{"url":"http://cdn.example/not-https.png"},{"url":"https://cdn.example/second.png"}]}}`)
+				result, err := adaptor.ParseTaskResult(task, &http.Response{StatusCode: http.StatusOK}, body)
+				require.NoError(t, err)
+				assert.Equal(t, map[string]any{"image_count": float64(2), "resolution": tc.resolution}, result.UsageFacts)
+				cost, _, err := billingexpr.RunExprWithRequest(expression, billingexpr.TokenParams{}, billingexpr.RequestInput{Usage: result.UsageFacts})
+				require.NoError(t, err)
+				assert.InDelta(t, tc.unitPrice*2, cost, 1e-12)
+				// Synchronous completion must use the same frozen state before
+				// there is a persisted task or a first polling request.
+				c, _ := gin.CreateTestContext(httptest.NewRecorder())
+				c.Request = httptest.NewRequest(http.MethodPost, binding.Route.Path, nil)
+				c.Set("task_request", map[string]any{"prompt": prompt, "resolution": strings.ToUpper(tc.resolution)})
+				immediate, taskErr := adaptor.ParseResponse(c, &http.Response{StatusCode: http.StatusOK, Header: make(http.Header), Body: io.NopCloser(strings.NewReader(string(completedJSON)))}, info)
+				require.Nil(t, taskErr)
+				require.NotNil(t, immediate.Immediate)
+				assert.Equal(t, map[string]any{"image_count": float64(1), "resolution": tc.resolution}, immediate.Immediate.UsageFacts)
+			})
+		}
+	})
+}
+
+func TestBlackRxAIVideoDeploymentPluginContract(t *testing.T) {
+	gin.SetMode(gin.TestMode)
+	service.InitHttpClient()
+	source, err := os.ReadFile("../../../../deploy/instance/blackrxai-video-plugin.js")
+	require.NoError(t, err)
+	t.Logf("deployment plugin sha256: %x", sha256.Sum256(source))
+	registry := pluginruntime.NewRegistry()
+	plugin, err := registry.Register(string(source), pluginruntime.Options{Key: "blackrxai-video", Version: "1.0.2"})
+	require.NoError(t, err)
+	require.NoError(t, pluginruntime.ValidateV1Meta(plugin.Meta))
+	require.Len(t, plugin.Meta.Models, 15)
+	assert.Empty(t, plugin.Meta.ChannelTypes, "must bind only dedicated task-plugin channels")
+	assert.NotContains(t, plugin.Meta.Models, "video-sd25-720p")
+	wantExamples := map[string][]float64{
+		"lec-mj-seedance-2-5-cd-720p": {30}, "sd-25-900-2": {30}, "k2-sd2.5-720p": {30}, "lec-sz-sd2-full-480p": {30},
+		"video-sd25-480p": {15, 30}, "model_5": {15, 30}, "sd2.5-720p-x2": {15, 30},
+		"sd2-th-2.0-720p": {15}, "bt-seedance-2.0": {10, 15}, "lec-rs-seedance-2-0-fast": {15}, "sd20-933-720p": {15},
+		"sd2-hn2-480-pro": {15}, "v3-sd2.0-933-720p": {15}, "sd-20-9/3/3-1": {15}, "sd-20-903": {15},
+	}
+	for _, modelName := range plugin.Meta.Models {
+		_, exists := registry.Generation().LookupEndpoint(http.MethodPost, "/v1/videos", modelName)
+		require.True(t, exists)
+		_, exists = registry.Generation().LookupEndpoint(http.MethodPost, "/v1/responses", modelName)
+		assert.False(t, exists)
+		schema, examples := plugin.Meta.UsageForModel(modelName)
+		assert.Equal(t, plugin.Meta.UsageSchema, schema)
+		require.Len(t, examples, len(wantExamples[modelName]), modelName)
+		for index, seconds := range wantExamples[modelName] {
+			assert.Len(t, examples[index].Facts, 1, modelName)
+			assert.EqualValues(t, seconds, examples[index].Facts["seconds"], modelName)
+			label, labelErr := common.Marshal(seconds)
+			require.NoError(t, labelErr)
+			assert.Equal(t, string(label)+"s", examples[index].Label, modelName)
+		}
+	}
+	soraSource, err := plugins.Source("sora")
+	require.NoError(t, err)
+	_, err = registry.Register(soraSource, pluginruntime.Options{})
+	require.NoError(t, err)
+	for _, modelName := range []string{"sora-2", "sora-2-pro"} {
+		binding, exists := registry.Generation().LookupEndpoint(http.MethodPost, "/v1/videos", modelName)
+		require.True(t, exists)
+		assert.Equal(t, "sora", binding.Plugin.Meta.Key)
+	}
+	const prompt = "  Synthetic reference scene\n保持提示词与素材顺序  "
+	decode := func(modelName string, request map[string]any) (map[string]any, error) {
+		value, decodeErr := plugin.Engine.CallPath(t.Context(), "protocols", []string{"openai_video", "decodeRequest"}, map[string]any{
+			"model": modelName, "body": map[string]any{"kind": "json", "value": request},
+		})
+		if decodeErr != nil {
+			return nil, decodeErr
+		}
+		return value.(map[string]any), nil
+	}
+	t.Run("normalizes every model default and duration alias before billing", func(t *testing.T) {
+		for _, modelName := range plugin.Meta.Models {
+			intent, decodeErr := decode(modelName, map[string]any{"model": modelName, "prompt": prompt})
+			require.NoError(t, decodeErr, modelName)
+			body := intent["requestBody"].(map[string]any)
+			want := 30
+			if strings.Contains(modelName, "2.0") || strings.HasPrefix(modelName, "sd20") || strings.HasPrefix(modelName, "sd2-") || modelName == "sd-20-903" || modelName == "sd-20-9/3/3-1" || modelName == "lec-rs-seedance-2-0-fast" {
+				want = 15
+			}
+			assert.EqualValues(t, want, body["seconds"], modelName)
+			assert.Equal(t, prompt, body["prompt"])
+			descriptor, buildErr := plugin.Engine.Call(t.Context(), "buildSubmitRequest", map[string]any{"model": modelName, "upstreamModel": modelName, "requestBody": body, "baseUrl": "https://hi.blackrxai.com", "apiKey": "synthetic-provider-key", "publicTaskId": "task_public_blackrx"})
+			require.NoError(t, buildErr)
+			wire := descriptor.(map[string]any)
+			assert.Equal(t, "https://hi.blackrxai.com/v1/videos", wire["url"], "model slashes belong in the body")
+			assert.Equal(t, modelName, wire["body"].(map[string]any)["model"])
+		}
+		intent, decodeErr := decode("bt-seedance-2.0", map[string]any{"prompt": prompt, "duration": "10"})
+		require.NoError(t, decodeErr)
+		body := intent["requestBody"].(map[string]any)
+		assert.EqualValues(t, 10, body["seconds"])
+		assert.NotContains(t, body, "duration")
+		facts, usageErr := plugin.Engine.Call(t.Context(), "extractUsage", map[string]any{"model": "bt-seedance-2.0", "requestBody": body})
+		require.NoError(t, usageErr)
+		cost, _, pricingErr := billingexpr.RunExprWithRequest(`tier("base", 1.5 / 7.3 + u("seconds") * 0.1 / 7.3)`, billingexpr.TokenParams{}, billingexpr.RequestInput{Usage: facts.(map[string]any)})
+		require.NoError(t, pricingErr)
+		assert.InDelta(t, 2.5, cost*7.3, 0.000000001, "10-second fixed-tariff model keeps its full supplier cost plus per-second margin")
+	})
+	t.Run("rejects unsupported quantities and conflicting material before upstream", func(t *testing.T) {
+		cases := []struct {
+			name, modelName, field string
+			value                  any
+		}{
+			{"fractional", "model_5", "seconds", 15.5}, {"zero", "model_5", "seconds", 0},
+			{"negative", "model_5", "seconds", -1}, {"oversized", "model_5", "seconds", uint64(math.MaxUint64)},
+			{"NaN string", "model_5", "seconds", "NaN"}, {"empty", "model_5", "seconds", ""},
+			{"boolean", "model_5", "seconds", true}, {"null", "model_5", "seconds", nil},
+			{"wrong fixed duration", "lec-mj-seedance-2-5-cd-720p", "seconds", 15},
+			{"wrong range duration", "model_5", "seconds", 14}, {"above range", "model_5", "seconds", 31},
+			{"batch", "model_5", "n", 2}, {"nested quantity bypass", "model_5", "metadata", map[string]any{"duration": 31}},
+			{"unsupported model", "video-sd25-720p", "seconds", 30},
+			{"invented size", "model_5", "size", "854x480"},
+			{"no material", "model_5", "gen_type", "reference_to_video"},
+			{"wrong URL shape", "model_5", "images", "https://cdn.example/1.png"},
+			{"data URL", "model_5", "images", []any{"data:image/png;base64,AA=="}},
+			{"credential URL", "model_5", "images", []any{"https://user:pass@cdn.example/1.png"}},
+			{"unsupported video references", "lec-mj-seedance-2-5-cd-720p", "video_urls", []any{"https://cdn.example/1.mp4"}},
+			{"image limit", "bt-seedance-2.0", "images", []any{"https://cdn.example/1.png", "https://cdn.example/2.png", "https://cdn.example/3.png", "https://cdn.example/4.png", "https://cdn.example/5.png", "https://cdn.example/6.png", "https://cdn.example/7.png", "https://cdn.example/8.png", "https://cdn.example/9.png"}},
+		}
+		for _, tc := range cases {
+			t.Run(tc.name, func(t *testing.T) {
+				request := map[string]any{"model": tc.modelName, "prompt": prompt}
+				request[tc.field] = tc.value
+				_, decodeErr := decode(tc.modelName, request)
+				require.Error(t, decodeErr)
+			})
+		}
+		_, decodeErr := decode("model_5", map[string]any{"prompt": prompt, "seconds": 15, "duration": 30})
+		require.ErrorContains(t, decodeErr, "must agree")
+		_, decodeErr = decode("model_5", map[string]any{"prompt": prompt, "images": []any{"https://cdn.example/1.png"}, "gen_type": "text_to_video"})
+		require.ErrorContains(t, decodeErr, "conflicts")
+		_, decodeErr = decode("bt-seedance-2.0", map[string]any{"prompt": prompt, "image_url": "https://cdn.example/first.png", "images": []any{"https://cdn.example/1.png", "https://cdn.example/2.png", "https://cdn.example/3.png", "https://cdn.example/4.png", "https://cdn.example/5.png", "https://cdn.example/6.png", "https://cdn.example/7.png", "https://cdn.example/8.png"}})
+		require.ErrorContains(t, decodeErr, "exceed")
+		_, decodeErr = plugin.Engine.CallPath(t.Context(), "protocols", []string{"openai_video", "decodeRequest"}, map[string]any{"model": "model_5", "body": map[string]any{"kind": "multipart", "fields": map[string][]string{"prompt": {prompt}, "seconds": {"30", "15"}}}})
+		require.ErrorContains(t, decodeErr, "must be provided once")
+	})
+
+	t.Run("legacy aliases preserve exact supported quantities and canonical requests without networking", func(t *testing.T) {
+		var networkCalls atomic.Int32
+		offline := pluginruntime.WithFetcher(t.Context(), func(context.Context, pluginruntime.FetchRequest) (pluginruntime.FetchResponse, error) {
+			networkCalls.Add(1)
+			return pluginruntime.FetchResponse{}, errors.New("network forbidden in compatibility regression")
+		})
+		for modelName, durationExamples := range wantExamples {
+			durations := durationExamples
+			if modelName == "model_5" || modelName == "video-sd25-480p" || modelName == "sd2.5-720p-x2" {
+				durations = nil
+				for seconds := 15; seconds <= 30; seconds++ {
+					durations = append(durations, float64(seconds))
+				}
+			}
+			for _, seconds := range durations {
+				canonical, canonicalErr := decode(modelName, map[string]any{"model": modelName, "prompt": prompt, "seconds": seconds, "size": "1280x720"})
+				require.NoError(t, canonicalErr)
+				legacy, legacyErr := plugin.Engine.CallPath(offline, "protocols", []string{"openai_video", "decodeRequest"}, map[string]any{
+					"model": modelName, "body": map[string]any{"kind": "json", "value": map[string]any{
+						"model": modelName, "prompt": prompt, "seconds": seconds, "duration": seconds,
+						"size": "1280x720", "resolution": "1280x720", "ratio": "16:9", "aspect_ratio": "16:9", "metadata": map[string]any{"ratio": "16:9"},
+					}},
+				})
+				require.NoError(t, legacyErr, "%s %.0fs", modelName, seconds)
+				assert.Equal(t, canonical, legacy, "%s %.0fs must not change identity, duration or material", modelName, seconds)
+				body := legacy.(map[string]any)["requestBody"].(map[string]any)
+				ctx := map[string]any{"model": modelName, "upstreamModel": modelName, "requestBody": body, "baseUrl": "https://no-network.invalid", "apiKey": "synthetic", "publicTaskId": "legacy_task"}
+				facts, usageErr := plugin.Engine.Call(offline, "extractUsage", ctx)
+				require.NoError(t, usageErr)
+				assert.EqualValues(t, seconds, facts.(map[string]any)["seconds"])
+				descriptor, buildErr := plugin.Engine.Call(offline, "buildSubmitRequest", ctx)
+				require.NoError(t, buildErr)
+				assert.EqualValues(t, seconds, descriptor.(map[string]any)["body"].(map[string]any)["seconds"])
+			}
+		}
+		assert.Zero(t, networkCalls.Load())
+	})
+	t.Run("only provably equivalent legacy dimensions collapse", func(t *testing.T) {
+		cases := []struct {
+			name   string
+			fields map[string]any
+			want   string
+		}{
+			{"resolution alias", map[string]any{"resolution": "720x1280"}, "720x1280"},
+			{"landscape ratio", map[string]any{"ratio": "16:9", "aspect_ratio": "32:18"}, "1280x720"},
+			{"portrait ratio", map[string]any{"ratio": "9:16"}, "720x1280"},
+			{"exact tall ratio", map[string]any{"ratio": "4:7"}, "1024x1792"},
+			{"explicit 720p orientation", map[string]any{"size": "720P", "resolution": "720P", "ratio": "16:9"}, "1280x720"},
+			{"720p matches explicit dimensions", map[string]any{"size": "720x1280", "resolution": "720p"}, "720x1280"},
+		}
+		for _, tc := range cases {
+			t.Run(tc.name, func(t *testing.T) {
+				request := map[string]any{"prompt": prompt, "seconds": 15}
+				for key, value := range tc.fields {
+					request[key] = value
+				}
+				intent, decodeErr := decode("model_5", request)
+				require.NoError(t, decodeErr)
+				assert.Equal(t, tc.want, intent["requestBody"].(map[string]any)["size"])
+			})
+		}
+		invalid := []map[string]any{
+			{"seconds": 4}, {"seconds": 15, "duration": 30},
+			{"size": "1280x720", "resolution": "720x1280"}, {"size": "720P"},
+			{"size": "1024x1792", "ratio": "9:16"}, {"ratio": "adaptive"}, {"ratio": "1:1"},
+			{"ratio": "16:9", "aspect_ratio": "9:16"}, {"ratio": "16:9", "metadata": map[string]any{"ratio": "9:16"}},
+			{"ratio": nil}, {"resolution": 720}, {"ratio": "9999999999999999:1"},
+			{"metadata": map[string]any{"duration": 30}}, {"metadata": map[string]any{"n": 2}},
+			{"metadata": map[string]any{"parameters": map[string]any{"duration": 30}}}, {"unknown": true},
+		}
+		for _, fields := range invalid {
+			request := map[string]any{"prompt": prompt, "seconds": 15}
+			for key, value := range fields {
+				request[key] = value
+			}
+			_, decodeErr := decode("model_5", request)
+			require.Error(t, decodeErr, "%v", fields)
+		}
+	})
+	t.Run("strict legacy reference metadata keeps order and never silently discards material", func(t *testing.T) {
+		first, last, image := "https://cdn.example/first.png", "https://cdn.example/last.png", "https://cdn.example/ref.png"
+		metadata := map[string]any{
+			"first_frame_image": first, "last_frame_image": last,
+			"content":         []any{map[string]any{"type": "text", "text": prompt}, map[string]any{"type": "image_url", "role": "reference_image", "image_url": map[string]any{"url": image}}},
+			"reference_video": []any{"https://cdn.example/ref.mp4"}, "reference_audio": []any{"https://cdn.example/ref.wav"},
+		}
+		intent, decodeErr := decode("model_5", map[string]any{"prompt": prompt, "seconds": 15, "images": []any{first, last}, "metadata": metadata})
+		require.NoError(t, decodeErr)
+		body := intent["requestBody"].(map[string]any)
+		assert.Equal(t, []any{first, last, image}, body["image_urls"], "duplicate positional frames count once and retain their order")
+		assert.Equal(t, []any{"https://cdn.example/ref.mp4"}, body["video_urls"])
+		assert.Equal(t, []any{"https://cdn.example/ref.wav"}, body["audio_urls"])
+		assert.Equal(t, "reference_to_video", body["gen_type"])
+		assert.NotContains(t, body, "metadata")
+		badMetadata := []map[string]any{
+			{"last_frame_image": last},
+			{"first_frame_image": first}, // The request below deliberately disagrees with the positional frame.
+			{"content": []any{map[string]any{"type": "text", "text": "changed prompt"}, map[string]any{"type": "image_url", "role": "reference_image", "image_url": map[string]any{"url": image}}}},
+			{"content": []any{map[string]any{"type": "text", "text": prompt}, map[string]any{"type": "video_url", "role": "reference_video", "video_url": map[string]any{"url": "https://cdn.example/ref.mp4"}}}},
+			{"content": []any{map[string]any{"type": "text", "text": prompt}, map[string]any{"type": "image_url", "role": "reference_image", "image_url": map[string]any{"url": image, "detail": "auto"}}}},
+			{"reference_audio": "https://cdn.example/ref.wav"},
+			{"first_frame_image": "data:image/png;base64,AA=="},
+			{"reference_audio": []any{"data:audio/wav;base64,AA=="}},
+		}
+		for _, value := range badMetadata {
+			_, decodeErr := decode("model_5", map[string]any{"prompt": prompt, "seconds": 15, "images": []any{last}, "metadata": value})
+			require.Error(t, decodeErr, "%v", value)
+		}
+		_, decodeErr = decode("lec-mj-seedance-2-5-cd-720p", map[string]any{"prompt": prompt, "metadata": map[string]any{"reference_video": []any{"https://cdn.example/ref.mp4"}}})
+		require.ErrorContains(t, decodeErr, "exceed")
+	})
+
+	const providerTaskID = "supplier/video?private"
+	const modelName = "k2-sd2.5-720p"
+	var providerCalls atomic.Int32
+	var capturedJSON map[string]any
+	var capturedFields map[string][]string
+	var capturedFiles map[string][]string
+	var cdnCalls atomic.Int32
+	cdn := httptest.NewTLSServer(http.HandlerFunc(func(writer http.ResponseWriter, request *http.Request) {
+		cdnCalls.Add(1)
+		assert.Equal(t, "/video.mp4", request.URL.Path)
+		assert.Equal(t, "signature=synthetic", request.URL.RawQuery)
+		assert.Empty(t, request.Header.Get("Authorization"))
+		assert.Empty(t, request.Header.Get("Cookie"))
+		writer.Header().Set("Content-Type", "video/mp4")
+		_, _ = io.WriteString(writer, "synthetic-video-content")
+	}))
+	defer cdn.Close()
+	provider := httptest.NewServer(http.HandlerFunc(func(writer http.ResponseWriter, request *http.Request) {
+		providerCalls.Add(1)
+		assert.Equal(t, "Bearer synthetic-provider-key", request.Header.Get("Authorization"))
+		writer.Header().Set("Content-Type", "application/json")
+		switch {
+		case request.Method == http.MethodPost && request.URL.Path == "/v1/videos":
+			assert.Equal(t, "task_public_blackrx", request.Header.Get("Idempotency-Key"))
+			if strings.HasPrefix(request.Header.Get("Content-Type"), "multipart/form-data") {
+				require.NoError(t, request.ParseMultipartForm(1024*1024))
+				defer request.MultipartForm.RemoveAll()
+				capturedFields = request.MultipartForm.Value
+				capturedFiles = map[string][]string{}
+				for field, files := range request.MultipartForm.File {
+					for _, file := range files {
+						opened, openErr := file.Open()
+						require.NoError(t, openErr)
+						content, readErr := io.ReadAll(opened)
+						require.NoError(t, readErr)
+						require.NoError(t, opened.Close())
+						capturedFiles[field] = append(capturedFiles[field], string(content))
+					}
+				}
+			} else {
+				require.NoError(t, common.DecodeJson(request.Body, &capturedJSON))
+			}
+			writer.WriteHeader(http.StatusAccepted)
+			_, _ = io.WriteString(writer, `{"id":"supplier/video?private","object":"video","status":"queued","seconds":30,"size":"1280x720"}`)
+		case request.Method == http.MethodGet && request.URL.EscapedPath() == "/v1/videos/supplier%2Fvideo%3Fprivate":
+			assert.Empty(t, request.URL.RawQuery)
+			_, _ = io.WriteString(writer, `{"id":"supplier/video?private","status":"completed","seconds":1,"size":"1280x720","metadata":{"private":"discard"}}`)
+		case request.URL.EscapedPath() == "/v1/videos/supplier%2Fvideo%3Fprivate/content":
+			assert.Empty(t, request.URL.RawQuery)
+			if request.Method == http.MethodHead {
+				writer.Header().Set("Content-Type", "text/html")
+				_, _ = io.WriteString(writer, "<html>Vendor application</html>")
+				return
+			}
+			assert.Equal(t, http.MethodGet, request.Method)
+			http.Redirect(writer, request, cdn.URL+"/video.mp4?signature=synthetic", http.StatusFound)
+		default:
+			http.NotFound(writer, request)
+		}
+	}))
+	defer provider.Close()
+	newRequest := func(body map[string]any, request *http.Request) (*TaskAdaptor, *gin.Context, *relaycommon.RelayInfo) {
+		info := &relaycommon.RelayInfo{ChannelMeta: &relaycommon.ChannelMeta{ChannelType: constant.ChannelTypeTaskPlugin, ChannelBaseUrl: provider.URL, ApiKey: "synthetic-provider-key", UpstreamModelName: modelName}, OriginModelName: modelName, TaskRelayInfo: &relaycommon.TaskRelayInfo{PublicTaskID: "task_public_blackrx"}}
+		adaptor := New(plugin)
+		adaptor.Init(info)
+		c, _ := gin.CreateTestContext(httptest.NewRecorder())
+		c.Request = request
+		c.Request.Header.Set("Authorization", "Bearer client-secret-never-forward")
+		c.Request.Header.Set("Idempotency-Key", "client-controlled-never-forward")
+		c.Set(pluginruntime.ContextKeyPinnedEndpoint, pluginruntime.PinnedEndpoint{Plugin: plugin, Protocol: "openai_video", Model: modelName})
+		c.Set(pluginruntime.ContextKeyProtocolRequest, pluginruntime.ProtocolRequestContext{RouteRequestContext: pluginruntime.RouteRequestContext{Body: body}, Protocol: "openai_video", Model: modelName})
+		return adaptor, c, info
+	}
+	t.Run("JSON references survive canonicalization and accepted task stays queryable", func(t *testing.T) {
+		request := map[string]any{"model": modelName, "prompt": prompt, "duration": "30", "size": "1280x720", "image_url": "https://cdn.example/first.png", "image_urls": []any{"https://cdn.example/second.png"}, "images": []any{"https://cdn.example/third.png"}, "videos": []any{"https://cdn.example/first.mp4"}, "video_urls": []any{"/media/second.mp4"}, "audios": []any{"https://cdn.example/first.mp3"}, "audio_urls": []any{"/media/second.mp3"}}
+		adaptor, c, info := newRequest(map[string]any{"kind": "json", "value": request}, httptest.NewRequest(http.MethodPost, "/v1/videos", nil))
+		require.Nil(t, adaptor.ValidateRequestAndSetAction(c, info))
+		facts, usageErr := adaptor.ExtractUsageFactsValidated(c, info)
+		require.NoError(t, usageErr)
+		assert.Equal(t, map[string]any{"seconds": 30.0}, facts)
+		body, buildErr := adaptor.BuildRequestBody(c, info)
+		require.NoError(t, buildErr)
+		assert.Zero(t, providerCalls.Load())
+		response, submitErr := adaptor.DoRequest(c, info, body)
+		require.NoError(t, submitErr)
+		require.Equal(t, http.StatusAccepted, response.StatusCode)
+		submitted, taskErr := adaptor.ParseResponse(c, response, info)
+		require.Nil(t, taskErr)
+		assert.Equal(t, providerTaskID, submitted.UpstreamTaskID)
+		assert.Nil(t, submitted.Immediate)
+		assert.Equal(t, []any{"https://cdn.example/first.png", "https://cdn.example/second.png", "https://cdn.example/third.png"}, capturedJSON["image_urls"])
+		assert.Equal(t, []any{"/media/second.mp4", "https://cdn.example/first.mp4"}, capturedJSON["video_urls"])
+		assert.Equal(t, []any{"/media/second.mp3", "https://cdn.example/first.mp3"}, capturedJSON["audio_urls"])
+		assert.Equal(t, prompt, capturedJSON["prompt"])
+		assert.Equal(t, "reference_to_video", capturedJSON["gen_type"])
+		assert.Len(t, capturedJSON, 8)
+		task := &model.Task{TaskID: "task_public_blackrx", Platform: "blackrxai-video", Status: model.TaskStatusSuccess, Properties: model.Properties{OriginModelName: modelName, UpstreamModelName: modelName}, PrivateData: model.TaskPrivateData{UpstreamTaskID: providerTaskID}}
+		queried, queryErr := adaptor.FetchTask(provider.URL, "synthetic-provider-key", task, "")
+		require.NoError(t, queryErr)
+		resultBody, readErr := io.ReadAll(queried.Body)
+		require.NoError(t, readErr)
+		require.NoError(t, queried.Body.Close())
+		result, resultErr := adaptor.ParseTaskResult(task, queried, resultBody)
+		require.NoError(t, resultErr)
+		assert.Equal(t, "SUCCESS", result.Status)
+		assert.Empty(t, result.UsageFacts, "supplier response duration must not change the selected fixed tariff")
+		task.Data = resultBody
+		rendered, renderErr := adaptor.ConvertToOpenAIVideo(task)
+		require.NoError(t, renderErr)
+		var public map[string]any
+		require.NoError(t, common.Unmarshal(rendered, &public))
+		assert.Equal(t, task.TaskID, public["id"])
+		assert.Equal(t, "completed", public["status"])
+		assert.NotContains(t, public, "metadata")
+		assert.NotContains(t, public, "seconds", "invalid upstream duration cannot be advertised as this model's tariff")
+		assert.NotContains(t, string(rendered), providerTaskID)
+		artifacts, artifactErr := adaptor.ListArtifacts(task)
+		require.NoError(t, artifactErr)
+		require.Equal(t, []channel.TaskArtifact{{Key: "video", Type: "video", MimeType: "video/mp4"}}, artifacts)
+		for _, method := range []string{http.MethodGet, http.MethodHead} {
+			previousCDNCalls := cdnCalls.Load()
+			descriptor, contentErr := adaptor.BuildContentRequest(t.Context(), task, "video", channel.TaskArtifactClientRequest{Method: method})
+			require.NoError(t, contentErr)
+			assert.Equal(t, previousCDNCalls, cdnCalls.Load(), "authenticated lookup must not follow the CDN redirect")
+			assert.Equal(t, cdn.URL+"/video.mp4?signature=synthetic", descriptor.URL)
+			assert.Equal(t, method, descriptor.Method)
+			assert.True(t, descriptor.Credentialless)
+			assert.Empty(t, descriptor.Headers, "provider credentials must not reach signed CDN URLs")
+			assert.Empty(t, descriptor.Body)
+			contentRequest, requestErr := http.NewRequestWithContext(t.Context(), descriptor.Method, descriptor.URL, nil)
+			require.NoError(t, requestErr)
+			contentResponse, requestErr := cdn.Client().Do(contentRequest)
+			require.NoError(t, requestErr)
+			require.Equal(t, http.StatusOK, contentResponse.StatusCode)
+			assert.Equal(t, "video/mp4", contentResponse.Header.Get("Content-Type"), "HEAD must reach CDN media instead of the provider HTML application")
+			content, readErr := io.ReadAll(contentResponse.Body)
+			require.NoError(t, readErr)
+			require.NoError(t, contentResponse.Body.Close())
+			if method == http.MethodGet {
+				assert.Equal(t, "synthetic-video-content", string(content))
+			} else {
+				assert.Empty(t, content)
+			}
+		}
+	})
+	t.Run("download lookup rejects absent or unsafe redirects and HTML success", func(t *testing.T) {
+		for _, tc := range []struct {
+			name, location string
+			status         int
+		}{
+			{"missing location", "", http.StatusFound},
+			{"relative location", "/media/video.mp4", http.StatusFound},
+			{"insecure location", "http://cdn.example/video.mp4", http.StatusFound},
+			{"unsupported scheme", "data:video/mp4;base64,AAAA", http.StatusFound},
+			{"embedded credentials", "https://user:secret@cdn.example/video.mp4", http.StatusFound},
+			{"fragment", "https://cdn.example/video.mp4#fragment", http.StatusFound},
+			{"backslash", `https://cdn.example\private/video.mp4`, http.StatusFound},
+			{"HTML instead of redirect", "https://cdn.example/video.mp4", http.StatusOK},
+			{"upstream failure", "https://cdn.example/video.mp4", http.StatusServiceUnavailable},
+		} {
+			t.Run(tc.name, func(t *testing.T) {
+				lookup := httptest.NewServer(http.HandlerFunc(func(writer http.ResponseWriter, request *http.Request) {
+					assert.Equal(t, http.MethodGet, request.Method, "even HEAD clients must resolve with vendor GET")
+					assert.Equal(t, "/v1/videos/completed-task/content", request.URL.Path)
+					assert.Equal(t, "Bearer synthetic-provider-key", request.Header.Get("Authorization"))
+					writer.Header().Set("Content-Type", "text/html")
+					if tc.location != "" {
+						writer.Header().Set("Location", tc.location)
+					}
+					writer.WriteHeader(tc.status)
+					_, _ = io.WriteString(writer, "<html>Vendor application</html>")
+				}))
+				defer lookup.Close()
+				adaptor := New(plugin)
+				adaptor.Init(&relaycommon.RelayInfo{ChannelMeta: &relaycommon.ChannelMeta{ChannelBaseUrl: lookup.URL, ApiKey: "synthetic-provider-key"}})
+				descriptor, contentErr := adaptor.BuildContentRequest(t.Context(), &model.Task{TaskID: "public-task", Status: model.TaskStatusSuccess, Data: []byte(`{}`), PrivateData: model.TaskPrivateData{UpstreamTaskID: "completed-task"}}, "video", channel.TaskArtifactClientRequest{Method: http.MethodHead})
+				require.ErrorContains(t, contentErr, "Video download URL is unavailable")
+				assert.Nil(t, descriptor)
+				assert.NotContains(t, contentErr.Error(), "synthetic-provider-key")
+				if tc.location != "" {
+					assert.NotContains(t, contentErr.Error(), tc.location)
+				}
+			})
+		}
+	})
+	t.Run("multipart preserves repeated URL fields and every distinct opaque file", func(t *testing.T) {
+		var input bytes.Buffer
+		writer := multipart.NewWriter(&input)
+		fields := map[string][]string{"model": {modelName}, "prompt": {prompt}, "seconds": {"30"}, "duration": {"30"}, "size": {"1280x720"}, "resolution": {"1280x720"}, "ratio": {"16:9"}, "aspect_ratio": {"16:9"}, "image_url": {"https://cdn.example/single.png"}, "image_urls": {"https://cdn.example/one.png", "https://cdn.example/two.png"}, "video_urls": {"https://cdn.example/one.mp4", "https://cdn.example/two.mp4"}, "audio_urls": {"/media/one.mp3", "/media/two.mp3"}}
+		for field, values := range fields {
+			for _, value := range values {
+				require.NoError(t, writer.WriteField(field, value))
+			}
+		}
+		fileSpecs := []struct{ field, filename, data string }{{"images", "one.png", "image-one"}, {"images", "two.png", "image-two"}, {"input_reference", "first.png", "image-first"}, {"videos", "ref.mp4", "video-one"}, {"audios", "ref.mp3", "audio-one"}}
+		files := make([]map[string]any, 0, len(fileSpecs))
+		fileIndexes := map[string]int{}
+		for _, spec := range fileSpecs {
+			part, partErr := writer.CreateFormFile(spec.field, spec.filename)
+			require.NoError(t, partErr)
+			_, partErr = io.WriteString(part, spec.data)
+			require.NoError(t, partErr)
+			files = append(files, map[string]any{"ref": pluginruntime.FileReference(spec.field, fileIndexes[spec.field]), "field": spec.field, "filename": spec.filename, "mimeType": "application/octet-stream", "size": len(spec.data)})
+			fileIndexes[spec.field]++
+		}
+		require.NoError(t, writer.Close())
+		request := httptest.NewRequest(http.MethodPost, "/v1/videos", bytes.NewReader(input.Bytes()))
+		request.Header.Set("Content-Type", writer.FormDataContentType())
+		adaptor, c, info := newRequest(map[string]any{"kind": "multipart", "fields": fields, "files": files}, request)
+		require.Nil(t, adaptor.ValidateRequestAndSetAction(c, info))
+		facts, usageErr := adaptor.ExtractUsageFactsValidated(c, info)
+		require.NoError(t, usageErr)
+		assert.Equal(t, map[string]any{"seconds": 30.0}, facts)
+		body, buildErr := adaptor.BuildRequestBody(c, info)
+		require.NoError(t, buildErr)
+		response, submitErr := adaptor.DoRequest(c, info, body)
+		require.NoError(t, submitErr)
+		_, taskErr := adaptor.ParseResponse(c, response, info)
+		require.Nil(t, taskErr)
+		assert.Equal(t, []string{"https://cdn.example/single.png", "https://cdn.example/one.png", "https://cdn.example/two.png"}, capturedFields["image_urls"])
+		assert.Equal(t, fields["video_urls"], capturedFields["video_urls"])
+		assert.Equal(t, fields["audio_urls"], capturedFields["audio_urls"])
+		assert.Equal(t, []string{"image-first", "image-one", "image-two"}, capturedFiles["images"])
+		assert.Equal(t, []string{"video-one"}, capturedFiles["videos"])
+		assert.Equal(t, []string{"audio-one"}, capturedFiles["audios"])
+		assert.NotContains(t, capturedFields, "referenceFiles")
+		assert.NotContains(t, capturedFields, "duration")
+		assert.NotContains(t, capturedFields, "resolution")
+		assert.NotContains(t, capturedFields, "ratio")
+		assert.NotContains(t, capturedFields, "aspect_ratio")
+		assert.NotContains(t, capturedFields, "metadata")
+	})
+	t.Run("unknown statuses stay unknown and failures enter the host refund path", func(t *testing.T) {
+		for _, tc := range []struct{ status, want string }{{"queued", "QUEUED"}, {"in_progress", "IN_PROGRESS"}, {"completed", "SUCCESS"}, {"failed", "FAILURE"}, {"cancelled", "FAILURE"}, {"unexpected", "UNKNOWN"}, {"__proto__", "UNKNOWN"}} {
+			value, parseErr := plugin.Engine.Call(t.Context(), "parseTaskResult", map[string]any{"taskId": providerTaskID}, map[string]any{"id": providerTaskID, "status": tc.status})
+			require.NoError(t, parseErr)
+			assert.Equal(t, tc.want, value.(map[string]any)["status"])
+		}
+	})
+	t.Run("accepted task IDs survive missing or new initial statuses", func(t *testing.T) {
+		for _, status := range []any{nil, "new_provider_state"} {
+			body := map[string]any{"id": providerTaskID, "object": "video"}
+			if status != nil {
+				body["status"] = status
+			}
+			accepted, parseErr := plugin.Engine.Call(t.Context(), "parseSubmitResponse", map[string]any{}, map[string]any{"statusCode": http.StatusAccepted, "body": body})
+			require.NoError(t, parseErr)
+			assert.Equal(t, providerTaskID, accepted.(map[string]any)["taskId"])
+			assert.Equal(t, body, accepted.(map[string]any)["taskData"])
+			assert.NotContains(t, accepted.(map[string]any), "immediate")
+			queried, queryErr := plugin.Engine.Call(t.Context(), "parseTaskResult", map[string]any{"taskId": providerTaskID}, body)
+			require.NoError(t, queryErr)
+			assert.Equal(t, "UNKNOWN", queried.(map[string]any)["status"], "acceptance must not invent a successful or in-progress state")
+		}
+		for _, id := range []any{nil, "", "   ", 42} {
+			_, parseErr := plugin.Engine.Call(t.Context(), "parseSubmitResponse", map[string]any{}, map[string]any{"statusCode": http.StatusAccepted, "body": map[string]any{"id": id, "status": "queued"}})
+			require.Error(t, parseErr)
+		}
+	})
+}

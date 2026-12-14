@@ -1,0 +1,54 @@
+.account-page { padding-bottom:80rpx; }
+
+.tabs { display:flex; gap:10rpx; margin-top:30rpx; }
+
+.tabs button { flex:1; padding:18rpx 6rpx; font-size:24rpx; color:#687263; background:#eeefe7; border-radius:12rpx; }
+
+.tabs .selected { color:#fffefa; background:#234e40; }
+
+.section-title { font-size:32rpx; font-weight:600; }
+
+.source-heading { font-size:28rpx; font-weight:600; }
+
+.balance { font-size:72rpx; font-weight:650; margin:20rpx 0 30rpx; color:#234e40; }
+
+.grid { display:flex; flex-wrap:wrap; gap:24rpx; font-size:25rpx; color:#687263; }
+
+.grid>view { width:44%; }
+.grid>view>view { margin-top:10rpx; color:#1e2823; font-size:31rpx; }
+
+.record { padding:24rpx 0; border-bottom:1rpx solid #eeefe7; word-break:break-all; }
+.record:last-child { border-bottom:0; }
+
+.price { color:#234e40; font-size:36rpx; font-weight:600; }
+.chosen { border:2rpx solid #234e40; background:#f6f4ef; }
+
+.input { display:block; width:100%; min-height:84rpx; padding:20rpx; border-radius:12rpx; background:#f6f4ef; font-size:27rpx; }
+
+.agreement { display:flex; gap:12rpx; align-items:flex-start; padding-top:26rpx; font-size:26rpx; line-height:1.7; word-break:break-all; }
+
+.agreement checkbox { flex-shrink:0; }
+.actions { display:flex; flex-wrap:wrap; gap:16rpx; margin-top:24rpx; }
+.actions button { flex:1; min-width:190rpx; font-size:25rpx; padding:20rpx 14rpx; }
+
+.pager { display:flex; align-items:center; justify-content:space-between; gap:15rpx; font-size:24rpx; padding-top:20rpx; }
+.pager button { font-size:24rpx; background:transparent; }
+
+.title-form { padding-top:24rpx; }
+.record button.link { padding:10rpx 0; font-size:25rpx; background:transparent; }
+
+
+.card{margin-top:32rpx;padding:30rpx 0;background:transparent;border:0;border-top:1rpx solid #dfdfd5;border-radius:0}
+
+.section-title{font-size:30rpx;font-weight:600;letter-spacing:1rpx}
+.small-muted{color:#75806e;line-height:1.75}
+.setting-row{min-height:84rpx;padding:20rpx 0;border-bottom-color:#dfdfd5}
+.setting-cell{background:#eeefe7;border-radius:8rpx}
+.notice,.receipt{border:0;border-left:3rpx solid #84957c;border-radius:0;background:#eeefe7;color:#4b5e49}
+.preview-panel{border:1rpx solid #dfdfd5}
+.actions>button{min-height:72rpx}
+
+
+.balance,.price,.grid>view>view{min-width:0;overflow-wrap:anywhere;word-break:break-word}.row>text{min-width:0;overflow-wrap:anywhere;word-break:break-word}.row>button,.pager>button{flex-shrink:0}
+
+.recharge-amount-input { font-size:40rpx; font-weight:600; min-height:96rpx; }

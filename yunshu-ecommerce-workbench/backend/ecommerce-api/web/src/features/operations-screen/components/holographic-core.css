@@ -1,0 +1,101 @@
+/*
+Copyright (C) 2023-2026 QuantumNous
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as
+published by the Free Software Foundation, either version 3 of the
+License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+For commercial licensing, please contact support@quantumnous.com
+*/
+/* Real operational readouts, without holographic decoration. */
+.operations-screen .ops-holo-core {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 20px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  color: var(--foreground);
+  background: var(--card);
+  box-shadow: var(--shadow-sm);
+}
+.operations-screen .ops-holo-stage {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+}
+.operations-screen .ops-holo-accent,
+.operations-screen .ops-holo-readout__rule {
+  display: none;
+}
+.operations-screen .ops-holo-readout {
+  min-width: 0;
+}
+.operations-screen .ops-holo-label {
+  margin: 0 0 8px;
+  color: var(--muted-foreground);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+.operations-screen .ops-holo-value {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: clamp(30px, 3vw, 42px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+}
+.operations-screen .ops-holo-eyebrow {
+  margin-top: 8px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+.operations-screen .ops-holo-telemetry {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 24px;
+  align-content: center;
+  margin: 0;
+}
+.operations-screen .ops-holo-stat {
+  min-width: 0;
+}
+.operations-screen .ops-holo-stat dt {
+  color: var(--muted-foreground);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.operations-screen .ops-holo-stat dd {
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+}
+.operations-screen .ops-holo-note {
+  grid-column: 1 / -1;
+  max-width: 75ch;
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 14px;
+  line-height: 1.5;
+}
+@media (max-width: 680px) {
+  .operations-screen .ops-holo-core {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 16px;
+  }
+}

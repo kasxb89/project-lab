@@ -1,0 +1,48 @@
+.agent-cloud .agc-approval-menu:has(.agpref-panel){width:670px;height:auto;max-height:min(560px,calc(100dvh - 120px));padding:12px;overflow:auto;border-radius:12px;left:-8px}
+.agpref-panel{display:grid;grid-template-columns:228px minmax(0,1fr);gap:32px;font-size:12px}
+.agpref-left,.agpref-content{min-width:0}.agpref-tabs{display:flex;border-radius:7px;background:#f8f8f8;padding:2px}.agent-cloud .agpref-tabs button{flex:1;padding:8px 2px;font-size:12px;line-height:16px;font-weight:400;border-radius:6px;white-space:nowrap}.agent-cloud .agpref-tabs [aria-selected=true]{background:#ededed;color:#171717;font-weight:500}.agpref-model-label{color:#777;font-size:10px;line-height:15px;font-weight:600;letter-spacing:1.2px;margin:14px 0 10px}.agpref-models{display:flex;flex-direction:column;gap:6px}.agent-cloud .agpref-models>button{display:flex;align-items:center;gap:10px;text-align:left;background:#f8f8f8;border-radius:9px;padding:12px;width:100%;min-height:52px}.agent-cloud .agpref-models>button.selected,.agent-cloud .agpref-models>button[aria-pressed=true]{background:#ededed}.agpref-models>button>span:not(.agpref-model-mark){display:block;flex:1;min-width:0}.agpref-models>button>svg,.agpref-models>button>.agpref-model-mark{flex:none}.agent-cloud .agpref-models strong{display:block;font-size:12px;line-height:18px;font-weight:600;overflow-wrap:anywhere}.agent-cloud .agpref-models small{display:block;font-size:11px;line-height:16.5px;font-weight:500;color:#888;margin:0;white-space:normal;word-break:normal;overflow-wrap:normal;text-wrap:pretty}.agpref-model-mark{font-size:20px;line-height:22px;width:20px;text-align:center}.agpref-content{padding:1px 0 0}.agpref-content fieldset{border:0;padding:0;margin:0 0 18px;min-width:0}.agpref-content legend{font-size:10px;line-height:15px;font-weight:600;letter-spacing:1.2px;color:#737373;margin-bottom:8px;padding:0}.agpref-content fieldset>div{display:flex;background:#f8f8f8;border-radius:8px;padding:2px;gap:2px}.agent-cloud .agpref-content fieldset button{flex:1;min-width:0;font-size:11px;line-height:11px;font-weight:600;letter-spacing:-.275px;padding:7px 3px;border-radius:7px}.agent-cloud .agpref-content fieldset button[aria-pressed=true]{background:#ededed;color:#171717;font-weight:600}.agpref-ratios>div{min-height:70px;align-items:stretch}.agent-cloud .agpref-ratios button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:6px 2px}.agpref-ratio-shape{display:block;max-width:100%;border:1px solid #707070;border-radius:9px;flex:none}.agpref-ratio-shape.smart{width:32px;height:32px;border-style:dashed}.agent-cloud .agpref-ratios small{font-size:9px;line-height:9px;font-weight:600;color:#666;margin:0}.agent-cloud .agpref-ratios button:has(.agpref-ratio-shape.smart) small{line-height:13.5px}.agpref-duration legend{width:100%}.agpref-duration legend span{float:right;color:#333}.agpref-duration input[type=range]{width:100%;height:18px;margin:4px 0 0;accent-color:#222;cursor:pointer}.agpref-duration input:disabled{cursor:default}.agpref-note{font-size:11px;color:#999;line-height:18px;margin:14px 0 0}.agpref-error{font-size:11px;color:#b34a3b;line-height:18px;margin:9px 0}.agent-cloud .agpref-error button{display:block;margin-top:6px;text-decoration:underline}.agpref-approval-content>p{font-size:12px;color:#909090;line-height:18px;margin:4px 0 8px}.agpref-approval-content>[role=radiogroup]>button{display:flex;align-items:center;gap:10px;text-align:left;width:100%;padding:9px 7px!important;border-radius:6px;min-height:58px}.agpref-approval-content>[role=radiogroup]>button>span{flex:1}.agpref-approval-content>[role=radiogroup]>button:hover{background:#f7f7f7}.agpref-approval-content>[role=radiogroup]>button>svg{flex:none}.agpref-approval-content>[role=radiogroup] .automatic,.agpref-approval-content>[role=radiogroup] .automatic small{color:#d89b7a}.agc-director-result{margin-top:14px;position:relative}.agc-director-result>h3{font-size:15px;font-weight:500;margin:0 0 12px}.agc-director-result .dc-script{margin:0}.agc-director-result>.agc-message-copy{margin-top:10px}
+@media(max-width:760px){.agent-cloud .agc-approval-menu:has(.agpref-panel){position:fixed;left:12px;right:12px;bottom:105px;width:auto;max-height:calc(100dvh - 150px)}.agpref-panel{grid-template-columns:180px minmax(0,1fr);gap:16px}.agpref-tabs button{font-size:12px!important}.agent-cloud .agpref-models>button{padding:9px;gap:6px}}
+@media(max-width:520px){.agpref-panel{display:flex;flex-direction:column;gap:16px}.agpref-models{max-height:155px;overflow:auto}.agpref-model-label{margin-top:12px}.agpref-content fieldset{margin-bottom:12px}.agpref-note{margin-top:8px}.agent-cloud .agpref-tabs button{font-size:12px!important}}
+/* Keep the centered new-task composer from placing a tall model list above
+   the viewport; model options remain independently scrollable like the source. */
+@media(min-width:761px){.agpref-tab-video{min-height:356px}.agpref-tab-image{min-height:356px}.agpref-models{max-height:286px;overflow:auto}.agent-cloud .agc-composer-wrap:not(.with-conversation) .agc-approval-menu:has(.agpref-panel){max-height:min(382px,calc(50dvh + 16px))}}
+@media(min-width:761px) and (max-width:1100px){.agent-cloud .agc-approval-menu:has(.agpref-panel),.agent-cloud .agc-composer-wrap:not(.with-conversation) .agc-approval-menu:has(.agpref-panel){position:fixed;left:max(12px,calc((100vw - 670px)/2));bottom:105px;width:min(670px,calc(100vw - 24px));max-height:calc(100dvh - 140px)}}
+
+/* Source preference capture 2026-10-26: approval shares the full panel width;
+   only model preferences use the left model list and right parameter column. */
+.agpref-tab-approval{display:block;min-height:356px}
+.agpref-tab-approval .agpref-tabs{width:228px;max-width:100%;margin-bottom:14px}
+.agpref-approval-content{padding-top:0}
+.agpref-approval-content>p{margin:0 0 8px}
+.agpref-approval-content>[role=radiogroup]{display:flex;flex-direction:column;gap:6px}
+.agent-cloud .agpref-approval-content>[role=radiogroup]>button{min-height:52px;padding:7px!important;background:#f8f8f8;border-radius:9px}
+.agent-cloud .agpref-approval-content>[role=radiogroup]>button[aria-checked=true]{background:#ededed}
+.agent-cloud .agpref-approval-content>[role=radiogroup]>button>.source-icon{flex:none;width:20px;height:20px}
+.agpref-content>.creation-model-parameters{border:0;padding:0;background:transparent;max-height:456px;overflow:auto;overscroll-behavior:contain}
+.agpref-content .creation-model-parameter>small{display:block;color:#909090;font-size:11px;line-height:17px;margin-top:5px}
+.agpref-content .creation-model-parameter legend{font-size:10px;line-height:15px;font-weight:600;letter-spacing:1.2px}
+.agpref-content .creation-model-parameter .replica-setting-options{flex-wrap:wrap}
+@media(min-width:761px){.agent-cloud .agc-composer-wrap:not(.with-conversation) .agpref-content>.creation-model-parameters{max-height:300px}}
+@media(max-width:520px){.agpref-tab-approval{min-height:300px}.agpref-tab-approval .agpref-tabs{width:100%}.agpref-content>.creation-model-parameters{max-height:42dvh}}
+
+/* Added model unions can be longer than the source's small option sets. Keep
+   those original rows, and wrap only the expanded sets into readable columns. */
+.agpref-options-long>div,.agpref-ratios-long>div{flex-wrap:wrap}
+.agent-cloud .agpref-options-long>div>button{flex:0 0 calc((100% - 6px)/4);overflow-wrap:anywhere}
+.agent-cloud .agpref-ratios-long>div>button{flex:0 0 calc((100% - 10px)/6);min-height:68px}
+.agent-cloud .agpref-tab-video .agpref-ratios-long>div>button{flex-basis:calc((100% - 12px)/7)}
+.agpref-panel:not(.agpref-tab-approval){height:356px;min-height:0}
+.agpref-panel:not(.agpref-tab-approval)>.agpref-left{display:flex;flex-direction:column;min-height:0}
+.agpref-panel:not(.agpref-tab-approval) .agpref-tabs,.agpref-panel:not(.agpref-tab-approval) .agpref-model-label{flex:none}
+.agpref-panel:not(.agpref-tab-approval) .agpref-models{min-height:0;flex:1;max-height:none;overflow:auto;overscroll-behavior:contain}
+.agpref-panel:not(.agpref-tab-approval)>.agpref-content{height:100%;max-height:100%;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+.agent-cloud .agpref-panel:not(.agpref-tab-approval)>.agpref-content>.creation-model-parameters{max-height:none;overflow:visible}
+@media(min-width:761px){.agent-cloud .agc-composer-wrap:not(.with-conversation) .agc-approval-menu:has(.agpref-panel){max-height:min(382px,calc(100dvh - 24px))}}
+@media(max-width:760px){.agpref-panel:not(.agpref-tab-approval){height:min(356px,calc(100dvh - 190px))}}
+@media(max-width:520px){
+  .agpref-panel:not(.agpref-tab-approval){height:min(550px,calc(100dvh - 190px))}
+  .agpref-panel:not(.agpref-tab-approval)>.agpref-left{flex:none}
+  .agpref-panel:not(.agpref-tab-approval) .agpref-models{flex:none;max-height:155px}
+  .agpref-panel:not(.agpref-tab-approval)>.agpref-content{flex:1;height:auto;max-height:none}
+  .agent-cloud .agpref-ratios-long>div>button,.agent-cloud .agpref-tab-video .agpref-ratios-long>div>button{flex-basis:calc((100% - 8px)/5)}
+}

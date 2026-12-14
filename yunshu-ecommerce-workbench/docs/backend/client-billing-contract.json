@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "date": "2026-10-27",
+  "wallet": {
+    "scope": "verified ownerId",
+    "sharedBetween": [
+      "web",
+      "miniapp"
+    ],
+    "pricesChanged": false,
+    "separateWallets": false,
+    "identityMerge": "explicit verified binding only",
+    "creditsPerCny": 1000,
+    "newRechargeCredits": "CNY minor amount * 10",
+    "historicalRecords": "original values and frozen conversion retained",
+    "automaticDeductionEnabledLocally": true,
+    "insufficientBalance": "402 before new provider submission",
+    "unverifiedOrZeroPrice": "503 before new provider submission"
+  },
+  "clientSource": {
+    "enum": [
+      "web",
+      "miniapp",
+      "unknown"
+    ],
+    "trustedAuthority": "server-minted authenticated session",
+    "web": "OTP cookie or bearer",
+    "miniapp": "verified jscode2session login",
+    "legacy": "unknown; never inferred or backfilled",
+    "untrustedSelectors": [
+      "request body",
+      "query string",
+      "headers",
+      "Origin",
+      "User-Agent",
+      "paymentMethod",
+      "bearer transport"
+    ]
+  },
+  "attribution": {
+    "quoteFingerprintIncludesSource": true,
+    "newTask": "initiating authenticated source",
+    "retry": "new request with new quote",
+    "resume": "original task source",
+    "refund": "original reservation source",
+    "paymentCallback": "original order source",
+    "idempotentReplay": "returns original order and original source",
+    "backgroundQueue": "frozen owner/source context per item",
+    "agent": "frozen source per run"
+  },
+  "adminStats": {
+    "route": "GET /api/yunshu-video/commerce-stats",
+    "auth": "Admin operations.read or root, browser session only; PAT denied",
+    "scope": "all-time persisted snapshot of one configured ledger",
+    "source": "private commerceSourceId=local",
+    "cashUnit": "CNY minor units (fen)",
+    "creditsUnit": "credits; persisted integer units divided by 100",
+    "failClosed": true,
+    "noStore": true,
+    "history": "unknown",
+    "noIdentityJoin": true,
+    "sourceStoresAutoMerged": false
+  },
+  "payment": {
+    "userConfirmed": "merchant account not opened",
+    "applicationReviewResult": "none",
+    "localPaymentConfigured": false,
+    "realPaymentTested": false
+  },
+  "textBilling": {
+    "policyVersion": "deepseek-cny-at-cost-v1",
+    "model": "deepseek-flash",
+    "markupRmb": 0,
+    "creditsPerCny": 1000,
+    "reservation": "conservative peak-rate bound, not final usage",
+    "settlement": "verified actual cache-hit/cache-miss/output tokens and one unambiguous tariff window",
+    "supported": "chat/prompt/director/image-plan and workbench analysis using owned decoded media, frozen exact request and local ASR",
+    "evidenceMissing": "review; no full-reserve assumed charge",
+    "rounding": "ceil once to 0.01 local credit",
+    "calendarVerifiedThrough": "2026-12-31 Asia/Shanghai",
+    "preparedMedia": "server-owned private input snapshot; public quote only exposes mode/input image count/token upper bound",
+    "insufficientBalance": "402 before new provider submission",
+    "remoteASR": "not enabled without verified separate price",
+    "localMiniappSpeech": "live only; local 4191 worker credentials path, independent identity/data"
+  }
+}

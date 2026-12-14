@@ -1,0 +1,72 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/examples/examples",
+    "pages/create/create",
+    "pages/director/director",
+    "pages/clone/clone",
+    "pages/image-set/image-set",
+    "pages/workbench/workbench",
+    "pages/account/account",
+    "pages/processing/processing",
+    "pages/region/region",
+    "pages/roles/roles",
+    "pages/speech/speech",
+    "pages/agent/agent",
+    "pages/library/library",
+    "pages/assets/assets",
+    "pages/assets/picker",
+    "pages/tasks/tasks",
+    "pages/task-detail/task-detail",
+    "pages/profile/profile",
+    "pages/login/login",
+    "pages/policy/policy"
+  ],
+  "window": {
+    "navigationBarTitleText": "云枢视频",
+    "navigationBarBackgroundColor": "#f6f4ef",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f6f4ef"
+  },
+  "tabBar": {
+    "color": "#85877d",
+    "selectedColor": "#234e40",
+    "backgroundColor": "#f6f4ef",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页",
+        "iconPath": "assets/tabbar/home.png",
+        "selectedIconPath": "assets/tabbar/home-active.png"
+      },
+      {
+        "pagePath": "pages/create/create",
+        "text": "创作",
+        "iconPath": "assets/tabbar/create.png",
+        "selectedIconPath": "assets/tabbar/create-active.png"
+      },
+      {
+        "pagePath": "pages/assets/assets",
+        "text": "素材",
+        "iconPath": "assets/tabbar/assets.png",
+        "selectedIconPath": "assets/tabbar/assets-active.png"
+      },
+      {
+        "pagePath": "pages/tasks/tasks",
+        "text": "任务",
+        "iconPath": "assets/tabbar/tasks.png",
+        "selectedIconPath": "assets/tabbar/tasks-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "assets/tabbar/profile.png",
+        "selectedIconPath": "assets/tabbar/profile-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents",
+  "sitemapLocation": "sitemap.json"
+}

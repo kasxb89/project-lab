@@ -1,0 +1,25 @@
+.refresh{padding:14rpx 0 14rpx 24rpx;background:transparent;color:#234e40;font-size:25rpx;border-radius:0}
+.filters{margin-top:36rpx;width:100%;white-space:nowrap;border-bottom:1rpx solid #dfdfd5}
+.filter-row{display:flex;gap:34rpx}
+.filter{flex-shrink:0;padding:20rpx 0;color:#818878;font-size:25rpx;border-bottom:3rpx solid transparent}
+.filter.selected{color:#234e40;border-bottom-color:#234e40;font-weight:600}
+.task-card{margin:0;padding:34rpx 0;border:0;border-bottom:1rpx solid #dfdfd5;background:transparent}
+.task-tool{font-size:29rpx;font-weight:600;letter-spacing:1rpx}
+.status{font-size:23rpx;color:#7b8374}
+.status.running,.status.queued{color:#234e40}
+.status.succeeded{color:#3a6b50}
+.status.failed{color:#a66d4e}
+.task-prompt{margin-top:18rpx;line-height:1.75;color:#4c584a;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:27rpx}
+.progress-track{margin-top:26rpx;height:4rpx;overflow:hidden;background:#e4e6dc}
+.progress-fill{height:100%;background:#728e72}
+.progress-fill.succeeded{background:#55765b}
+.progress-fill.failed{background:#b38c6d}
+.task-meta{margin-top:12rpx;color:#7a8372;font-size:22rpx}
+.task-meta>text:first-child{max-width:85%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.footer{margin-top:24rpx;font-size:21rpx;color:#8d9387}
+.mode{font-size:21rpx;color:#7a8372}
+.mode.mock{color:#a4834d}
+.empty{text-align:center;margin-top:42rpx;padding:76rpx 0;border:0;border-top:1rpx solid #dfdfd5;background:transparent;border-radius:0}
+.empty-title{font-size:30rpx;font-weight:500;color:#697460}
+.empty .primary{max-width:340rpx;margin:32rpx auto 0}
+.status-note{text-align:center;padding:48rpx 0}

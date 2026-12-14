@@ -1,0 +1,154 @@
+/*
+Copyright (C) 2023-2026 QuantumNous
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as
+published by the Free Software Foundation, either version 3 of the
+License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+For commercial licensing, please contact support@quantumnous.com
+*/
+import { useQuery } from '@tanstack/react-query'
+import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
+
+import { ErrorState } from '@/components/error-state'
+import { SectionPageLayout } from '@/components/layout'
+import { LoadingState } from '@/components/loading-state'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { FormNavigationGuard } from '@/features/system-settings/components/form-navigation-guard'
+import { SettingsPageProvider } from '@/features/system-settings/components/settings-page-context'
+import { canAccessAdminRoute, hasPermission } from '@/lib/admin-permissions'
+import { useAuthStore } from '@/stores/auth-store'
+
+import { getClientModelCatalog, getClientModelConfig } from './api'
+import { ClientModelConfigForm } from './components/config-form'
+import { ClientModelPresentationSection } from './components/presentation-form'
+
+export function ClientModelConfigPage() {
+  const { t } = useTranslation()
+  const user = useAuthStore((state) => state.auth.user)
+  if (!canAccessAdminRoute(user, '/client-model-config')) {
+    return <ErrorState title={t('Access denied')} />
+  }
+  return (
+    <ClientModelConfigEditor
+      key={user?.id}
+      readOnly={!hasPermission(user, 'client_model_config', 'write')}
+    />
+  )
+}
+
+function ClientModelConfigEditor(props: { readOnly: boolean }) {
+  const { t } = useTranslation()
+  const [tab, setTab] = useState('preferences')
+  const [configDirty, setConfigDirty] = useState(false)
+  const [presentationDirty, setPresentationDirty] = useState(false)
+  const [actions, setActions] = useState<HTMLDivElement | null>(null)
+  const [status, setStatus] = useState<HTMLSpanElement | null>(null)
+  const config = useQuery({
+    queryKey: ['client-model-config'],
+    queryFn: getClientModelConfig,
+  })
+  const catalog = useQuery({
+    queryKey: ['client-model-config', 'models'],
+    queryFn: getClientModelCatalog,
+  })
+  const pending = config.isPending || catalog.isPending
+  const error =
+    (!config.data && config.isError) || (!catalog.data && catalog.isError)
+
+  return (
+    <SettingsPageProvider
+      actionsContainer={actions}
+      titleStatusContainer={status}
+    >
+      <SectionPageLayout stackActionsOnMobile>
+        <SectionPageLayout.Title>
+          <span className='inline-flex max-w-full min-w-0 flex-wrap items-center gap-2'>
+            <span className='truncate'>{t('Client model configuration')}</span>
+            <span ref={setStatus} />
+          </span>
+        </SectionPageLayout.Title>
+        <SectionPageLayout.Actions>
+          <div
+            ref={setActions}
+            role='group'
+            aria-label={t('Client model configuration')}
+            className='flex max-w-[calc(100vw-2rem)] flex-wrap gap-2'
+          />
+        </SectionPageLayout.Actions>
+        <SectionPageLayout.Content>
+          <FormNavigationGuard when={configDirty || presentationDirty} />
+          <Tabs
+            value={tab}
+            onValueChange={(value) => setTab(String(value))}
+            className='mx-auto max-w-5xl min-w-0 gap-4'
+          >
+            <TabsList
+              className='h-auto w-full flex-wrap'
+              aria-label={t('Client model settings')}
+            >
+              <TabsTrigger
+                value='preferences'
+                className='h-auto whitespace-normal'
+              >
+                {t('Defaults and order')}
+              </TabsTrigger>
+              <TabsTrigger
+                value='presentation'
+                className='h-auto whitespace-normal'
+              >
+                {t('Descriptions and badges')}
+              </TabsTrigger>
+            </TabsList>
+            <TabsContent value='preferences' keepMounted>
+              {pending && (
+                <LoadingState
+                  message={t('Loading client model configuration...')}
+                />
+              )}
+              {!pending && error && (
+                <ErrorState
+                  title={t('Failed to load client model configuration')}
+                  onRetry={() => {
+                    void config.refetch()
+                    void catalog.refetch()
+                  }}
+                />
+              )}
+              {!pending && !error && config.data && catalog.data && (
+                <ClientModelConfigForm
+                  config={config.data}
+                  readOnly={props.readOnly}
+                  models={catalog.data}
+                  active={tab === 'preferences'}
+                  onDirtyChange={setConfigDirty}
+                />
+              )}
+            </TabsContent>
+            <TabsContent value='presentation' keepMounted>
+              <ClientModelPresentationSection
+                readOnly={props.readOnly}
+                onDirtyChange={setPresentationDirty}
+                models={catalog.data ?? []}
+                catalogUnavailable={catalog.isError && !catalog.data}
+                onRetryCatalog={() => {
+                  void catalog.refetch()
+                }}
+              />
+            </TabsContent>
+          </Tabs>
+        </SectionPageLayout.Content>
+      </SectionPageLayout>
+    </SettingsPageProvider>
+  )
+}

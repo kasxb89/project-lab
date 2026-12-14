@@ -1,0 +1,1439 @@
+{
+  "schema": 1,
+  "currency": "CNY",
+  "entries": [
+    {
+      "id": "native:happywan-prime:1080p",
+      "kind": "video",
+      "modelId": "happywan-prime",
+      "modelName": "HappyWan Prime",
+      "resolution": "1080p",
+      "unit": "second",
+      "priceCny": "2.628",
+      "params": {
+        "resolution": "1080p"
+      }
+    },
+    {
+      "id": "native:happywan-prime:480p",
+      "kind": "video",
+      "modelId": "happywan-prime",
+      "modelName": "HappyWan Prime",
+      "resolution": "480p",
+      "unit": "second",
+      "priceCny": "0.657",
+      "params": {
+        "resolution": "480p"
+      }
+    },
+    {
+      "id": "native:happywan-prime:720p",
+      "kind": "video",
+      "modelId": "happywan-prime",
+      "modelName": "HappyWan Prime",
+      "resolution": "720p",
+      "unit": "second",
+      "priceCny": "1.314",
+      "params": {
+        "resolution": "720p"
+      }
+    },
+    {
+      "id": "native:happywan:1080p",
+      "kind": "video",
+      "modelId": "happywan",
+      "modelName": "HappyWan",
+      "resolution": "1080p",
+      "unit": "second",
+      "priceCny": "1.752",
+      "params": {
+        "resolution": "1080p"
+      }
+    },
+    {
+      "id": "native:happywan:480p",
+      "kind": "video",
+      "modelId": "happywan",
+      "modelName": "HappyWan",
+      "resolution": "480p",
+      "unit": "second",
+      "priceCny": "0.438",
+      "params": {
+        "resolution": "480p"
+      }
+    },
+    {
+      "id": "native:happywan:720p",
+      "kind": "video",
+      "modelId": "happywan",
+      "modelName": "HappyWan",
+      "resolution": "720p",
+      "unit": "second",
+      "priceCny": "0.876",
+      "params": {
+        "resolution": "720p"
+      }
+    },
+    {
+      "id": "native:toapis-image:1k",
+      "kind": "image",
+      "modelId": "toapis-image",
+      "modelName": "图片生成",
+      "resolution": "1k",
+      "unit": "image",
+      "priceCny": "0.2",
+      "params": {
+        "resolution": "1k"
+      }
+    },
+    {
+      "id": "native:toapis-image:2k",
+      "kind": "image",
+      "modelId": "toapis-image",
+      "modelName": "图片生成",
+      "resolution": "2k",
+      "unit": "image",
+      "priceCny": "0.3",
+      "params": {
+        "resolution": "2k"
+      }
+    },
+    {
+      "id": "native:toapis-image:4k",
+      "kind": "image",
+      "modelId": "toapis-image",
+      "modelName": "图片生成",
+      "resolution": "4k",
+      "unit": "image",
+      "priceCny": "0.4",
+      "params": {
+        "resolution": "4k"
+      }
+    },
+    {
+      "id": "retail:q0005",
+      "kind": "video",
+      "modelId": "ycapi-seedance-2-5",
+      "modelName": "Seedance 2.5 · 官方直连",
+      "resolution": "1080p",
+      "offerId": "q0005",
+      "specId": "0c6e4bccc4849f99",
+      "unit": "task",
+      "priceCny": "11.42",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "5",
+        "mode": "text-to-video",
+        "resolution": "1080p"
+      }
+    },
+    {
+      "id": "retail:q0006",
+      "kind": "video",
+      "modelId": "ycapi-seedance-2-5",
+      "modelName": "Seedance 2.5 · 官方直连",
+      "resolution": "1080p",
+      "offerId": "q0006",
+      "specId": "d92f9ccab34b3016",
+      "unit": "task",
+      "priceCny": "22.84",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "10",
+        "mode": "text-to-video",
+        "resolution": "1080p"
+      }
+    },
+    {
+      "id": "retail:q0007",
+      "kind": "video",
+      "modelId": "ycapi-seedance-2-5-special",
+      "modelName": "Seedance 2.5 · 特价按次",
+      "resolution": "480p",
+      "offerId": "q0007",
+      "specId": "99a4074feae8ba54",
+      "unit": "task",
+      "priceCny": "11.19",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "30",
+        "mode": "text-to-video",
+        "resolution": "480p"
+      }
+    },
+    {
+      "id": "retail:q0008",
+      "kind": "video",
+      "modelId": "ycapi-seedance-2-5-special",
+      "modelName": "Seedance 2.5 · 特价按次",
+      "resolution": "720p",
+      "offerId": "q0008",
+      "specId": "0ce30ec52fa54675",
+      "unit": "task",
+      "priceCny": "12.1",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "30",
+        "mode": "text-to-video",
+        "resolution": "720p"
+      }
+    },
+    {
+      "id": "retail:q0009",
+      "kind": "video",
+      "modelId": "ycapi-seedance-2-5-special",
+      "modelName": "Seedance 2.5 · 特价按次",
+      "resolution": "1080p",
+      "offerId": "q0009",
+      "specId": "c5a04bf2a1e95c70",
+      "unit": "task",
+      "priceCny": "19.38",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "30",
+        "mode": "text-to-video",
+        "resolution": "1080p"
+      }
+    },
+    {
+      "id": "retail:q0012",
+      "kind": "video",
+      "modelId": "ycapi-seedance-2-5-promo",
+      "modelName": "Seedance 2.5 · 特价按秒",
+      "resolution": "720p",
+      "offerId": "q0012",
+      "specId": "ac22b4d69d54d0bd",
+      "unit": "task",
+      "priceCny": "6.66",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "5",
+        "mode": "text-to-video",
+        "resolution": "720p"
+      }
+    },
+    {
+      "id": "retail:q0013",
+      "kind": "video",
+      "modelId": "ycapi-seedance-2-5-promo",
+      "modelName": "Seedance 2.5 · 特价按秒",
+      "resolution": "720p",
+      "offerId": "q0013",
+      "specId": "30bd54c92c0ad716",
+      "unit": "task",
+      "priceCny": "13.32",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "10",
+        "mode": "text-to-video",
+        "resolution": "720p"
+      }
+    },
+    {
+      "id": "retail:q0014",
+      "kind": "video",
+      "modelId": "ycapi-seedance-2-5-promo",
+      "modelName": "Seedance 2.5 · 特价按秒",
+      "resolution": "1080p",
+      "offerId": "q0014",
+      "specId": "0c6e4bccc4849f99",
+      "unit": "task",
+      "priceCny": "16.18356",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "5",
+        "mode": "text-to-video",
+        "resolution": "1080p"
+      }
+    },
+    {
+      "id": "retail:q0015",
+      "kind": "video",
+      "modelId": "ycapi-seedance-2-5-promo",
+      "modelName": "Seedance 2.5 · 特价按秒",
+      "resolution": "1080p",
+      "offerId": "q0015",
+      "specId": "d92f9ccab34b3016",
+      "unit": "task",
+      "priceCny": "32.36711",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "10",
+        "mode": "text-to-video",
+        "resolution": "1080p"
+      }
+    },
+    {
+      "id": "retail:q0018",
+      "kind": "video",
+      "modelId": "ycapi-seedance-2-0-manju-special",
+      "modelName": "Seedance 2.0 · 漫剧特价",
+      "resolution": "720p",
+      "offerId": "q0018",
+      "specId": "ac22b4d69d54d0bd",
+      "unit": "task",
+      "priceCny": "2.32",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "5",
+        "mode": "text-to-video",
+        "resolution": "720p"
+      }
+    },
+    {
+      "id": "retail:q0019",
+      "kind": "video",
+      "modelId": "ycapi-seedance-2-0-manju-special",
+      "modelName": "Seedance 2.0 · 漫剧特价",
+      "resolution": "720p",
+      "offerId": "q0019",
+      "specId": "30bd54c92c0ad716",
+      "unit": "task",
+      "priceCny": "2.82",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "10",
+        "mode": "text-to-video",
+        "resolution": "720p"
+      }
+    },
+    {
+      "id": "retail:q0024",
+      "kind": "video",
+      "modelId": "ycapi-seedance-2-0-official",
+      "modelName": "Seedance 2.0 · 官方直连",
+      "resolution": "480p",
+      "offerId": "q0024",
+      "specId": "12c049e916f9e702",
+      "unit": "task",
+      "priceCny": "1.14054",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "5",
+        "mode": "text-to-video",
+        "quality": "mini",
+        "resolution": "480p"
+      }
+    },
+    {
+      "id": "retail:q0025",
+      "kind": "video",
+      "modelId": "ycapi-seedance-2-0-official",
+      "modelName": "Seedance 2.0 · 官方直连",
+      "resolution": "480p",
+      "offerId": "q0025",
+      "specId": "2b8fae690c7c6759",
+      "unit": "task",
+      "priceCny": "2.28107",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "10",
+        "mode": "text-to-video",
+        "quality": "mini",
+        "resolution": "480p"
+      }
+    },
+    {
+      "id": "retail:q0026",
+      "kind": "video",
+      "modelId": "ycapi-seedance-2-0-official",
+      "modelName": "Seedance 2.0 · 官方直连",
+      "resolution": "720p",
+      "offerId": "q0026",
+      "specId": "020c002799a39926",
+      "unit": "task",
+      "priceCny": "4.812",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "5",
+        "mode": "text-to-video",
+        "quality": "标准",
+        "resolution": "720p"
+      }
+    },
+    {
+      "id": "retail:q0027",
+      "kind": "video",
+      "modelId": "ycapi-seedance-2-0-official",
+      "modelName": "Seedance 2.0 · 官方直连",
+      "resolution": "720p",
+      "offerId": "q0027",
+      "specId": "63e6d17cabc91550",
+      "unit": "task",
+      "priceCny": "9.624",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "10",
+        "mode": "text-to-video",
+        "quality": "标准",
+        "resolution": "720p"
+      }
+    },
+    {
+      "id": "retail:q0028",
+      "kind": "video",
+      "modelId": "ycapi-seedance-2-0-official",
+      "modelName": "Seedance 2.0 · 官方直连",
+      "resolution": "720p",
+      "offerId": "q0028",
+      "specId": "f17d5bbb6b9bd9dd",
+      "unit": "task",
+      "priceCny": "3.636",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "5",
+        "mode": "text-to-video",
+        "quality": "fast",
+        "resolution": "720p"
+      }
+    },
+    {
+      "id": "retail:q0029",
+      "kind": "video",
+      "modelId": "ycapi-seedance-2-0-official",
+      "modelName": "Seedance 2.0 · 官方直连",
+      "resolution": "720p",
+      "offerId": "q0029",
+      "specId": "83a8fbb10100c91c",
+      "unit": "task",
+      "priceCny": "7.272",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "10",
+        "mode": "text-to-video",
+        "quality": "fast",
+        "resolution": "720p"
+      }
+    },
+    {
+      "id": "retail:q0030",
+      "kind": "video",
+      "modelId": "ycapi-seedance-2-0-official",
+      "modelName": "Seedance 2.0 · 官方直连",
+      "resolution": "720p",
+      "offerId": "q0030",
+      "specId": "04182e8ff490438c",
+      "unit": "task",
+      "priceCny": "1.87749",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "5",
+        "mode": "text-to-video",
+        "quality": "mini",
+        "resolution": "720p"
+      }
+    },
+    {
+      "id": "retail:q0031",
+      "kind": "video",
+      "modelId": "ycapi-seedance-2-0-official",
+      "modelName": "Seedance 2.0 · 官方直连",
+      "resolution": "720p",
+      "offerId": "q0031",
+      "specId": "5e95c6f28c8daaf1",
+      "unit": "task",
+      "priceCny": "3.75498",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "10",
+        "mode": "text-to-video",
+        "quality": "mini",
+        "resolution": "720p"
+      }
+    },
+    {
+      "id": "retail:q0032",
+      "kind": "video",
+      "modelId": "ycapi-seedance-2-0-official",
+      "modelName": "Seedance 2.0 · 官方直连",
+      "resolution": "1080p",
+      "offerId": "q0032",
+      "specId": "e1ddcb447d628258",
+      "unit": "task",
+      "priceCny": "10.83066",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "5",
+        "mode": "text-to-video",
+        "quality": "标准",
+        "resolution": "1080p"
+      }
+    },
+    {
+      "id": "retail:q0033",
+      "kind": "video",
+      "modelId": "ycapi-seedance-2-0-official",
+      "modelName": "Seedance 2.0 · 官方直连",
+      "resolution": "1080p",
+      "offerId": "q0033",
+      "specId": "49ce726f4affdd88",
+      "unit": "task",
+      "priceCny": "21.66131",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "10",
+        "mode": "text-to-video",
+        "quality": "标准",
+        "resolution": "1080p"
+      }
+    },
+    {
+      "id": "retail:q0044",
+      "kind": "video",
+      "modelId": "ycapi-seedance-2-0-promo",
+      "modelName": "Seedance 2.0 · 特价按秒",
+      "resolution": "480p",
+      "offerId": "q0044",
+      "specId": "dd403c70ea41523d",
+      "unit": "task",
+      "priceCny": "2.229",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "5",
+        "mode": "text-to-video",
+        "quality": "标准",
+        "resolution": "480p"
+      }
+    },
+    {
+      "id": "retail:q0045",
+      "kind": "video",
+      "modelId": "ycapi-seedance-2-0-promo",
+      "modelName": "Seedance 2.0 · 特价按秒",
+      "resolution": "480p",
+      "offerId": "q0045",
+      "specId": "5a309b64b3a33521",
+      "unit": "task",
+      "priceCny": "4.458",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "10",
+        "mode": "text-to-video",
+        "quality": "标准",
+        "resolution": "480p"
+      }
+    },
+    {
+      "id": "retail:q0050",
+      "kind": "video",
+      "modelId": "ycapi-seedance-2-0-promo",
+      "modelName": "Seedance 2.0 · 特价按秒",
+      "resolution": "720p",
+      "offerId": "q0050",
+      "specId": "020c002799a39926",
+      "unit": "task",
+      "priceCny": "2.32",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "5",
+        "mode": "text-to-video",
+        "quality": "标准",
+        "resolution": "720p"
+      }
+    },
+    {
+      "id": "retail:q0051",
+      "kind": "video",
+      "modelId": "ycapi-seedance-2-0-promo",
+      "modelName": "Seedance 2.0 · 特价按秒",
+      "resolution": "720p",
+      "offerId": "q0051",
+      "specId": "63e6d17cabc91550",
+      "unit": "task",
+      "priceCny": "2.82",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "10",
+        "mode": "text-to-video",
+        "quality": "标准",
+        "resolution": "720p"
+      }
+    },
+    {
+      "id": "retail:q0054",
+      "kind": "video",
+      "modelId": "ycapi-seedance-2-0-promo",
+      "modelName": "Seedance 2.0 · 特价按秒",
+      "resolution": "720p",
+      "offerId": "q0054",
+      "specId": "04182e8ff490438c",
+      "unit": "task",
+      "priceCny": "2.09887",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "5",
+        "mode": "text-to-video",
+        "quality": "mini",
+        "resolution": "720p"
+      }
+    },
+    {
+      "id": "retail:q0055",
+      "kind": "video",
+      "modelId": "ycapi-seedance-2-0-promo",
+      "modelName": "Seedance 2.0 · 特价按秒",
+      "resolution": "720p",
+      "offerId": "q0055",
+      "specId": "5e95c6f28c8daaf1",
+      "unit": "task",
+      "priceCny": "3.912",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "10",
+        "mode": "text-to-video",
+        "quality": "mini",
+        "resolution": "720p"
+      }
+    },
+    {
+      "id": "retail:q0056",
+      "kind": "video",
+      "modelId": "ycapi-seedance-2-0-promo",
+      "modelName": "Seedance 2.0 · 特价按秒",
+      "resolution": "1080p",
+      "offerId": "q0056",
+      "specId": "e1ddcb447d628258",
+      "unit": "task",
+      "priceCny": "8.69",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "5",
+        "mode": "text-to-video",
+        "quality": "标准",
+        "resolution": "1080p"
+      }
+    },
+    {
+      "id": "retail:q0057",
+      "kind": "video",
+      "modelId": "ycapi-seedance-2-0-promo",
+      "modelName": "Seedance 2.0 · 特价按秒",
+      "resolution": "1080p",
+      "offerId": "q0057",
+      "specId": "49ce726f4affdd88",
+      "unit": "task",
+      "priceCny": "14.65",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "10",
+        "mode": "text-to-video",
+        "quality": "标准",
+        "resolution": "1080p"
+      }
+    },
+    {
+      "id": "retail:q0062",
+      "kind": "video",
+      "modelId": "ycapi-seedance-2-0-promo",
+      "modelName": "Seedance 2.0 · 特价按秒",
+      "resolution": "4k",
+      "offerId": "q0062",
+      "specId": "9a7bba98d379fa74",
+      "unit": "task",
+      "priceCny": "15.06",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "5",
+        "mode": "text-to-video",
+        "quality": "标准",
+        "resolution": "4k"
+      }
+    },
+    {
+      "id": "retail:q0063",
+      "kind": "video",
+      "modelId": "ycapi-seedance-2-0-promo",
+      "modelName": "Seedance 2.0 · 特价按秒",
+      "resolution": "4k",
+      "offerId": "q0063",
+      "specId": "ed11cfc0889b5d91",
+      "unit": "task",
+      "priceCny": "30.12",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "10",
+        "mode": "text-to-video",
+        "quality": "标准",
+        "resolution": "4k"
+      }
+    },
+    {
+      "id": "retail:q0104",
+      "kind": "image",
+      "modelId": "ycapi-doubao-seedream-5-0-pro",
+      "modelName": "豆包 Seedream 5.0 Pro",
+      "resolution": "1k",
+      "offerId": "q0104",
+      "specId": "54646ea3fa521240",
+      "unit": "image",
+      "priceCny": "0.19912",
+      "params": {
+        "count": 1,
+        "mode": "text-to-image",
+        "resolution": "1k",
+        "size": "1:1"
+      }
+    },
+    {
+      "id": "retail:q0105",
+      "kind": "image",
+      "modelId": "ycapi-doubao-seedream-5-0-pro",
+      "modelName": "豆包 Seedream 5.0 Pro",
+      "resolution": "2k",
+      "offerId": "q0105",
+      "specId": "2b5e714abc9ffe6b",
+      "unit": "image",
+      "priceCny": "0.19912",
+      "params": {
+        "count": 1,
+        "mode": "text-to-image",
+        "resolution": "2k",
+        "size": "1:1"
+      }
+    },
+    {
+      "id": "retail:q0118",
+      "kind": "image",
+      "modelId": "ycapi-gemini-3.1-flash-image",
+      "modelName": "GM-3.1 Flash Image",
+      "offerId": "q0118",
+      "specId": "525bdaf69296d706",
+      "unit": "image",
+      "priceCny": "0.19119",
+      "params": {
+        "aspect_ratio": "1:1",
+        "count": 1,
+        "mode": "text-to-image",
+        "size": "0.5K",
+        "thinking_level": "minimal"
+      }
+    },
+    {
+      "id": "retail:q0119",
+      "kind": "image",
+      "modelId": "ycapi-gemini-3.1-flash-image",
+      "modelName": "GM-3.1 Flash Image",
+      "offerId": "q0119",
+      "specId": "c67045cd5f46d2af",
+      "unit": "image",
+      "priceCny": "0.16608",
+      "params": {
+        "aspect_ratio": "1:1",
+        "count": 1,
+        "mode": "text-to-image",
+        "size": "1K",
+        "thinking_level": "minimal"
+      }
+    },
+    {
+      "id": "retail:q0120",
+      "kind": "image",
+      "modelId": "ycapi-gemini-3.1-flash-image",
+      "modelName": "GM-3.1 Flash Image",
+      "offerId": "q0120",
+      "specId": "0cb3d9c5b6638eed",
+      "unit": "image",
+      "priceCny": "0.16608",
+      "params": {
+        "aspect_ratio": "1:1",
+        "count": 1,
+        "mode": "text-to-image",
+        "size": "2K",
+        "thinking_level": "minimal"
+      }
+    },
+    {
+      "id": "retail:q0121",
+      "kind": "image",
+      "modelId": "ycapi-gemini-3.1-flash-image",
+      "modelName": "GM-3.1 Flash Image",
+      "offerId": "q0121",
+      "specId": "47166f6d306fb0c4",
+      "unit": "image",
+      "priceCny": "0.19912",
+      "params": {
+        "aspect_ratio": "1:1",
+        "count": 1,
+        "mode": "text-to-image",
+        "size": "4K",
+        "thinking_level": "minimal"
+      }
+    },
+    {
+      "id": "retail:q0122",
+      "kind": "image",
+      "modelId": "ycapi-gemini-3-pro-image",
+      "modelName": "GM-3 Pro Image",
+      "offerId": "q0122",
+      "specId": "ed67fe2877e5345e",
+      "unit": "image",
+      "priceCny": "0.19912",
+      "params": {
+        "aspect_ratio": "1:1",
+        "count": 1,
+        "mode": "text-to-image",
+        "size": "1K"
+      }
+    },
+    {
+      "id": "retail:q0123",
+      "kind": "image",
+      "modelId": "ycapi-gemini-3-pro-image",
+      "modelName": "GM-3 Pro Image",
+      "offerId": "q0123",
+      "specId": "7cffccab262c7e46",
+      "unit": "image",
+      "priceCny": "0.20573",
+      "params": {
+        "aspect_ratio": "1:1",
+        "count": 1,
+        "mode": "text-to-image",
+        "size": "2K"
+      }
+    },
+    {
+      "id": "retail:q0124",
+      "kind": "image",
+      "modelId": "ycapi-gemini-3-pro-image",
+      "modelName": "GM-3 Pro Image",
+      "offerId": "q0124",
+      "specId": "049ea0991d21bf4c",
+      "unit": "image",
+      "priceCny": "0.23216",
+      "params": {
+        "aspect_ratio": "1:1",
+        "count": 1,
+        "mode": "text-to-image",
+        "size": "4K"
+      }
+    },
+    {
+      "id": "retail:q0137",
+      "kind": "video",
+      "modelId": "ycapi-kling-v4",
+      "modelName": "可灵 4.0",
+      "resolution": "720p",
+      "offerId": "q0137",
+      "specId": "ac22b4d69d54d0bd",
+      "unit": "task",
+      "priceCny": "4.14",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "5",
+        "mode": "text-to-video",
+        "resolution": "720p"
+      }
+    },
+    {
+      "id": "retail:q0138",
+      "kind": "video",
+      "modelId": "ycapi-kling-v4",
+      "modelName": "可灵 4.0",
+      "resolution": "720p",
+      "offerId": "q0138",
+      "specId": "30bd54c92c0ad716",
+      "unit": "task",
+      "priceCny": "8.28",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "10",
+        "mode": "text-to-video",
+        "resolution": "720p"
+      }
+    },
+    {
+      "id": "retail:q0139",
+      "kind": "video",
+      "modelId": "ycapi-kling-v4",
+      "modelName": "可灵 4.0",
+      "resolution": "1080p",
+      "offerId": "q0139",
+      "specId": "0c6e4bccc4849f99",
+      "unit": "task",
+      "priceCny": "5.778",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "5",
+        "mode": "text-to-video",
+        "resolution": "1080p"
+      }
+    },
+    {
+      "id": "retail:q0140",
+      "kind": "video",
+      "modelId": "ycapi-kling-v4",
+      "modelName": "可灵 4.0",
+      "resolution": "1080p",
+      "offerId": "q0140",
+      "specId": "d92f9ccab34b3016",
+      "unit": "task",
+      "priceCny": "11.556",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "10",
+        "mode": "text-to-video",
+        "resolution": "1080p"
+      }
+    },
+    {
+      "id": "retail:q0147",
+      "kind": "video",
+      "modelId": "ycapi-minimax-h3",
+      "modelName": "MiniMax H3",
+      "resolution": "768p",
+      "offerId": "q0147",
+      "specId": "c58d68368b3b4616",
+      "unit": "task",
+      "priceCny": "0.9095",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "5",
+        "mode": "text-to-video",
+        "resolution": "768p"
+      }
+    },
+    {
+      "id": "retail:q0148",
+      "kind": "video",
+      "modelId": "ycapi-minimax-h3",
+      "modelName": "MiniMax H3",
+      "resolution": "768p",
+      "offerId": "q0148",
+      "specId": "6e7036b0661be4c6",
+      "unit": "task",
+      "priceCny": "1.819",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "10",
+        "mode": "text-to-video",
+        "resolution": "768p"
+      }
+    },
+    {
+      "id": "retail:q0149",
+      "kind": "video",
+      "modelId": "ycapi-minimax-h3",
+      "modelName": "MiniMax H3",
+      "resolution": "2k",
+      "offerId": "q0149",
+      "specId": "1217d4bc428e6205",
+      "unit": "task",
+      "priceCny": "2.22614",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "5",
+        "mode": "text-to-video",
+        "resolution": "2k"
+      }
+    },
+    {
+      "id": "retail:q0150",
+      "kind": "video",
+      "modelId": "ycapi-minimax-h3",
+      "modelName": "MiniMax H3",
+      "resolution": "2k",
+      "offerId": "q0150",
+      "specId": "b04e0fd58eb07739",
+      "unit": "task",
+      "priceCny": "4.08719",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "10",
+        "mode": "text-to-video",
+        "resolution": "2k"
+      }
+    },
+    {
+      "id": "retail:q0159",
+      "kind": "video",
+      "modelId": "ycapi-omni-flash-1-1",
+      "modelName": "Omni Flash 1.1",
+      "resolution": "720p",
+      "offerId": "q0159",
+      "specId": "30bd54c92c0ad716",
+      "unit": "task",
+      "priceCny": "1.9282",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "10",
+        "mode": "text-to-video",
+        "resolution": "720p"
+      }
+    },
+    {
+      "id": "retail:q0160",
+      "kind": "video",
+      "modelId": "ycapi-omni-flash-1-1",
+      "modelName": "Omni Flash 1.1",
+      "resolution": "1080p",
+      "offerId": "q0160",
+      "specId": "d92f9ccab34b3016",
+      "unit": "task",
+      "priceCny": "2.0374",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "10",
+        "mode": "text-to-video",
+        "resolution": "1080p"
+      }
+    },
+    {
+      "id": "retail:q0179",
+      "kind": "video",
+      "modelId": "ycapi-grok-imagine-1-5-7tu-special",
+      "modelName": "GK Imagine 1.5 Pro",
+      "resolution": "480p",
+      "offerId": "q0179",
+      "specId": "ca70bc25c56f6312",
+      "unit": "task",
+      "priceCny": "0.864",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "5",
+        "mode": "text-to-video",
+        "resolution": "480p"
+      }
+    },
+    {
+      "id": "retail:q0180",
+      "kind": "video",
+      "modelId": "ycapi-grok-imagine-1-5-7tu-special",
+      "modelName": "GK Imagine 1.5 Pro",
+      "resolution": "480p",
+      "offerId": "q0180",
+      "specId": "f0d5591a270549b2",
+      "unit": "task",
+      "priceCny": "1.728",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "10",
+        "mode": "text-to-video",
+        "resolution": "480p"
+      }
+    },
+    {
+      "id": "retail:q0181",
+      "kind": "video",
+      "modelId": "ycapi-grok-imagine-1-5-7tu-special",
+      "modelName": "GK Imagine 1.5 Pro",
+      "resolution": "720p",
+      "offerId": "q0181",
+      "specId": "ac22b4d69d54d0bd",
+      "unit": "task",
+      "priceCny": "1.046",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "5",
+        "mode": "text-to-video",
+        "resolution": "720p"
+      }
+    },
+    {
+      "id": "retail:q0182",
+      "kind": "video",
+      "modelId": "ycapi-grok-imagine-1-5-7tu-special",
+      "modelName": "GK Imagine 1.5 Pro",
+      "resolution": "720p",
+      "offerId": "q0182",
+      "specId": "30bd54c92c0ad716",
+      "unit": "task",
+      "priceCny": "1.546",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "10",
+        "mode": "text-to-video",
+        "resolution": "720p"
+      }
+    },
+    {
+      "id": "retail:q0183",
+      "kind": "video",
+      "modelId": "ycapi-grok-imagine-1.5",
+      "modelName": "GK Imagine 1.5",
+      "resolution": "720p",
+      "offerId": "q0183",
+      "specId": "30bd54c92c0ad716",
+      "unit": "task",
+      "priceCny": "1.546",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "10",
+        "mode": "text-to-video",
+        "resolution": "720p"
+      }
+    },
+    {
+      "id": "retail:q0184",
+      "kind": "video",
+      "modelId": "ycapi-grok-imagine-1.5",
+      "modelName": "GK Imagine 1.5",
+      "resolution": "480p",
+      "offerId": "q0184",
+      "specId": "f0d5591a270549b2",
+      "unit": "task",
+      "priceCny": "1.728",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "10",
+        "mode": "text-to-video",
+        "resolution": "480p"
+      }
+    },
+    {
+      "id": "retail:q0185",
+      "kind": "video",
+      "modelId": "ycapi-grok-imagine-1.5",
+      "modelName": "GK Imagine 1.5",
+      "resolution": "1080p",
+      "offerId": "q0185",
+      "specId": "d92f9ccab34b3016",
+      "unit": "task",
+      "priceCny": "2.638",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "10",
+        "mode": "text-to-video",
+        "resolution": "1080p"
+      }
+    },
+    {
+      "id": "retail:q0186",
+      "kind": "video",
+      "modelId": "ycapi-grok-imagine-video",
+      "modelName": "GK Imagine 1.0",
+      "resolution": "720p",
+      "offerId": "q0186",
+      "specId": "ac22b4d69d54d0bd",
+      "unit": "task",
+      "priceCny": "0.8185",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "5",
+        "mode": "text-to-video",
+        "resolution": "720p"
+      }
+    },
+    {
+      "id": "retail:q0187",
+      "kind": "video",
+      "modelId": "ycapi-grok-imagine-video",
+      "modelName": "GK Imagine 1.0",
+      "resolution": "720p",
+      "offerId": "q0187",
+      "specId": "30bd54c92c0ad716",
+      "unit": "task",
+      "priceCny": "1.637",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "10",
+        "mode": "text-to-video",
+        "resolution": "720p"
+      }
+    },
+    {
+      "id": "retail:q0188",
+      "kind": "video",
+      "modelId": "ycapi-grok-imagine-video",
+      "modelName": "GK Imagine 1.0",
+      "resolution": "480p",
+      "offerId": "q0188",
+      "specId": "ca70bc25c56f6312",
+      "unit": "task",
+      "priceCny": "0.7275",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "5",
+        "mode": "text-to-video",
+        "resolution": "480p"
+      }
+    },
+    {
+      "id": "retail:q0189",
+      "kind": "video",
+      "modelId": "ycapi-grok-imagine-video",
+      "modelName": "GK Imagine 1.0",
+      "resolution": "480p",
+      "offerId": "q0189",
+      "specId": "f0d5591a270549b2",
+      "unit": "task",
+      "priceCny": "1.455",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "10",
+        "mode": "text-to-video",
+        "resolution": "480p"
+      }
+    },
+    {
+      "id": "retail:q0241",
+      "kind": "image",
+      "modelId": "ycapi-grok-imagine-image",
+      "modelName": "GK Imagine 1.0 图像",
+      "offerId": "q0241",
+      "specId": "b1d163f04add7327",
+      "unit": "image",
+      "priceCny": "0.11487",
+      "params": {
+        "count": 1,
+        "mode": "text-to-image",
+        "size": "1:1"
+      }
+    },
+    {
+      "id": "retail:q0249",
+      "kind": "video",
+      "modelId": "ycapi-grok-imagine-video-special",
+      "modelName": "GK-1.0 多图 · 特价",
+      "resolution": "720p",
+      "offerId": "q0249",
+      "specId": "30bd54c92c0ad716",
+      "unit": "task",
+      "priceCny": "1.91",
+      "params": {
+        "aspect_ratio": "16:9",
+        "count": 1,
+        "duration": "10",
+        "mode": "text-to-video",
+        "resolution": "720p"
+      }
+    },
+    {
+      "id": "retail:q0251",
+      "kind": "image",
+      "modelId": "ycapi-gemini-3.1-flash-lite-image",
+      "modelName": "GM-3.1 Flash Lite Image",
+      "offerId": "q0251",
+      "specId": "ed67fe2877e5345e",
+      "unit": "image",
+      "priceCny": "0.14956",
+      "params": {
+        "aspect_ratio": "1:1",
+        "count": 1,
+        "mode": "text-to-image",
+        "size": "1K"
+      }
+    },
+    {
+      "id": "retail:q0252",
+      "kind": "image",
+      "modelId": "ycapi-flux-2",
+      "modelName": "FX-2.0 Pro",
+      "offerId": "q0252",
+      "specId": "b1d163f04add7327",
+      "unit": "image",
+      "priceCny": "0.13717",
+      "params": {
+        "count": 1,
+        "mode": "text-to-image",
+        "size": "1:1"
+      }
+    },
+    {
+      "id": "retail:q0253",
+      "kind": "image",
+      "modelId": "ycapi-flux-kontext",
+      "modelName": "FX Kontext 编辑",
+      "offerId": "q0253",
+      "specId": "e03303c81ccc3dc7",
+      "unit": "image",
+      "priceCny": "0.14543",
+      "params": {
+        "count": 1,
+        "mode": "text-to-image",
+        "quality": "pro",
+        "size": "1:1"
+      }
+    },
+    {
+      "id": "retail:q0254",
+      "kind": "image",
+      "modelId": "ycapi-flux-kontext",
+      "modelName": "FX Kontext 编辑",
+      "offerId": "q0254",
+      "specId": "d55a007e9c829202",
+      "unit": "image",
+      "priceCny": "0.19912",
+      "params": {
+        "count": 1,
+        "mode": "text-to-image",
+        "quality": "max",
+        "size": "1:1"
+      }
+    },
+    {
+      "id": "retail:q0272",
+      "kind": "image",
+      "modelId": "ycapi-kling-image-o3",
+      "modelName": "可灵图片 O3",
+      "offerId": "q0272",
+      "specId": "ed67fe2877e5345e",
+      "unit": "image",
+      "priceCny": "0.1826",
+      "params": {
+        "aspect_ratio": "1:1",
+        "count": 1,
+        "mode": "text-to-image",
+        "size": "1K"
+      }
+    },
+    {
+      "id": "retail:q0273",
+      "kind": "image",
+      "modelId": "ycapi-kling-image-o3",
+      "modelName": "可灵图片 O3",
+      "offerId": "q0273",
+      "specId": "7cffccab262c7e46",
+      "unit": "image",
+      "priceCny": "0.1826",
+      "params": {
+        "aspect_ratio": "1:1",
+        "count": 1,
+        "mode": "text-to-image",
+        "size": "2K"
+      }
+    },
+    {
+      "id": "retail:q0274",
+      "kind": "image",
+      "modelId": "ycapi-kling-image-o3",
+      "modelName": "可灵图片 O3",
+      "offerId": "q0274",
+      "specId": "049ea0991d21bf4c",
+      "unit": "image",
+      "priceCny": "0.1826",
+      "params": {
+        "aspect_ratio": "1:1",
+        "count": 1,
+        "mode": "text-to-image",
+        "size": "4K"
+      }
+    },
+    {
+      "id": "retail:q0275",
+      "kind": "image",
+      "modelId": "ycapi-grok-imagine-image-2.0",
+      "modelName": "GK Imagine 2.0 图像",
+      "offerId": "q0275",
+      "specId": "b1d163f04add7327",
+      "unit": "image",
+      "priceCny": "0.14461",
+      "params": {
+        "count": 1,
+        "mode": "text-to-image",
+        "size": "1:1"
+      }
+    },
+    {
+      "id": "retail:q0276",
+      "kind": "image",
+      "modelId": "ycapi-gemini-nano-banana-2.1-image",
+      "modelName": "GM NB 2.1 Image",
+      "offerId": "q0276",
+      "specId": "ed67fe2877e5345e",
+      "unit": "image",
+      "priceCny": "0.1793",
+      "params": {
+        "aspect_ratio": "1:1",
+        "count": 1,
+        "mode": "text-to-image",
+        "size": "1K"
+      }
+    },
+    {
+      "id": "retail:q0277",
+      "kind": "image",
+      "modelId": "ycapi-gemini-nano-banana-2.1-image",
+      "modelName": "GM NB 2.1 Image",
+      "offerId": "q0277",
+      "specId": "7cffccab262c7e46",
+      "unit": "image",
+      "priceCny": "0.1793",
+      "params": {
+        "aspect_ratio": "1:1",
+        "count": 1,
+        "mode": "text-to-image",
+        "size": "2K"
+      }
+    },
+    {
+      "id": "retail:q0278",
+      "kind": "image",
+      "modelId": "ycapi-gemini-nano-banana-2.1-image",
+      "modelName": "GM NB 2.1 Image",
+      "offerId": "q0278",
+      "specId": "049ea0991d21bf4c",
+      "unit": "image",
+      "priceCny": "0.1793",
+      "params": {
+        "aspect_ratio": "1:1",
+        "count": 1,
+        "mode": "text-to-image",
+        "size": "4K"
+      }
+    },
+    {
+      "id": "native:qwen3-tts-flash:characters",
+      "kind": "audio",
+      "modelId": "qwen3-tts-flash",
+      "modelName": "Qwen3 TTS Flash",
+      "unit": "character",
+      "priceCny": "0.00008",
+      "params": {
+        "billing": "provider-reported characters",
+        "initialRetailReference": "Published Qwen price reference; administrator retail tariff, supplier cost unknown"
+      }
+    }
+  ]
+}

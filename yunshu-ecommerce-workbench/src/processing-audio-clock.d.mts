@@ -1,0 +1,2 @@
+export function processingTimelineDuration(input:{clips:{start:number;end:number;speed:number}[];audioTracks:{start:number;end:number;speed:number;offset?:number}[]}):number;
+export function startAudioPreviewClock(input:{duration:number;position:()=>number;isCurrent:()=>boolean;onTime:(time:number)=>void;onEnded:()=>void;canAdvance?:(time:number)=>boolean|number;now?:()=>number;requestFrame?:(callback:(time:number)=>void)=>number;cancelFrame?:(id:number)=>void}):()=>void;

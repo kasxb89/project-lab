@@ -1,0 +1,39 @@
+@import "../create/create.wxss";
+.tool-picker{margin-top:28rpx;padding:24rpx 26rpx;background:#eeefe7;border-radius:12rpx;font-size:25rpx;color:#687263}
+.tool-picker text{float:right;color:#234e40;font-weight:600}
+.clip-card{padding:24rpx;margin-top:22rpx;border:1rpx solid #eeefe7;border-radius:12rpx;background:#f6f4ef}
+.clip-name{font-size:25rpx;line-height:1.6;min-width:0;word-break:break-all}
+.clip-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20rpx;margin-top:20rpx}
+.clip-grid label{font-size:22rpx;color:#687263;line-height:1.7}
+.clip-grid input{height:76rpx;padding:12rpx 18rpx;background:#fffefa;border:1rpx solid #eeefe7;border-radius:12rpx;margin-top:10rpx;color:#1e2823;font-size:27rpx}
+.clip-order{display:flex;gap:26rpx;font-size:24rpx}
+.timeline-total{margin-top:26rpx;padding:22rpx;background:#eeefe7;border-radius:12rpx;color:#234e40;font-weight:600}
+.source-stage{position:relative;width:100%;overflow:hidden;border-radius:12rpx;background:#17221d}
+.source-media{position:absolute;left:0;top:0;width:100%;height:100%}
+.region-overlay{pointer-events:none;position:absolute;left:0;top:0;width:100%;height:100%}
+.region-box{position:absolute;border:3rpx solid #858b7e;background:#234e4022;box-sizing:border-box}
+.region-box text{display:inline-block;padding:4rpx 10rpx;background:#234e40;color:#fffefa;font-size:20rpx}
+.setting-row switch{transform:scale(.78);transform-origin:right center}
+.output-card{padding-top:26rpx;margin-top:26rpx;border-top:1rpx solid #eeefe7}
+.output-image{display:block;width:100%;margin-top:18rpx;border-radius:12rpx}
+.output-video{width:100%;margin-top:18rpx;border-radius:12rpx}
+.audio-preview{display:block;width:100%;margin-top:20rpx}
+.output-actions{display:flex;gap:16rpx;margin-top:20rpx}
+.small-button{flex:1;padding:20rpx 12rpx;font-size:24rpx}
+
+
+.card{margin-top:32rpx;padding:30rpx 0;background:transparent;border:0;border-top:1rpx solid #dfdfd5;border-radius:0}
+
+.section-title{font-size:30rpx;font-weight:600;letter-spacing:1rpx}
+.small-muted{color:#75806e;line-height:1.75}
+.setting-row{min-height:84rpx;padding:20rpx 0;border-bottom-color:#dfdfd5}
+.setting-cell{background:#eeefe7;border-radius:8rpx}
+.notice,.receipt{border:0;border-left:3rpx solid #84957c;border-radius:0;background:#eeefe7;color:#4b5e49}
+.preview-panel{border:1rpx solid #dfdfd5}
+.actions>button{min-height:72rpx}
+
+
+/* Long model names and form values must shrink inside narrow columns. */
+.page-heading>view:first-child{min-width:0;flex:1}.page-heading>.link,.page-heading>button{flex-shrink:0}.section-title{overflow-wrap:anywhere;word-break:break-word}.setting-grid>picker,.time-grid>view,.module-grid>picker,.clip-grid>label{min-width:0}.setting-value,.parameter-control,.setting-cell>view,.source-summary{min-width:0;overflow-wrap:anywhere;word-break:break-word}.parameter-options label{max-width:100%;min-width:0;overflow-wrap:anywhere}.material-icon,.material-kind{flex-shrink:0}
+
+.clip-grid label{min-width:0;overflow-wrap:anywhere;word-break:break-word}.clip-grid input{box-sizing:border-box;min-width:0;width:100%}.tool-picker{overflow-wrap:anywhere;word-break:break-word}.output-card .field-label{overflow-wrap:anywhere;word-break:break-word}

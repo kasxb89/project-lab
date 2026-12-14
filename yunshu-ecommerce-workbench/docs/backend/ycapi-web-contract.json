@@ -1,0 +1,634 @@
+{
+  "version": 2,
+  "updatedAt": "2026-10-29T16:31:18.204Z",
+  "catalog": {
+    "sourceFile": "shared/retail-model-catalog.json",
+    "count": 66,
+    "publicIdPrefix": "ycapi-",
+    "models": [
+      {
+        "id": "ycapi-claude-fable-5",
+        "upstreamModelId": "claude-fable-5",
+        "kind": "text",
+        "name": "CL Fable 5",
+        "billingMode": "token_metered",
+        "billingUnit": "token"
+      },
+      {
+        "id": "ycapi-claude-fable-5-1",
+        "upstreamModelId": "claude-fable-5-1",
+        "kind": "text",
+        "name": "CL Fable 5.1",
+        "billingMode": "token_metered",
+        "billingUnit": "token"
+      },
+      {
+        "id": "ycapi-claude-haiku-4-5",
+        "upstreamModelId": "claude-haiku-4-5",
+        "kind": "text",
+        "name": "CL Haiku 4.5",
+        "billingMode": "token_metered",
+        "billingUnit": "token"
+      },
+      {
+        "id": "ycapi-claude-opus-4-6",
+        "upstreamModelId": "claude-opus-4-6",
+        "kind": "text",
+        "name": "CL Opus 4.6",
+        "billingMode": "token_metered",
+        "billingUnit": "token"
+      },
+      {
+        "id": "ycapi-claude-opus-4-7",
+        "upstreamModelId": "claude-opus-4-7",
+        "kind": "text",
+        "name": "CL Opus 4.7",
+        "billingMode": "token_metered",
+        "billingUnit": "token"
+      },
+      {
+        "id": "ycapi-claude-opus-4-8",
+        "upstreamModelId": "claude-opus-4-8",
+        "kind": "text",
+        "name": "CL Opus 4.8",
+        "billingMode": "token_metered",
+        "billingUnit": "token"
+      },
+      {
+        "id": "ycapi-claude-opus-5",
+        "upstreamModelId": "claude-opus-5",
+        "kind": "text",
+        "name": "CL Opus 5",
+        "billingMode": "token_metered",
+        "billingUnit": "token"
+      },
+      {
+        "id": "ycapi-claude-opus-5-5",
+        "upstreamModelId": "claude-opus-5-5",
+        "kind": "text",
+        "name": "CL Opus 5.5",
+        "billingMode": "token_metered",
+        "billingUnit": "token"
+      },
+      {
+        "id": "ycapi-claude-sonnet-4-6",
+        "upstreamModelId": "claude-sonnet-4-6",
+        "kind": "text",
+        "name": "CL Sonnet 4.6",
+        "billingMode": "token_metered",
+        "billingUnit": "token"
+      },
+      {
+        "id": "ycapi-claude-sonnet-5",
+        "upstreamModelId": "claude-sonnet-5",
+        "kind": "text",
+        "name": "CL Sonnet 5",
+        "billingMode": "token_metered",
+        "billingUnit": "token"
+      },
+      {
+        "id": "ycapi-claude-sonnet-5-5",
+        "upstreamModelId": "claude-sonnet-5-5",
+        "kind": "text",
+        "name": "CL Sonnet 5.5",
+        "billingMode": "token_metered",
+        "billingUnit": "token"
+      },
+      {
+        "id": "ycapi-doubao-seedream-5-0-pro",
+        "upstreamModelId": "doubao-seedream-5-0-pro",
+        "kind": "image",
+        "name": "豆包 Seedream 5.0 Pro",
+        "billingMode": "fixed_amount",
+        "billingUnit": "image"
+      },
+      {
+        "id": "ycapi-flux-2",
+        "upstreamModelId": "flux-2",
+        "kind": "image",
+        "name": "FX-2.0 Pro",
+        "billingMode": "fixed_amount",
+        "billingUnit": "image"
+      },
+      {
+        "id": "ycapi-flux-kontext",
+        "upstreamModelId": "flux-kontext",
+        "kind": "image",
+        "name": "FX Kontext 编辑",
+        "billingMode": "fixed_amount",
+        "billingUnit": "image"
+      },
+      {
+        "id": "ycapi-gemini-2.5-pro-tts",
+        "upstreamModelId": "gemini-2.5-pro-tts",
+        "kind": "audio",
+        "name": "GM-2.5 Pro TTS",
+        "billingMode": "token_metered",
+        "billingUnit": "token"
+      },
+      {
+        "id": "ycapi-gemini-3-pro-image",
+        "upstreamModelId": "gemini-3-pro-image",
+        "kind": "image",
+        "name": "GM-3 Pro Image",
+        "billingMode": "fixed_amount",
+        "billingUnit": "image"
+      },
+      {
+        "id": "ycapi-gemini-3.1-flash-image",
+        "upstreamModelId": "gemini-3.1-flash-image",
+        "kind": "image",
+        "name": "GM-3.1 Flash Image",
+        "billingMode": "fixed_amount",
+        "billingUnit": "image"
+      },
+      {
+        "id": "ycapi-gemini-3.1-flash-lite",
+        "upstreamModelId": "gemini-3.1-flash-lite",
+        "kind": "text",
+        "name": "GM-3.1 Flash Lite",
+        "billingMode": "token_metered",
+        "billingUnit": "token"
+      },
+      {
+        "id": "ycapi-gemini-3.1-flash-lite-image",
+        "upstreamModelId": "gemini-3.1-flash-lite-image",
+        "kind": "image",
+        "name": "GM-3.1 Flash Lite Image",
+        "billingMode": "fixed_amount",
+        "billingUnit": "image"
+      },
+      {
+        "id": "ycapi-gemini-3.1-flash-tts",
+        "upstreamModelId": "gemini-3.1-flash-tts",
+        "kind": "audio",
+        "name": "GM-3.1 Flash TTS",
+        "billingMode": "token_metered",
+        "billingUnit": "token"
+      },
+      {
+        "id": "ycapi-gemini-3.5-flash",
+        "upstreamModelId": "gemini-3.5-flash",
+        "kind": "text",
+        "name": "GM-3.5 Flash",
+        "billingMode": "token_metered",
+        "billingUnit": "token"
+      },
+      {
+        "id": "ycapi-gemini-3.5-flash-lite",
+        "upstreamModelId": "gemini-3.5-flash-lite",
+        "kind": "text",
+        "name": "GM-3.5 Flash Lite",
+        "billingMode": "token_metered",
+        "billingUnit": "token"
+      },
+      {
+        "id": "ycapi-gemini-3.6-flash",
+        "upstreamModelId": "gemini-3.6-flash",
+        "kind": "text",
+        "name": "GM-3.6 Flash",
+        "billingMode": "token_metered",
+        "billingUnit": "token"
+      },
+      {
+        "id": "ycapi-gemini-3.7-flash",
+        "upstreamModelId": "gemini-3.7-flash",
+        "kind": "text",
+        "name": "GM-3.7 Flash",
+        "billingMode": "token_metered",
+        "billingUnit": "token"
+      },
+      {
+        "id": "ycapi-gemini-3.8-flash",
+        "upstreamModelId": "gemini-3.8-flash",
+        "kind": "text",
+        "name": "GM-3.8 Flash",
+        "billingMode": "token_metered",
+        "billingUnit": "token"
+      },
+      {
+        "id": "ycapi-gemini-4-argon",
+        "upstreamModelId": "gemini-4-argon",
+        "kind": "text",
+        "name": "GM-4 Argon",
+        "billingMode": "token_metered",
+        "billingUnit": "token"
+      },
+      {
+        "id": "ycapi-gemini-nano-banana-2.1-image",
+        "upstreamModelId": "gemini-nano-banana-2.1-image",
+        "kind": "image",
+        "name": "GM NB 2.1 Image",
+        "billingMode": "fixed_amount",
+        "billingUnit": "image"
+      },
+      {
+        "id": "ycapi-glm-5.2",
+        "upstreamModelId": "glm-5.2",
+        "kind": "text",
+        "name": "GLM-5.2",
+        "billingMode": "token_metered",
+        "billingUnit": "token"
+      },
+      {
+        "id": "ycapi-glm-5.3",
+        "upstreamModelId": "glm-5.3",
+        "kind": "text",
+        "name": "GLM-5.3",
+        "billingMode": "token_metered",
+        "billingUnit": "token"
+      },
+      {
+        "id": "ycapi-glm-5.3-flash",
+        "upstreamModelId": "glm-5.3-flash",
+        "kind": "text",
+        "name": "GLM-5.3 Flash",
+        "billingMode": "token_metered",
+        "billingUnit": "token"
+      },
+      {
+        "id": "ycapi-gpt-4o-mini-tts",
+        "upstreamModelId": "gpt-4o-mini-tts",
+        "kind": "audio",
+        "name": "GT-4o Mini TTS",
+        "billingMode": "token_metered",
+        "billingUnit": "token"
+      },
+      {
+        "id": "ycapi-gpt-5.3-codex",
+        "upstreamModelId": "gpt-5.3-codex",
+        "kind": "text",
+        "name": "GT-5.3 Codex",
+        "billingMode": "token_metered",
+        "billingUnit": "token"
+      },
+      {
+        "id": "ycapi-gpt-5.4",
+        "upstreamModelId": "gpt-5.4",
+        "kind": "text",
+        "name": "GT-5.4",
+        "billingMode": "token_metered",
+        "billingUnit": "token"
+      },
+      {
+        "id": "ycapi-gpt-5.4-mini",
+        "upstreamModelId": "gpt-5.4-mini",
+        "kind": "text",
+        "name": "GT-5.4 Mini",
+        "billingMode": "token_metered",
+        "billingUnit": "token"
+      },
+      {
+        "id": "ycapi-gpt-5.4-nano",
+        "upstreamModelId": "gpt-5.4-nano",
+        "kind": "text",
+        "name": "GT-5.4 Nano",
+        "billingMode": "token_metered",
+        "billingUnit": "token"
+      },
+      {
+        "id": "ycapi-gpt-5.5",
+        "upstreamModelId": "gpt-5.5",
+        "kind": "text",
+        "name": "GT-5.5",
+        "billingMode": "token_metered",
+        "billingUnit": "token"
+      },
+      {
+        "id": "ycapi-gpt-5.6-luna",
+        "upstreamModelId": "gpt-5.6-luna",
+        "kind": "text",
+        "name": "GT-5.6 Luna",
+        "billingMode": "token_metered",
+        "billingUnit": "token"
+      },
+      {
+        "id": "ycapi-gpt-5.6-sol",
+        "upstreamModelId": "gpt-5.6-sol",
+        "kind": "text",
+        "name": "GT-5.6 Sol",
+        "billingMode": "token_metered",
+        "billingUnit": "token"
+      },
+      {
+        "id": "ycapi-gpt-5.6-terra",
+        "upstreamModelId": "gpt-5.6-terra",
+        "kind": "text",
+        "name": "GT-5.6 Terra",
+        "billingMode": "token_metered",
+        "billingUnit": "token"
+      },
+      {
+        "id": "ycapi-gpt-6-astra",
+        "upstreamModelId": "gpt-6-astra",
+        "kind": "text",
+        "name": "GT-6 Astra",
+        "billingMode": "token_metered",
+        "billingUnit": "token"
+      },
+      {
+        "id": "ycapi-gpt-6-sol",
+        "upstreamModelId": "gpt-6-sol",
+        "kind": "text",
+        "name": "GT-6 Sol",
+        "billingMode": "token_metered",
+        "billingUnit": "token"
+      },
+      {
+        "id": "ycapi-gpt-6.1-sol",
+        "upstreamModelId": "gpt-6.1-sol",
+        "kind": "text",
+        "name": "GT-6.1 Sol",
+        "billingMode": "token_metered",
+        "billingUnit": "token"
+      },
+      {
+        "id": "ycapi-grok-4.5",
+        "upstreamModelId": "grok-4.5",
+        "kind": "text",
+        "name": "GK-4.5",
+        "billingMode": "token_metered",
+        "billingUnit": "token"
+      },
+      {
+        "id": "ycapi-grok-4.6",
+        "upstreamModelId": "grok-4.6",
+        "kind": "text",
+        "name": "GK-4.6",
+        "billingMode": "token_metered",
+        "billingUnit": "token"
+      },
+      {
+        "id": "ycapi-grok-4.7",
+        "upstreamModelId": "grok-4.7",
+        "kind": "text",
+        "name": "GK-4.7",
+        "billingMode": "token_metered",
+        "billingUnit": "token"
+      },
+      {
+        "id": "ycapi-grok-imagine-1-5-7tu-special",
+        "upstreamModelId": "grok-imagine-1-5-7tu-special",
+        "kind": "video",
+        "name": "GK Imagine 1.5 Pro",
+        "billingMode": "fixed_amount",
+        "billingUnit": "second"
+      },
+      {
+        "id": "ycapi-grok-imagine-1.5",
+        "upstreamModelId": "grok-imagine-1.5",
+        "kind": "video",
+        "name": "GK Imagine 1.5",
+        "billingMode": "fixed_amount",
+        "billingUnit": "second"
+      },
+      {
+        "id": "ycapi-grok-imagine-image",
+        "upstreamModelId": "grok-imagine-image",
+        "kind": "image",
+        "name": "GK Imagine 1.0 图像",
+        "billingMode": "fixed_amount",
+        "billingUnit": "image"
+      },
+      {
+        "id": "ycapi-grok-imagine-image-2.0",
+        "upstreamModelId": "grok-imagine-image-2.0",
+        "kind": "image",
+        "name": "GK Imagine 2.0 图像",
+        "billingMode": "fixed_amount",
+        "billingUnit": "image"
+      },
+      {
+        "id": "ycapi-grok-imagine-video",
+        "upstreamModelId": "grok-imagine-video",
+        "kind": "video",
+        "name": "GK Imagine 1.0",
+        "billingMode": "fixed_amount",
+        "billingUnit": "second"
+      },
+      {
+        "id": "ycapi-grok-imagine-video-special",
+        "upstreamModelId": "grok-imagine-video-special",
+        "kind": "video",
+        "name": "GK-1.0 多图 · 特价",
+        "billingMode": "fixed_amount",
+        "billingUnit": "second"
+      },
+      {
+        "id": "ycapi-kling-image-o3",
+        "upstreamModelId": "kling-image-o3",
+        "kind": "image",
+        "name": "可灵图片 O3",
+        "billingMode": "fixed_amount",
+        "billingUnit": "image"
+      },
+      {
+        "id": "ycapi-kling-v4",
+        "upstreamModelId": "kling-v4",
+        "kind": "video",
+        "name": "可灵 4.0",
+        "billingMode": "fixed_amount",
+        "billingUnit": "second"
+      },
+      {
+        "id": "ycapi-minimax-h3",
+        "upstreamModelId": "minimax-h3",
+        "kind": "video",
+        "name": "MiniMax H3",
+        "billingMode": "fixed_amount",
+        "billingUnit": "second"
+      },
+      {
+        "id": "ycapi-minimax-m3",
+        "upstreamModelId": "minimax-m3",
+        "kind": "text",
+        "name": "MiniMax-M3",
+        "billingMode": "token_metered",
+        "billingUnit": "token"
+      },
+      {
+        "id": "ycapi-omni-flash-1-1",
+        "upstreamModelId": "omni-flash-1-1",
+        "kind": "video",
+        "name": "Omni Flash 1.1",
+        "billingMode": "fixed_amount",
+        "billingUnit": "second"
+      },
+      {
+        "id": "ycapi-qwen3.6-plus",
+        "upstreamModelId": "qwen3.6-plus",
+        "kind": "text",
+        "name": "通义千问 3.6 Plus",
+        "billingMode": "token_metered",
+        "billingUnit": "token"
+      },
+      {
+        "id": "ycapi-qwen3.7-max",
+        "upstreamModelId": "qwen3.7-max",
+        "kind": "text",
+        "name": "通义千问 3.7 Max",
+        "billingMode": "token_metered",
+        "billingUnit": "token"
+      },
+      {
+        "id": "ycapi-qwen3.8-flash",
+        "upstreamModelId": "qwen3.8-flash",
+        "kind": "text",
+        "name": "通义千问 3.8 Flash",
+        "billingMode": "token_metered",
+        "billingUnit": "token"
+      },
+      {
+        "id": "ycapi-qwen3.8-max",
+        "upstreamModelId": "qwen3.8-max",
+        "kind": "text",
+        "name": "通义千问 3.8-Max",
+        "billingMode": "token_metered",
+        "billingUnit": "token"
+      },
+      {
+        "id": "ycapi-seedance-2-0-manju-special",
+        "upstreamModelId": "seedance-2-0-manju-special",
+        "kind": "video",
+        "name": "Seedance 2.0 · 漫剧特价",
+        "billingMode": "fixed_amount",
+        "billingUnit": "second"
+      },
+      {
+        "id": "ycapi-seedance-2-0-official",
+        "upstreamModelId": "seedance-2-0-official",
+        "kind": "video",
+        "name": "Seedance 2.0 · 官方直连",
+        "billingMode": "fixed_amount",
+        "billingUnit": "second"
+      },
+      {
+        "id": "ycapi-seedance-2-0-promo",
+        "upstreamModelId": "seedance-2-0-promo",
+        "kind": "video",
+        "name": "Seedance 2.0 · 特价按秒",
+        "billingMode": "fixed_amount",
+        "billingUnit": "second"
+      },
+      {
+        "id": "ycapi-seedance-2-5",
+        "upstreamModelId": "seedance-2-5",
+        "kind": "video",
+        "name": "Seedance 2.5 · 官方直连",
+        "billingMode": "fixed_amount",
+        "billingUnit": "second"
+      },
+      {
+        "id": "ycapi-seedance-2-5-promo",
+        "upstreamModelId": "seedance-2-5-promo",
+        "kind": "video",
+        "name": "Seedance 2.5 · 特价按秒",
+        "billingMode": "fixed_amount",
+        "billingUnit": "second"
+      },
+      {
+        "id": "ycapi-seedance-2-5-special",
+        "upstreamModelId": "seedance-2-5-special",
+        "kind": "video",
+        "name": "Seedance 2.5 · 特价按次",
+        "billingMode": "fixed_amount",
+        "billingUnit": "second"
+      }
+    ],
+    "source": "https://ycapi.token6688.com/v1/logical-models",
+    "accountScopeVerified": true
+  },
+  "implementation": {
+    "catalog": "server/provider-catalog.mjs",
+    "client": "server/providers/ycapi.mjs",
+    "runtime": "server/ycapi-runtime.mjs",
+    "pricing": "server/ycapi-pricing.mjs",
+    "commerce": "server/commerce.mjs",
+    "pricingAuthority": "Node server; Go/admin mirror only; do not add the markup twice",
+    "routes": {
+      "models": "GET /api/models",
+      "quote": "POST /api/creative/quote",
+      "submit": "POST /api/creative/jobs",
+      "query": "GET /api/creative/jobs/:id"
+    },
+    "submitRequires": [
+      "same parameter quote fingerprint",
+      "server-owned local asset references",
+      "full selected upstream lane pinned in private plan",
+      "explicit visible CNY price approval"
+    ]
+  },
+  "pricing": {
+    "version": "ycapi-retail-20261030-v1",
+    "currency": "CNY",
+    "markupPerImage": 0.1,
+    "markupPerOutputSecond": 0.1,
+    "precision": 6,
+    "image": "Approved per-image price; fixed selected channel; reject cost increases or unlisted parameters.",
+    "video": "Approved per-second price for the exact native clip duration; fixed selected channel; reject cost increases or unlisted parameters.",
+    "nativeCreditConversion": "explicit only, no implicit USD/CREDIT to CNY conversion",
+    "tokenMetered": "Text and audio use frozen paired token rates and measured usage; ambiguous receipts retain review. Audio with only a verified final CNY receipt uses the lower retail-to-cost ratio.",
+    "h3Composition": "Only listed native H3 offers are on sale; unpriced compositions cannot create new submissions.",
+    "retailPolicyVersion": "ycapi-retail-20261030-v1",
+    "priceBookSource": "server/retail-price-book.json",
+    "text": "Fixed selected channel; charge the approved noncached input/output token rates; unpriced cache hits are not charged. Input without verified cache counters is not charged.",
+    "audio": "Fixed selected channel; meter text/audio tokens; if only an explicit final CNY receipt is supplied, use the lower input/output retail-to-cost ratio so the charge never exceeds either advertised rate."
+  },
+  "storage": {
+    "contract": "docs/backend/ycapi-oss-contract.json",
+    "stableUrls": "/api/assets/:id/file",
+    "finalSource": "generated",
+    "skipOutputRole": "segment",
+    "individualProviderOssUpload": false,
+    "temporarySignedUrlsPersisted": false
+  },
+  "checks": {
+    "scope": "account-rate-card-and-pinned-free-quotes",
+    "knownIssues": [],
+    "paidGenerationCalls": 0,
+    "approvedModels": 66,
+    "parameterPriceRows": 160
+  },
+  "mjBlendTransport": {
+    "scope": "mj_imagine + mode multi-reference only",
+    "canonical": "images:string[], count = output count",
+    "quote": "params.attachments:string[], image_count = distinct real reference count, count -> n",
+    "invoke": "outer attachments:string[], operation generate, params count -> n; no image_count",
+    "referencePolicy": "server-owned uploaded HTTPS, first-seen order, deduplicate stable URL, 2..4 distinct refs",
+    "textPadding": "text-to-image keeps params.images; no Blend adapter",
+    "retail": "image_count is reference count only; markup uses output images"
+  },
+  "controlledNativeReferences": {
+    "model": "ycapi-mj_imagine",
+    "mode": "text-to-image",
+    "ordinaryImages": {
+      "field": "images",
+      "max": 4
+    },
+    "roles": {
+      "character-reference": {
+        "field": "cref",
+        "max": 1,
+        "versions": [
+          "6",
+          "6.1"
+        ]
+      },
+      "style-reference": {
+        "field": "sref",
+        "max": 1
+      }
+    },
+    "source": "task-local owned asset roles -> server upload -> native HTTPS fields",
+    "rawUrlFromClient": false,
+    "referenceMarkup": 0,
+    "outputMarkupCny": 0.1,
+    "versionConflict": "Raw upstream cref available_when includes7, but its description explicitly says removed in7. Execution follows the stricter6/6.1 constraint, preserves source schema, and rejects7 before quote.",
+    "scope": "Creation, Canvas and Agent use the same owned-reference builder; quote/approval fingerprints bind roles.",
+    "verification": {
+      "freeQuoteCases": 3,
+      "actualPaidGeneration": false,
+      "evidence": "verification/ycapi-backend-acceptance-2026-10-27/free-mj-native-references.json"
+    }
+  }
+}

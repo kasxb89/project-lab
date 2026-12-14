@@ -1,0 +1,284 @@
+/*
+Copyright (C) 2023-2026 QuantumNous
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as
+published by the Free Software Foundation, either version 3 of the
+License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+For commercial licensing, please contact support@quantumnous.com
+*/
+
+.ambient-backdrop {
+  --ambient-distant-cloud: rgb(44 68 111 / 34%);
+  --ambient-near-cloud: rgb(67 87 123 / 24%);
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  contain: strict;
+  pointer-events: none;
+  user-select: none;
+  background: #030711;
+}
+
+.ambient-backdrop__canvas,
+.ambient-backdrop__fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.ambient-backdrop__canvas {
+  display: block;
+  opacity: 0;
+}
+.ambient-backdrop__canvas[data-ready='true'] {
+  opacity: 1;
+}
+.ambient-backdrop__canvas[data-ready='true'] + .ambient-backdrop__fallback {
+  visibility: hidden;
+}
+.ambient-backdrop__canvas[data-ready='true'] + .ambient-backdrop__fallback * {
+  animation-play-state: paused;
+}
+
+/* Explicit light/system-light choices retain readable native page headings. */
+.light .ambient-backdrop {
+  background: #f5f7fc;
+}
+.light .ambient-backdrop__canvas {
+  display: none;
+}
+.light .ambient-backdrop__stars {
+  stroke: #304966;
+}
+.light .ambient-backdrop__nebula,
+.light .ambient-backdrop__vignette {
+  display: none;
+}
+.light .ambient-backdrop__horizon {
+  opacity: 0.3;
+}
+
+.dark .ambient-backdrop {
+  --ambient-distant-cloud: rgb(49 74 121 / 40%);
+  --ambient-near-cloud: rgb(78 99 138 / 27%);
+}
+
+.ambient-backdrop__nebula,
+.ambient-backdrop__stars,
+.ambient-backdrop__beacons,
+.ambient-backdrop__horizon,
+.ambient-backdrop__vignette {
+  position: absolute;
+  pointer-events: none;
+}
+
+.ambient-backdrop__nebula {
+  inset: -16%;
+}
+
+.ambient-backdrop__nebula--distant {
+  background:
+    radial-gradient(
+      ellipse 45% 19% at 79% 26%,
+      var(--ambient-distant-cloud),
+      transparent 80%
+    ),
+    radial-gradient(
+      ellipse 39% 27% at 54% 51%,
+      rgb(35 49 78 / 29%),
+      transparent 78%
+    ),
+    radial-gradient(
+      ellipse 26% 36% at 12% 81%,
+      rgb(37 62 99 / 30%),
+      transparent 80%
+    );
+  animation: ambient-nebula-distant 38s linear infinite alternate;
+}
+
+.ambient-backdrop__nebula--cloud {
+  inset: -24%;
+  background:
+    radial-gradient(
+      ellipse 38% 9% at 67% 45%,
+      var(--ambient-near-cloud),
+      transparent 80%
+    ),
+    radial-gradient(
+      ellipse 29% 7% at 79% 39%,
+      rgb(113 129 155 / 13%),
+      transparent 82%
+    ),
+    radial-gradient(
+      ellipse 22% 14% at 43% 56%,
+      rgb(73 84 112 / 20%),
+      transparent 80%
+    );
+  transform: rotate(-28deg);
+  animation: ambient-nebula-cloud 29s linear infinite alternate;
+}
+
+.ambient-backdrop__stars {
+  display: block;
+  inset: -8%;
+  width: 116%;
+  height: 116%;
+  fill: none;
+}
+
+.ambient-backdrop__stars--far {
+  stroke: #9cacc7;
+  stroke-width: 0.85px;
+  opacity: 0.48;
+  animation: ambient-stars-far 62s linear infinite alternate;
+}
+
+.ambient-backdrop__stars--middle {
+  stroke: #c6d6f0;
+  stroke-width: 1.35px;
+  opacity: 0.7;
+  animation: ambient-stars-middle 44s linear infinite alternate;
+}
+
+.ambient-backdrop__stars--near {
+  stroke: #eff5ff;
+  stroke-width: 1.9px;
+  opacity: 0.85;
+  animation: ambient-stars-near 34s linear infinite alternate;
+}
+
+.ambient-backdrop__beacons {
+  inset: -5%;
+  width: 110%;
+  height: 110%;
+  opacity: 0.85;
+  animation: ambient-beacons-drift 40s linear infinite alternate;
+}
+
+.ambient-backdrop__horizon {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.75;
+  transform-origin: 100% 100%;
+  animation: ambient-horizon-drift 36s linear infinite alternate;
+}
+
+.ambient-backdrop__vignette {
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse at 60% 42%,
+      transparent 32%,
+      rgb(1 4 10 / 34%) 100%
+    ),
+    linear-gradient(90deg, rgb(1 4 9 / 24%), transparent 35%);
+}
+
+.ambient-backdrop[data-motion='paused'] *,
+.ambient-backdrop[data-motion='paused'] *::before,
+.ambient-backdrop[data-motion='paused'] *::after {
+  animation-play-state: paused;
+}
+
+@keyframes ambient-nebula-distant {
+  from {
+    transform: translate3d(-2%, 1%, 0) rotate(-8deg);
+    opacity: 0.8;
+  }
+  to {
+    transform: translate3d(3%, -2%, 0) rotate(-2deg);
+    opacity: 1;
+  }
+}
+
+@keyframes ambient-nebula-cloud {
+  from {
+    transform: translate3d(-3%, 2%, 0) rotate(-28deg);
+    opacity: 0.7;
+  }
+  to {
+    transform: translate3d(3%, -2%, 0) rotate(-23deg);
+    opacity: 1;
+  }
+}
+
+@keyframes ambient-stars-far {
+  from {
+    transform: translate3d(12px, 8px, 0);
+  }
+  to {
+    transform: translate3d(-24px, -16px, 0);
+  }
+}
+
+@keyframes ambient-stars-middle {
+  from {
+    transform: translate3d(24px, 16px, 0);
+  }
+  to {
+    transform: translate3d(-44px, -30px, 0);
+  }
+}
+
+@keyframes ambient-stars-near {
+  from {
+    transform: translate3d(44px, 28px, 0);
+  }
+  to {
+    transform: translate3d(-66px, -42px, 0);
+  }
+}
+
+@keyframes ambient-beacons-drift {
+  from {
+    transform: translate3d(16px, 12px, 0);
+    opacity: 0.75;
+  }
+  to {
+    transform: translate3d(-36px, -24px, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes ambient-horizon-drift {
+  from {
+    transform: translate3d(1%, 2%, 0) rotate(-2deg);
+  }
+  to {
+    transform: translate3d(-1%, -1%, 0) rotate(1deg);
+  }
+}
+
+@media (width <= 640px) {
+  .ambient-backdrop__nebula--cloud {
+    display: none;
+  }
+  .ambient-backdrop__stars--far {
+    opacity: 0.36;
+  }
+  .ambient-backdrop__horizon {
+    opacity: 0.48;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-backdrop *,
+  .ambient-backdrop *::before,
+  .ambient-backdrop *::after {
+    animation-play-state: paused !important;
+  }
+}

@@ -1,0 +1,60 @@
+<view class="page image-set-page motion-page {{reduceMotion ? 'motion-reduced' : ''}}">
+  <view class="page-heading"><view><view class="title">商详套图</view></view><text class="link" bindtap="openTasks">任务中心</text></view>
+  
+  <view class="card" wx:if="{{!authenticated}}"><view class="subtitle">登录后开始套图创作</view><button class="primary spaced" bindtap="login" disabled="{{checking}}">{{checking ? '正在检查账号' : '登录 / 注册'}}</button></view>
+  <block wx:else>
+    <view class="card"><view class="section-title">角色引用 · {{boundRoleNames}}</view><picker wx:if="{{roles.length}}" range="{{roleNames}}" bindchange="chooseRole" disabled="{{busy || loading || working || generationState || unknown}}"><view class="setting-row"><text>选择已授权角色形象</text><text>选择 ›</text></view></picker><button class="link" bindtap="clearRoles" disabled="{{busy || loading || working || generationState || unknown}}">解除角色引用 · 保留图片</button><view class="small-muted">引用形象图片，不包含参考录音。</view></view>
+    <view class="card">
+      <view class="section-title">01  商品与要求</view>
+      <textarea class="prompt" value="{{draft.creation.prompt}}" bindinput="changePrompt" maxlength="16000" placeholder="补充商品事实、适用人群和视觉要求；未知功效、成分、价格请先核实。" disabled="{{busy || loading || working || !!generationState || storageBlocked || restorationBlocked}}" />
+      <view class="row"><text class="section-title">参考图片</text><text class="link" bindtap="selectMaterials">从素材库选择 ＋</text></view>
+      <view class="small-muted spaced-small">{{referenceHint}}</view><button wx:if="{{draft.creation.requireModelSelection || !draft.creation.modelId}}" class="secondary spaced" bindtap="useCurrentModel" disabled="{{busy || loading || working || generationState || unknown}}">使用所选模型</button>
+      <view wx:if="{{!materials.length}}" class="empty-material">至少一张商品图，用途选择“商品”。</view>
+      <view wx:for="{{materials}}" wx:key="id" class="material-row"><view class="material-icon">图</view><view class="material-info"><view class="material-name">{{item.name}}</view><text class="small-muted">{{item.role}}</text></view><text class="remove" data-id="{{item.id}}" bindtap="removeMaterial">×</text></view>
+    </view>
+    <view class="card">
+      <view class="row"><text class="section-title">02  图片模块</text><text class="small-muted">共 {{total}} / 20 张</text></view>
+      <view class="module-grid"><picker wx:for="{{modules}}" wx:key="index" range="{{countValues}}" value="{{item.count}}" data-index="{{item.index}}" bindchange="changeCount" disabled="{{busy || loading || working || !!generationState || storageBlocked || restorationBlocked}}"><view class="module-cell {{item.count ? 'selected' : ''}}"><view>{{item.name}}</view><view class="count">{{item.count}} 张 <text>⌄</text></view></view></picker></view>
+      <view class="small-muted spaced-small">每类0–8张，共1–20张，按张生成。</view>
+    </view>
+    <view class="card settings-card">
+      <view class="row"><text class="section-title">图片设置</text><text class="state {{modelState === '本地模拟' ? 'mock' : ''}}">{{modelState}}</text></view>
+      <picker range="{{modelNames}}" value="{{modelIndex}}" bindchange="changeModel" disabled="{{busy || loading || working || !!generationState || storageBlocked || restorationBlocked}}"><view class="setting-row"><text class="muted">图片模型</text><text class="setting-value">{{modelName}} ⌄</text></view></picker>
+      <view class="setting-grid">
+        <picker range="{{ratios}}" value="{{ratioIndex}}" bindchange="changeRatio" disabled="{{busy || loading || working || !!generationState || storageBlocked || restorationBlocked}}"><view class="setting-cell"><text class="small-muted">画面比例</text><view>{{ratios[ratioIndex] || '—'}} ⌄</view></view></picker>
+        <picker range="{{resolutions}}" value="{{resolutionIndex}}" bindchange="changeResolution" disabled="{{busy || loading || working || !!generationState || storageBlocked || restorationBlocked}}"><view class="setting-cell"><text class="small-muted">清晰度</text><view>{{resolutions[resolutionIndex] || '—'}} ⌄</view></view></picker>
+        <picker range="{{formats}}" value="{{formatIndex}}" bindchange="changeFormat" disabled="{{busy || loading || working || !!generationState || storageBlocked || restorationBlocked}}"><view class="setting-cell"><text class="small-muted">图片格式</text><view>{{formats[formatIndex]}} ⌄</view></view></picker>
+        <picker range="{{qualities}}" value="{{qualityIndex}}" bindchange="changeQuality" disabled="{{busy || loading || working || !!generationState || storageBlocked || restorationBlocked}}"><view class="setting-cell"><text class="small-muted">画质要求</text><view>{{qualities[qualityIndex]}} ⌄</view></view></picker>
+        <picker range="{{languages}}" value="{{languageIndex}}" bindchange="changeLanguage" disabled="{{busy || loading || working || !!generationState || storageBlocked || restorationBlocked}}"><view class="setting-cell"><text class="small-muted">图片文案</text><view>{{languages[languageIndex]}} ⌄</view></view></picker>
+      </view>
+      <view wx:if="{{modelState === '本地模拟'}}" class="hint">模拟模式，不分析商品或生成真实图片。</view>
+    </view>
+    <button class="secondary spaced" bindtap="analyze" loading="{{busy || loading}}" disabled="{{busy || loading || working || unavailable || !!generationState || unknown || storageBlocked || restorationBlocked}}">{{analysisState === 'known' ? '重新分析商品与方案' : '分析商品与方案'}}</button>
+    <view wx:if="{{draft.plan}}" class="card plan-card">
+      <view class="section-title">03  商品与方案</view>
+      <view class="small-muted spaced-small">请核对商品事实；修改后需重新确认。</view>
+      <view wx:for="{{planFields}}" wx:key="key" class="plan-field"><view class="field-label">{{item.label}}</view><textarea class="plan-input" value="{{item.value}}" maxlength="{{item.maximum}}" data-field="{{item.key}}" bindinput="changePlan" auto-height disabled="{{busy || loading || working || !!generationState || storageBlocked || restorationBlocked}}" /></view>
+      <view class="plan-field"><view class="field-label">商品卖点（每行一条，最多12条）</view><textarea class="plan-input" value="{{sellingPointsText}}" maxlength="12000" data-field="sellingPoints" bindinput="changePlan" auto-height disabled="{{busy || loading || working || !!generationState || storageBlocked || restorationBlocked}}" /></view>
+      <view wx:for="{{modules}}" wx:key="index" class="plan-field"><view class="field-label">{{item.name}} · {{item.count ? '已启用' : '未启用'}}（{{item.count}}张）</view><textarea class="plan-input" value="{{item.prompt}}" maxlength="4000" data-index="{{item.index}}" bindinput="changeModulePlan" auto-height placeholder="{{item.count ? '请填写此模块的画面方案' : '当前模块未启用，可留空'}}" disabled="{{busy || loading || working || !!generationState || storageBlocked || restorationBlocked}}" /></view>
+      <button class="secondary spaced" bindtap="confirmPlan" disabled="{{busy || loading || working || !!generationState || storageBlocked || restorationBlocked}}">{{draft.planConfirmed ? '已确认商品事实与方案 ✓' : '确认以上商品事实与方案'}}</button>
+    </view>
+    <button wx:if="{{!generationState}}" class="primary generate-button" bindtap="generate" loading="{{busy}}" disabled="{{busy || loading || working || unavailable || !draft.planConfirmed || unknown || storageBlocked || restorationBlocked}}">按确认方案生成全套 · {{total}}张</button>
+    <view wx:if="{{unknown}}" class="receipt"><view class="section-title">提交结果待核对</view><view class="muted spaced-small">结果待核对，请查看原任务，勿重复提交。</view><button class="secondary spaced" bindtap="openTasks">前往任务中心核对</button></view>
+    <view wx:if="{{task}}" class="card task-card">
+      <view class="row"><text class="section-title">{{task.tool === 'image-plan' ? '商品分析任务' : '套图生成任务'}}</text><text class="state">{{taskStatus}}</text></view>
+      <view class="muted spaced-small">{{taskMode}} · {{task.stage}} · {{task.progress}}%</view><progress percent="{{task.progress}}" active="{{working}}" stroke-width="4" activeColor="#234e40" backgroundColor="#dfdfd5" />
+      <view wx:if="{{task.error}}" class="error">{{task.error}}</view>
+      <view wx:if="{{task.mode === 'mock'}}" class="hint">模拟记录，未调用真实模型。</view>
+      <button class="secondary spaced" bindtap="openTask">查看任务与结果</button>
+      <view wx:for="{{outputs}}" wx:key="id" class="output-card">
+        <view class="field-label">{{item.label}}</view><image wx:if="{{item.path}}" class="output-image" src="{{item.path}}" mode="widthFix" data-id="{{item.id}}" data-src="{{item.path}}" binderror="mediaError" bindtap="preview" />
+        <view wx:if="{{item.error}}" class="error">{{item.error}}</view><view class="output-actions"><button class="secondary small-button" data-id="{{item.id}}" bindtap="preview" loading="{{item.loading}}">{{item.path ? '查看大图' : '加载预览'}}</button><button class="secondary small-button" data-id="{{item.id}}" bindtap="save" loading="{{savingId === item.id}}" disabled="{{!!savingId}}">保存到相册</button></view>
+        <textarea wx:if="{{!item.editState}}" class="edit-input" value="{{item.editInstruction}}" data-id="{{item.id}}" bindinput="changeEdit" maxlength="4000" placeholder="只修改这张图，例如：改为蓝色背景，保留商品与文案" disabled="{{busy || working}}" />
+        <button wx:if="{{!item.editState}}" class="secondary spaced-small" data-id="{{item.id}}" bindtap="edit" disabled="{{busy || loading || working || !item.editInstruction}}">报价并修改此图</button>
+        <view wx:else class="small-muted spaced-small">{{item.editTaskId ? '此图修改任务已提交，请在任务中心查看。' : '此图修改结果待核对，未重复提交。'}}</view>
+      </view>
+    </view>
+    <button class="plain-button spaced" bindtap="newSet" disabled="{{busy}}">新建商详套图</button>
+  </block>
+  <view wx:if="{{error}}" class="error">{{error}}<text wx:if="{{!busy}}" class="link retry" bindtap="load">重新读取状态</text></view>
+</view>

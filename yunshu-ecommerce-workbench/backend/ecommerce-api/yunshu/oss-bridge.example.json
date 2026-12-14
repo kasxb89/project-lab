@@ -1,0 +1,6 @@
+{
+  "baseUrl": "http://127.0.0.1:4182",
+  "tokenFile": "/absolute/private/oss/service-token",
+  "sourceId": "local",
+  "commerceSourceId": "local"
+}

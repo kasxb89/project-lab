@@ -1,0 +1,36 @@
+.assets-page{padding-bottom:210rpx}
+.heading-row{display:flex;align-items:flex-start;justify-content:space-between;gap:20rpx}.heading-row .subtitle{margin-top:12rpx;font-size:25rpx}.count{flex:none;margin-top:15rpx;color:#78836f;font-size:24rpx}
+.upload-card{margin-top:34rpx;padding:28rpx 0;border-top:1rpx solid #dfdfd5;border-bottom:1rpx solid #dfdfd5;background:transparent}.upload-heading{display:flex;align-items:center;justify-content:space-between;font-size:28rpx;font-weight:600;gap:12rpx}.upload-role{padding:10rpx 0 10rpx 16rpx;color:#67775d;font-size:23rpx;font-weight:400}.upload-actions{display:flex;gap:18rpx;margin-top:22rpx}.upload-actions button{flex:1;font-size:26rpx;padding:22rpx 12rpx}.upload-note{margin-top:16rpx;font-size:21rpx;color:#8b9381;line-height:1.7}.progress-wrap{margin-top:20rpx}.progress-label{font-size:23rpx;color:#234e40;margin-bottom:12rpx}
+.search-field{margin-top:30rpx;height:88rpx;padding:0 20rpx;background:#eeefe7;border:1rpx solid #e1e3d8;border-radius:8rpx;font-size:26rpx}
+.filters{display:flex;align-items:center;gap:26rpx;margin:20rpx 0 8rpx;border-bottom:1rpx solid #dfdfd5}.filter{padding:19rpx 0;color:#818878;font-size:24rpx;border-bottom:3rpx solid transparent}.filter.selected{color:#234e40;border-bottom-color:#234e40;font-weight:600}.refresh{margin-left:auto;color:#234e40;font-size:23rpx;padding:20rpx 0 20rpx 12rpx}
+.empty{text-align:center;padding:80rpx 20rpx;color:#75816b;font-size:28rpx}.empty-icon{color:#8a967d;font-size:48rpx;line-height:1;margin:0 auto 22rpx}
+.asset-list{display:flex;flex-direction:column}.asset-card{padding:8rpx 0;border:0;border-bottom:1rpx solid #dfdfd5;background:transparent;overflow:hidden}.asset-selected{background:#e9eee3;border-radius:8rpx;padding:8rpx 14rpx;border-bottom-color:#9cac91}
+.asset-main{display:flex;align-items:center;padding:24rpx 0;gap:22rpx}.asset-thumb,.asset-placeholder{width:124rpx;height:124rpx;border-radius:8rpx;flex:none}.asset-placeholder{display:flex;align-items:center;justify-content:center;background:#e4e8dd;color:#64765a;font-size:25rpx}.asset-placeholder.video{background:#dfe8df;color:#536d56}.asset-placeholder.audio{background:#eee7da;color:#967e5c}.asset-info{min-width:0;flex:1}.asset-name{font-size:28rpx;color:#263123;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.asset-meta{color:#8a9380;font-size:21rpx;line-height:1.6;margin-top:10rpx}.asset-source{color:#8a9380;font-size:20rpx;margin-top:8rpx}
+.selection-dot{flex:none;width:38rpx;height:38rpx;border:2rpx solid #c4cdb9;border-radius:50%;color:#fffefa;line-height:34rpx;text-align:center;font-size:24rpx}.selection-dot.checked{background:#234e40;border-color:#234e40}.asset-footer{padding:0 0 16rpx;display:flex;align-items:center;justify-content:space-between;gap:12rpx;min-height:48rpx;flex-wrap:wrap}.role-wrap{display:flex;align-items:center;gap:12rpx}.role-wrap .muted{font-size:21rpx}.role-pill{font-size:22rpx;color:#4d6847;padding:8rpx 0}.asset-actions{display:flex;gap:6rpx;margin-left:auto;flex-wrap:wrap}.asset-actions button{font-size:22rpx;color:#5b7353;background:transparent;padding:14rpx 8rpx;line-height:1.2}.asset-actions .archive{color:#958878}.asset-actions button[disabled]{color:#b6bcb0}
+.selection-bar{position:fixed;bottom:0;left:0;right:0;z-index:8;padding:24rpx 36rpx calc(24rpx + env(safe-area-inset-bottom));background:#f6f4ef;border-top:1rpx solid #dfdfd5;display:flex;align-items:center;justify-content:space-between;gap:20rpx}.selection-title{font-size:27rpx;color:#263d2e}.selection-bar .primary{font-size:26rpx;padding:22rpx 32rpx;white-space:nowrap}
+.preview-mask{position:fixed;inset:0;z-index:30;background:#17221dbb;display:flex;align-items:center;justify-content:center;padding:30rpx}.preview-panel{width:100%;padding:24rpx;background:#f6f4ef;border:1rpx solid #dfdfd5;border-radius:12rpx}.preview-heading{display:flex;align-items:center;justify-content:space-between;gap:20rpx;margin-bottom:24rpx}.preview-heading text{font-size:26rpx;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.preview-heading button{flex:none;font-size:23rpx;color:#234e40;background:transparent;padding:10rpx 0 10rpx 18rpx}.preview-panel video{width:100%;height:65vh;background:#17221d;border-radius:8rpx}.preview-panel audio{width:100%}
+
+/* Native v2 buttons must not impose their intrinsic width on flex rows. */
+.assets-page{padding-bottom:calc(192rpx + env(safe-area-inset-bottom))}
+.assets-page .upload-actions button{width:0;min-width:0;flex:1;margin:0}
+.assets-page .asset-selected{padding-left:0;padding-right:0}
+.assets-page .asset-footer{flex-wrap:nowrap;min-height:72rpx;padding-bottom:12rpx}
+.assets-page .role-wrap{flex:1;min-width:0}
+.assets-page .asset-actions{flex:0 0 auto;align-items:center;justify-content:flex-end;flex-wrap:nowrap;gap:8rpx;margin-left:auto}
+.assets-page .asset-actions button{display:flex;align-items:center;justify-content:center;width:96rpx;min-width:0;min-height:72rpx;flex:0 0 96rpx;margin:0;padding:14rpx 8rpx;white-space:nowrap;line-height:1.4}
+.assets-page .asset-actions button.edit-action{width:128rpx;flex-basis:128rpx}
+.assets-page .selection-bar{padding:18rpx 40rpx calc(18rpx + env(safe-area-inset-bottom));gap:24rpx}
+.assets-page .selection-bar>view{flex:1;min-width:0}
+.assets-page .selection-title{font-size:25rpx;line-height:1.6}
+.assets-page .selection-bar button.primary{width:260rpx;min-width:0;min-height:92rpx;flex:0 0 260rpx;margin:0;padding:22rpx 20rpx}
+.assets-page .preview-heading button{width:auto;min-width:0;flex:none;margin:0}
+.asset-thumb-wrap{position:relative;width:124rpx;height:124rpx;flex:none;border-radius:8rpx;overflow:hidden;background:#e4e8dd}
+.asset-thumb-wrap .asset-thumb,.asset-thumb-wrap .asset-placeholder{width:100%;height:100%}
+.asset-thumb-wrap .asset-placeholder{font-size:22rpx;color:#7b8872}
+.assets-page button.thumbnail-retry{position:absolute;left:0;right:0;bottom:0;width:100%;min-width:0;min-height:44rpx;margin:0;padding:6rpx 4rpx;border-radius:0;background:#d8e1d0;color:#365b3d;font-size:20rpx;line-height:1.5}
+
+/* Only the empty sheet remains during exit; native video/audio is removed immediately. */
+.preview-mask{align-items:flex-end;padding-bottom:calc(30rpx + env(safe-area-inset-bottom))}
+.preview-media-closed.video{height:65vh;background:#17221d;border-radius:8rpx}
+.preview-media-closed.audio{min-height:80rpx}
+.preview-mask.phase-leaving{pointer-events:none}

@@ -1,0 +1,31 @@
+@import "../create/create.wxss";
+.module-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16rpx;margin-top:26rpx}
+.module-cell{padding:22rpx 20rpx;background:#f6f4ef;border:2rpx solid #eeefe7;border-radius:12rpx;font-size:25rpx;color:#687263;line-height:1.6}
+.module-cell.selected{background:#f6f4ef;border-color:#eeefe7;color:#234e40}
+.module-cell .count{margin-top:14rpx;font-size:30rpx;font-weight:600}
+.count text{float:right;color:#687263}
+.plan-field{margin-top:28rpx}
+.field-label{font-size:25rpx;font-weight:550;line-height:1.7;color:#1e2823}
+.plan-input{box-sizing:border-box;width:100%;min-height:116rpx;padding:22rpx;border-radius:12rpx;background:#f6f4ef;border:1rpx solid #eeefe7;margin-top:12rpx;font-size:25rpx;line-height:1.8;color:#1e2823}
+.task-card progress{margin-top:24rpx}
+.output-card{padding-top:30rpx;margin-top:28rpx;border-top:1rpx solid #eeefe7}
+.output-image{display:block;width:100%;margin-top:20rpx;border-radius:12rpx}
+.output-actions{display:flex;gap:16rpx;margin-top:20rpx}
+.small-button{flex:1;font-size:24rpx;padding:20rpx 12rpx}
+.edit-input{box-sizing:border-box;width:100%;height:150rpx;padding:20rpx;border-radius:12rpx;background:#f6f4ef;margin-top:20rpx;font-size:25rpx;line-height:1.7}
+.plan-card>.section-title{line-height:1.6}
+
+
+.card{margin-top:32rpx;padding:30rpx 0;background:transparent;border:0;border-top:1rpx solid #dfdfd5;border-radius:0}
+
+.section-title{font-size:30rpx;font-weight:600;letter-spacing:1rpx}
+.small-muted{color:#75806e;line-height:1.75}
+.setting-row{min-height:84rpx;padding:20rpx 0;border-bottom-color:#dfdfd5}
+.setting-cell{background:#eeefe7;border-radius:8rpx}
+.notice,.receipt{border:0;border-left:3rpx solid #84957c;border-radius:0;background:#eeefe7;color:#4b5e49}
+.preview-panel{border:1rpx solid #dfdfd5}
+.actions>button{min-height:72rpx}
+
+
+/* Long model names and form values must shrink inside narrow columns. */
+.page-heading>view:first-child{min-width:0;flex:1}.page-heading>.link,.page-heading>button{flex-shrink:0}.section-title{overflow-wrap:anywhere;word-break:break-word}.setting-grid>picker,.time-grid>view,.module-grid>picker,.clip-grid>label{min-width:0}.setting-value,.parameter-control,.setting-cell>view,.source-summary{min-width:0;overflow-wrap:anywhere;word-break:break-word}.parameter-options label{max-width:100%;min-width:0;overflow-wrap:anywhere}.material-icon,.material-kind{flex-shrink:0}

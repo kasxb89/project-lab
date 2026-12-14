@@ -1,0 +1,55 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import pg from 'pg';
+import { randomUUID } from 'node:crypto';
+import { mkdtemp, rm, lstat } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { Store } from './store.mjs';
+import { createApp } from './app.mjs';
+
+test('PostgreSQL durable workspace: atomic rollback, single writer, password sessions and restart', { skip: !process.env.YUNSHU_TEST_DATABASE_URL }, async t => {
+  const schema = 'yunshu_test_' + randomUUID().replaceAll('-', '');
+  const admin = new pg.Client({ connectionString: process.env.YUNSHU_TEST_DATABASE_URL }); await admin.connect();
+  const dataDir = await mkdtemp(join(tmpdir(), 'yunshu-pg-'));
+  const identity = await lstat(dataDir);
+  const url = new URL(process.env.YUNSHU_TEST_DATABASE_URL); url.searchParams.set('options', '-c search_path=' + schema);
+  const databaseUrl = url.href;
+  let store, app;
+  t.after(async () => {
+    await app?.close(); await store?.close();
+    await admin.query('DROP SCHEMA ' + schema + ' CASCADE'); await admin.end();
+    const current = await lstat(dataDir);
+    if (current.dev === identity.dev && current.ino === identity.ino && !current.isSymbolicLink()) await rm(dataDir, { recursive: true });
+  });
+  await admin.query('CREATE SCHEMA ' + schema);
+  store = new Store(dataDir, { databaseUrl }); await store.init();
+  store.maps.records.set('owned', { id: 'owned', ownerId: 'alice', type: 'profile', title: '原始资料', data: {} }); await store.persist();
+  const competingDir = await mkdtemp(join(tmpdir(), 'yunshu-pg-competing-'));
+  const competing = new Store(competingDir, { databaseUrl });
+  try { await assert.rejects(competing.init(), /仅支持单实例/); } finally { await competing.close(); await rm(competingDir, { recursive: true }); }
+  store.maps.records.set('invalid', { id: 'invalid', ownerId: null }); await assert.rejects(store.persist());
+  const durable = await admin.query('SELECT id FROM ' + schema + '.resources'); assert.deepEqual(durable.rows, [{ id: 'owned' }]);
+  store.maps.records.delete('invalid'); await store.persist(); await store.close(); store = undefined;
+  assert.equal((await lstat(join(dataDir, 'workspace.sqlite')).catch(() => null)), null);
+  const options = { dataDir, databaseUrl, identityRequired: true, providerMode: 'mock', identityConfig: { secret: 'postgres-fixture-secret-32-characters-minimum', passwordLogin: true } };
+  const start = async () => { app = await createApp(options); const address = await app.listen(0); return 'http://127.0.0.1:' + address.port; };
+  let base = await start();
+  const call = (path, body, cookie) => fetch(base + '/api' + path, { method: body ? 'POST' : 'GET', headers: { ...(body ? { 'Content-Type': 'application/json' } : {}), ...(cookie ? { Cookie: cookie } : {}) }, body: body ? JSON.stringify(body) : undefined });
+  const credentials = { username: 'pg_fixture_creator', password: 'Synthetic-password-2026' };
+  assert.equal((await call('/auth/password/register', { ...credentials, agreementAccepted: false })).status, 400);
+  const registered = await call('/auth/password/register', { ...credentials, agreementAccepted: true }); assert.equal(registered.status, 200);
+  const cookie = registered.headers.get('set-cookie').split(';')[0], account = await registered.json();
+  assert.match(registered.headers.get('set-cookie'), /HttpOnly; SameSite=Strict/);
+  assert.equal((await call('/assets')).status, 401); assert.equal((await call('/assets', undefined, cookie)).status, 200);
+  assert.equal((await call('/auth/password/login', { ...credentials, password: 'Incorrect-password' })).status, 401);
+  const stored = (await admin.query('SELECT payload FROM ' + schema + '.resources')).rows.map(row => row.payload).join('');
+  assert(!stored.includes(credentials.password));
+  await app.close(); app = undefined; base = await start();
+  assert.equal((await (await call('/auth/status', undefined, cookie)).json()).ownerId, account.ownerId);
+  const loggedIn = await call('/auth/password/login', credentials); assert.equal(loggedIn.status, 200);
+  assert.equal((await loggedIn.json()).ownerId, account.ownerId);
+  const signedCookie = loggedIn.headers.get('set-cookie').split(';')[0];
+  assert.equal((await call('/auth/logout', {}, signedCookie)).status, 200);
+  assert.equal((await call('/assets', undefined, signedCookie)).status, 401);
+});

@@ -1,0 +1,1 @@
+export function createProcessingAudioMixer(options?:{createContext?:()=>AudioContext|null}):{setVolume:(element:HTMLMediaElement|null,value:number)=>void;activate:()=>Promise<boolean>;release:(element:HTMLMediaElement|null)=>void;close:()=>void;ready:()=>boolean};

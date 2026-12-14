@@ -1,0 +1,31 @@
+.creation-workspace .creation-video-preview{display:flex;flex-direction:column;justify-content:center;align-items:center;flex:1;min-height:0;padding:20px 16px 36px;box-sizing:border-box;gap:14px}
+.creation-workspace .creation-video-result-actions{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;flex-shrink:0;gap:2px;padding:4px 7px;border:1px solid #ebebed;border-radius:999px;max-width:100%}
+.creation-workspace .creation-video-result-actions :is(button,a){display:flex;align-items:center;justify-content:center;gap:6px;padding:4px 8px;border-radius:999px;font-size:12px;line-height:18px;white-space:nowrap;color:#242428;text-decoration:none}
+.creation-workspace .creation-video-result-actions a:hover{background:#e8e8eb}
+.creation-workspace .creation-video-result-stage{position:relative;width:100%;max-height:60dvh;min-height:0;overflow:hidden;border-radius:6px;flex-shrink:0;background:#181818}
+.creation-workspace .creation-video-result-stage>.source-video-player{position:absolute;inset:0;width:100%;height:100%}
+.creation-workspace .creation-video-result-stage .svp-video{border-radius:0;max-height:100%}
+.creation-workspace .creation-video-result-stage .svp-blur{max-height:none;max-width:none;border-radius:0}
+.creation-workspace .creation-video-result-info{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px 12px;font-size:11px;line-height:20px;color:#999;padding-top:4px;text-align:center;flex-shrink:0}
+.creation-workspace .creation-video-result-info b{font-weight:500;color:#303035}
+.creation-workspace .creation-video-result-info i{font-style:normal}
+.creation-workspace .creation-video-part-note{font-size:11px;color:#926522;line-height:18px}
+.creation-video-output-list{display:flex;gap:8px;max-width:100%;overflow-x:auto;flex-shrink:0;padding:3px}
+.creation-video-output-list>button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px;border:1px solid #e4e4e7;font-size:10px;min-width:68px;max-width:110px}
+.creation-video-output-list>button[aria-pressed=true]{border-color:#999;background:#f1f1f3}
+.creation-video-output-list>button>span:last-child{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.media-thumbnail{position:relative;display:grid;place-items:center;overflow:hidden;width:52px;height:60px;flex-shrink:0;border-radius:8px;background:#ededee;color:#999}
+.media-thumbnail :is(img,video,canvas){display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit;pointer-events:none}
+.media-thumbnail-loading{position:absolute;inset:0;margin:auto;animation:media-thumbnail-spin 1s linear infinite}
+.media-thumbnail-error{padding:4px;font-size:9px;line-height:14px;text-align:center;color:#888}
+.media-thumbnail.ready .media-thumbnail-loading{display:none}
+.creation-workspace .creation-task-main>.media-thumbnail{width:48px;height:58px;background:#ededee;border-radius:8px}
+.creation-workspace .creation-task-main>div{min-width:0;flex:1}
+.creation-workspace .creation-task-main strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;font-weight:500;line-height:16px}
+.creation-workspace .creation-task-main small{display:block;font-size:10px;line-height:15px;color:#8a8a8e}
+.creation-workspace .creation-task-main .creation-task-status{color:#414145}
+.creation-workspace .creation-task-main .creation-task-time{white-space:pre-line;color:#999}
+@media(min-width:1101px){.replica-grid.creation-workspace.creation-video.creation-has-video-preview{padding-left:16px;padding-right:16px;grid-template-columns:minmax(360px,1fr) minmax(0,1.96fr) 165px}.replica-grid.creation-workspace.creation-video.creation-has-video-preview.creation-queue-collapsed{grid-template-columns:minmax(360px,1fr) minmax(0,1.96fr) 34px}}
+@keyframes media-thumbnail-spin{to{transform:rotate(360deg)}}
+@media(max-width:640px){.creation-workspace .creation-video-preview{padding:16px 12px 24px}.creation-workspace .creation-video-result-stage{max-height:55dvh}.creation-workspace .creation-video-result-actions{border-radius:16px}.creation-workspace .creation-video-result-actions :is(button,a){font-size:11px;gap:4px;padding:4px 6px}.creation-workspace .creation-video-result-info{gap:3px 7px}}
+@media(prefers-reduced-motion:reduce){.media-thumbnail-loading{animation:none}}

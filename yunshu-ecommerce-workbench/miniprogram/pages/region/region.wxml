@@ -1,0 +1,15 @@
+<view class="page region-page motion-page {{reduceMotion ? 'motion-reduced' : ''}}">
+  <view class="title">图片局部编辑</view>
+  <view wx:if="{{!authenticated}}" class="card"><button class="primary" bindtap="login" disabled="{{checking}}">微信登录</button></view>
+  <block wx:else>
+    <view wx:if="{{sourcePath}}" class="card"><view class="section-title">@图片1 · {{sourceName}}</view><view class="muted spaced">{{width}}×{{height}}像素 · 涂抹标记不会保留到成图</view>
+      <canvas id="region-preview" canvas-id="region-preview" class="drawing" style="width:{{stageWidth}}px;height:{{stageHeight}}px" disable-scroll="true" bindtouchstart="start" catchtouchmove="move" bindtouchend="finish" bindtouchcancel="finish"/>
+      <view class="row"><text>画笔 {{brush}}px · {{strokeCount}}笔</text><slider min="4" max="120" value="{{brush}}" bindchange="brush" disabled="{{busy || locked || loading}}"/></view><view class="actions"><button class="secondary" bindtap="undo" disabled="{{busy || locked || loading || !strokeCount}}">撤销一笔</button><button class="secondary" bindtap="clear" disabled="{{busy || locked || loading || !strokeCount}}">清空涂抹</button></view>
+    </view>
+    <view class="card"><picker range="{{modelNames}}" value="{{modelIndex}}" bindchange="model" disabled="{{busy || loading || locked}}"><view class="row"><text>精修模型</text><text>{{modelName}} ›</text></view></picker><button wx:if="{{models.length}}" class="link spaced" bindtap="useModel" disabled="{{busy || loading || locked}}">使用当前选项模型</button><view class="muted spaced">需支持精修的模型；标注图占一项参考名额。</view><textarea class="prompt spaced" value="{{prompt}}" maxlength="16000" placeholder="描述想调整的局部…" bindinput="prompt" disabled="{{busy || loading || locked}}"/><view wx:for="{{referenceNames}}" wx:key="*this" class="muted">{{item}}</view><button class="secondary spaced" bindtap="references" disabled="{{busy || loading || locked}}">选择额外图片参考</button><button class="primary spaced" bindtap="submit" loading="{{busy}}" disabled="{{busy || loading || locked || !sourcePath || !prompt}}">报价并确认{{strokeCount ? '局部编辑' : '整图修改'}}</button></view>
+    <view wx:if="{{locked}}" class="card"><view>{{taskStatus || '提交结果待核对'}}</view><view class="muted spaced">原操作待核对，刷新不会重复生成；结果未知时请勿新建。</view><view class="actions"><button class="secondary" bindtap="refresh" disabled="{{busy}}">核对原操作</button><button wx:if="{{taskId}}" class="primary" bindtap="task">查看图片结果</button></view><button wx:if="{{taskId}}" class="secondary spaced" bindtap="newOperation" disabled="{{busy || taskActive}}">核对后开始新操作</button></view>
+    <view wx:if="{{notice}}" class="hint">{{notice}}</view>
+  </block>
+  <view wx:if="{{error}}" class="error">{{error}}</view>
+  <canvas canvas-id="region-mask" class="export-layer" style="width:{{stageWidth}}px;height:{{stageHeight}}px"/><canvas canvas-id="region-guide" class="export-layer" style="width:{{stageWidth}}px;height:{{stageHeight}}px"/>
+</view>

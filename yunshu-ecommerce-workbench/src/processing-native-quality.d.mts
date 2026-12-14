@@ -1,0 +1,10 @@
+import type { Asset, ModelCatalog, ModelDescriptor } from '../shared/types';
+import type { CreativeTask } from './workspace-api';
+export const NATIVE_QUALITY_MODEL_ID: 'ycapi-aliyun-video-superres';
+export const NATIVE_QUALITY_SKILL: '视频超分';
+export const NATIVE_QUALITY_LIMITS: Readonly<{ maxBytes:number;minEdge:number;maxPixels:number;maxDuration:number;scale:2;minBitrate:number;maxBitrate:number;defaultBitrate:number }>;
+export function nativeQualityModel(catalog?:ModelCatalog):ModelDescriptor|undefined;
+export function readyNativeQuality(model?:ModelDescriptor):boolean;
+export function isNativeQualityTask(task?:Pick<CreativeTask,'tool'|'settings'|'skill'>):boolean;
+export function nativeQualityRequest(input:{model:ModelDescriptor;video:Asset;assets:Asset[];bitrate?:number}):{tool:'video';skill:'视频超分';prompt:'';assetIds:string[];settings:{modelId:'ycapi-aliyun-video-superres';providerParams:{bitrate:number}}};
+export function nativeQualitySnapshot(input:{scope:string;video:Asset;bitrate?:number;clip?:{uid:string;id:string;start:number;end:number;speed:number;volume:number}}):string;

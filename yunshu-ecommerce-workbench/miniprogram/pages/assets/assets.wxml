@@ -1,0 +1,39 @@
+<view class="page assets-page motion-page {{reduceMotion ? 'motion-reduced' : ''}}">
+  <view class="heading-row"><view><view class="title">{{selectMode ? '选择素材' : '素材库'}}</view><view wx:if="{{selectMode}}" class="subtitle">选择参考与用途</view></view><text class="count" wx:if="{{authenticated}}">{{total}} 个</text></view>
+  <view class="card" wx:if="{{!authenticated}}">
+    <view class="muted">{{checking ? '正在检查账号…' : '登录后查看与上传素材'}}</view>
+    <button class="primary spaced" disabled="{{checking}}" bindtap="login">登录 / 注册</button>
+  </view>
+  <block wx:else>
+    <view class="upload-card">
+      <view class="upload-heading"><text>上传素材</text></view>
+      <view class="upload-actions"><button class="secondary" bindtap="uploadImage" disabled="{{uploading || busyId}}">上传图片</button><button class="secondary" bindtap="uploadVideo" disabled="{{uploading || busyId}}">上传视频</button></view>
+      <view class="upload-note">图片 ≤ 20 MB · 视频 ≤ 100 MB</view>
+      <view class="progress-wrap" wx:if="{{uploading}}"><view class="progress-label">正在上传 {{uploadProgress}}%</view><progress percent="{{uploadProgress}}" stroke-width="4" activeColor="#234e40" backgroundColor="#dfdfd5" /></view>
+    </view>
+    <input class="search-field" value="{{search}}" bindinput="changeSearch" placeholder="搜索素材名称或编号" />
+    <view class="filters"><view class="filter {{category === 'all' ? 'selected' : ''}}" data-category="all" bindtap="changeCategory">全部</view><view class="filter {{category === 'image' ? 'selected' : ''}}" data-category="image" bindtap="changeCategory">图片</view><view class="filter {{category === 'video' ? 'selected' : ''}}" data-category="video" bindtap="changeCategory">视频</view><view class="filter {{category === 'audio' ? 'selected' : ''}}" data-category="audio" bindtap="changeCategory">音频</view><view class="refresh" bindtap="reload">{{loading ? '加载中' : '刷新'}}</view></view>
+    <view wx:if="{{error}}" class="error">{{error}}</view>
+    <view class="empty" wx:if="{{!loading && !assets.length}}"><view class="empty-icon">＋</view><view>{{search ? '没有找到匹配的素材' : '这里还没有素材'}}</view></view>
+    <view class="asset-list">
+      <view class="asset-card {{item.selected && selectMode ? 'asset-selected' : ''}}" wx:for="{{assets}}" wx:key="id">
+        <view class="asset-main" data-id="{{item.id}}" bindtap="toggleAsset">
+          <view wx:if="{{item.category === 'image'}}" class="asset-thumb-wrap thumbnail-target" data-id="{{item.id}}">
+            <image wx:if="{{item.localUrl}}" class="asset-thumb" src="{{item.localUrl}}" mode="aspectFill" lazy-load="{{true}}" data-id="{{item.id}}" data-src="{{item.localUrl}}" binderror="thumbnailError" />
+            <view wx:else class="asset-placeholder image"><text>{{item.thumbnailState === 'loading' ? '加载中' : '图片'}}</text></view>
+            <button wx:if="{{item.thumbnailState === 'failed'}}" class="thumbnail-retry" data-id="{{item.id}}" catchtap="retryThumbnail">重试</button>
+          </view>
+          <view wx:else class="asset-placeholder {{item.category}}">{{item.categoryLabel}}</view>
+          <view class="asset-info"><view class="asset-name">{{item.name}}</view><view class="asset-meta">{{item.alias}} · {{item.sizeLabel}}</view><view class="asset-source">{{item.source === 'generated' ? '创作结果' : '上传素材'}}<text wx:if="{{item.duration}}"> · {{item.duration}}秒</text></view></view>
+          <view wx:if="{{selectMode}}" class="selection-dot {{item.selected ? 'checked' : ''}}">{{item.selected ? '✓' : ''}}</view>
+        </view>
+        <view class="asset-footer">
+          <view wx:if="{{selectMode && item.selected}}" class="role-wrap"><text class="muted">用途</text><picker wx:if="{{item.category === 'image'}}" range="{{roleLabels}}" value="{{item.roleIndex}}" data-id="{{item.id}}" bindchange="changeRole"><view class="role-pill">{{item.roleLabel}} ⌄</view></picker><text wx:else class="role-pill">{{item.roleLabel}}</text></view>
+          <view class="asset-actions"><button wx:if="{{!selectMode && item.category === 'image'}}" class="edit-action" data-id="{{item.id}}" bindtap="editRegion" disabled="{{busyId || uploading}}">局部编辑</button><button data-id="{{item.id}}" bindtap="previewAsset" disabled="{{busyId || uploading}}">{{busyId === item.id ? '处理中' : '预览'}}</button><button wx:if="{{item.category === 'image' || item.category === 'video'}}" data-id="{{item.id}}" bindtap="saveAsset" disabled="{{busyId || uploading}}">保存</button><button wx:if="{{!selectMode}}" data-id="{{item.id}}" bindtap="renameAsset" disabled="{{busyId || uploading}}">改名</button><button wx:if="{{!selectMode}}" class="archive" data-id="{{item.id}}" bindtap="archiveAsset" disabled="{{busyId || uploading}}">归档</button></view>
+        </view>
+      </view>
+    </view>
+    <view wx:if="{{selectMode}}" class="selection-bar"><view><view class="selection-title">已选 {{selectedCount}} 个素材</view></view><button class="primary" bindtap="confirmSelection" disabled="{{loading || uploading || busyId}}">使用素材</button></view>
+  </block>
+  <view class="preview-mask motion-backdrop phase-{{previewPhase}}" wx:if="{{previewMounted && previewDisplay}}" bindtap="closePreview"><view class="preview-panel phase-{{previewPhase}}" catchtap="stopPropagation"><view class="preview-heading"><text>{{previewDisplay.name}}</text><button bindtap="closePreview" disabled="{{!preview}}">关闭</button></view><video wx:if="{{preview && preview.category === 'video'}}" src="{{preview.localUrl}}" controls="{{true}}" object-fit="contain" /><audio wx:elif="{{preview && preview.category === 'audio'}}" src="{{preview.localUrl}}" name="{{preview.name}}" controls="{{true}}" /><view wx:else class="preview-media-closed {{previewDisplay.category}}"></view></view></view>
+</view>

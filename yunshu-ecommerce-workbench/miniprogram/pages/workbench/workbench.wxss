@@ -1,0 +1,35 @@
+@import "../create/create.wxss";
+.work-tabs,.work-actions{display:flex;gap:12rpx;flex-wrap:wrap;margin:20rpx 0}
+.work-tabs button,.work-actions button{font-size:23rpx;flex:1;min-width:140rpx}
+.work-tabs .selected{color:#234e40;background:#f6f4ef}
+.field-label{font-size:23rpx;color:#687263;margin:20rpx 0 8rpx}
+.work-input,.work-text{width:100%;box-sizing:border-box;background:#f6f4ef;border-radius:12rpx;padding:20rpx;font-size:27rpx}
+.work-text{min-height:130rpx}
+.work-row{display:flex;justify-content:space-between;gap:20rpx;margin:20rpx 0}
+.scene-preview{width:100%;height:400rpx}
+.binding{display:flex;gap:10rpx;align-items:center;margin:16rpx 0;font-size:25rpx}
+.project-entry{padding:20rpx 0;border-bottom:1rpx solid #eeefe7}
+.job-progress{margin:18rpx 0}
+.preview-card{margin-top:24rpx}
+.work-badge{font-size:23rpx;color:#687263}
+.scene-caption{font-size:24rpx;color:#234e40}
+.notice{padding:22rpx;color:#687263;background:#f6f4ef;border-radius:12rpx;margin:20rpx 0}
+.work-number{width:150rpx;text-align:right}
+.mock-warning{font-size:24rpx;line-height:1.7;color:#99704a;background:#fff8ec;padding:20rpx;border-radius:12rpx}
+
+
+.card{margin-top:32rpx;padding:30rpx 0;background:transparent;border:0;border-top:1rpx solid #dfdfd5;border-radius:0}
+
+.section-title{font-size:30rpx;font-weight:600;letter-spacing:1rpx}
+.small-muted{color:#75806e;line-height:1.75}
+.setting-row{min-height:84rpx;padding:20rpx 0;border-bottom-color:#dfdfd5}
+.setting-cell{background:#eeefe7;border-radius:8rpx}
+.notice,.receipt{border:0;border-left:3rpx solid #84957c;border-radius:0;background:#eeefe7;color:#4b5e49}
+.preview-panel{border:1rpx solid #dfdfd5}
+.actions>button{min-height:72rpx}
+
+
+/* Long model names and form values must shrink inside narrow columns. */
+.page-heading>view:first-child{min-width:0;flex:1}.page-heading>.link,.page-heading>button{flex-shrink:0}.section-title{overflow-wrap:anywhere;word-break:break-word}.setting-grid>picker,.time-grid>view,.module-grid>picker,.clip-grid>label{min-width:0}.setting-value,.parameter-control,.setting-cell>view,.source-summary{min-width:0;overflow-wrap:anywhere;word-break:break-word}.parameter-options label{max-width:100%;min-width:0;overflow-wrap:anywhere}.material-icon,.material-kind{flex-shrink:0}
+
+.work-row{min-width:0;align-items:center}.work-row>text{min-width:0;flex:1;overflow-wrap:anywhere;word-break:break-word}.work-row>button,.work-row>switch{flex-shrink:0}.work-input.work-number{flex:0 0 150rpx;width:150rpx}.binding>text,.project-entry,.scene-caption{min-width:0;overflow-wrap:anywhere;word-break:break-word}.preview-card .row>text:first-child{min-width:0;flex:1;overflow-wrap:anywhere;word-break:break-word}

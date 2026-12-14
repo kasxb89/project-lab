@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "presets": [
+    {
+      "id": "young-female",
+      "file": "young-female.png",
+      "description": "AI生成的虚构人物正脸参考，用于图像一致性，不包含已训练模型或预置音色。"
+    },
+    {
+      "id": "young-male",
+      "file": "young-male.png",
+      "description": "AI生成的虚构人物正脸参考，用于图像一致性，不包含已训练模型或预置音色。"
+    },
+    {
+      "id": "mature-female",
+      "file": "mature-female.png",
+      "description": "AI生成的虚构人物正脸参考，用于图像一致性，不包含已训练模型或预置音色。"
+    },
+    {
+      "id": "mature-male",
+      "file": "mature-male.png",
+      "description": "AI生成的虚构人物正脸参考，用于图像一致性，不包含已训练模型或预置音色。"
+    },
+    {
+      "id": "senior-female",
+      "file": "senior-female.png",
+      "description": "AI生成的虚构人物正脸参考，用于图像一致性，不包含已训练模型或预置音色。"
+    },
+    {
+      "id": "senior-male",
+      "file": "senior-male.png",
+      "description": "AI生成的虚构人物正脸参考，用于图像一致性，不包含已训练模型或预置音色。"
+    },
+    {
+      "id": "athletic-female",
+      "file": "athletic-female.png",
+      "description": "AI生成的虚构人物正脸参考，用于图像一致性，不包含已训练模型或预置音色。"
+    },
+    {
+      "id": "athletic-male",
+      "file": "athletic-male.png",
+      "description": "AI生成的虚构人物正脸参考，用于图像一致性，不包含已训练模型或预置音色。"
+    }
+  ]
+}

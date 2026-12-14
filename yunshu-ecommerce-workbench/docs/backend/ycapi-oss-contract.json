@@ -1,0 +1,88 @@
+{
+  "updatedAt": "2026-10-26T19:12:01.343Z",
+  "scope": "Interface reference. Configure a private bucket and your own service.",
+  "oss": {
+    "provider": "Alibaba Cloud OSS",
+    "bucket": "example-bucket",
+    "region": "cn-beijing",
+    "publicBaseUrl": "https://oss.example.invalid",
+    "prefix": "yunshu-video/artifacts/v1",
+    "runtime": {
+      "worker": "http://127.0.0.1:4182",
+      "start": "node backend/ecommerce-api/yunshu/start-oss-worker.mjs",
+      "autoStart": "start-gateway.mjs ensures/reuses the worker when private worker-config.json exists",
+      "configFile": "./backend/ecommerce-api/yunshu/.data/oss/config.json",
+      "launchFile": "./backend/ecommerce-api/yunshu/.data/oss/worker-config.json",
+      "tokenFile": "./backend/ecommerce-api/yunshu/.data/oss/service-token",
+      "indexFile": "./backend/ecommerce-api/yunshu/.data/oss/index.json",
+      "environment": [
+        "YUNSHU_OSS_CONFIG or OSS_CONFIG_FILE",
+        "YUNSHU_OSS_STATE",
+        "YUNSHU_OSS_SOURCES (JSON [{id,dataDir}])",
+        "YUNSHU_OSS_BRIDGE_CONFIG (Go bridge configuration JSON path)"
+      ]
+    },
+    "module": {
+      "file": "server/oss-artifacts.mjs",
+      "load": "await loadOssArtifactConfig({OSS_CONFIG_FILE:absolutePrivateJsonPath}) -> opaque server-only config",
+      "create": "createOssArtifactStore(config) -> {keyFor,uploadFile,head,get,signedDownload}",
+      "upload": "await uploadFile({sourceId,ownerId,namespace:\"assets\"|\"outputs\",id,filePath:absolutePath,mime,signal?})",
+      "receipt": [
+        "bucket",
+        "key",
+        "size",
+        "sha256",
+        "mime",
+        "etag",
+        "versionId",
+        "archivedAt"
+      ],
+      "sign": "signedDownload({key,filename,disposition:\"inline\"|\"attachment\",expiresSeconds:1..900,method:\"GET\"|\"HEAD\"}) -> HTTPS signed URL",
+      "restore": "get({key,range?,signal?}) -> Response; no automatic local eviction/restore is integrated"
+    },
+    "nodeIntegration": {
+      "recommended": "Keep existing durable assets.source=generated and successful jobs outputs. Running read-only worker discovers new final artifacts after durable persistence; no per-provider upload is necessary. Do not add duplicate uploads in YCAPI adapters.",
+      "sources": [
+        {
+          "id": "local",
+          "dataDir": "./.data"
+        },
+        {
+          "id": "lan",
+          "dataDir": "./.data/lan-test"
+        },
+        {
+          "id": "verification",
+          "dataDir": "./backend/ecommerce-api/yunshu/.data/oss/verification-workspace"
+        }
+      ],
+      "scanIntervalSeconds": 15,
+      "archiveConcurrency": 1,
+      "retainLocal": true,
+      "excluded": [
+        "source=upload originals",
+        "intermediate segments",
+        "last-frame recovery assets",
+        "manifests",
+        "prompts/provider payloads"
+      ],
+      "stableUrls": "Keep /api/assets/:id/file|download and /api/outputs/UUID.ext in persisted project/task data. Never persist expiring signed URLs.",
+      "redirect": "server/app.mjs now calls oss-artifact-bridge.mjs only after existing owner auth/reference checks; .data/oss-bridge.json and .data/lan-test/oss-bridge.json are configured. Archived requests use307 to short-signed CNAME, missing/offline falls back to local.",
+      "cache": "Local files remain available to synchronous provider path/FFmpeg/recovery. No automatic deletion or quota claim. Disk eviction needs ensureLocal+read leases in all processors before enabling.",
+      "discovery": "Bounded persisted resource-id pages with output subpages; wraps at end to discover new ids behind cursor. Failed/pending entries revalidated on independent round-robin pages. schema1 upgrades preserve since/key/receipts."
+    },
+    "workerApi": {
+      "authentication": "Authorization: Bearer <private service-token>; loopback only",
+      "health": "GET /health -> {status,enabled,since,sources,queue,lastScanAt,errorCode}",
+      "list": "GET /artifacts?page=1&pageSize=20&type=image|video|audio|all&source=local|lan|all&status=archived|pending|archiving|failed|all&search=... -> {items,total,page,pageSize,since}; no signed URLs or paths in list",
+      "link": "GET /artifacts/:64hexId/link?download=0|1&method=GET|HEAD -> {url,expiresAt}",
+      "resolve": "GET /resolve?sourceId=...&ownerId=<already verified owner>&namespace=assets|outputs&id=...&download=0|1&method=GET|HEAD -> {url,expiresAt}; full exact identity required,404 if absent/not archived"
+    },
+    "admin": {
+      "page": "http://127.0.0.1:4181/artifact-library",
+      "api": "/api/yunshu-video/artifacts and /:id/link",
+      "auth": "root browser session only; no PAT/ordinary admin/Node-owner automatic mapping",
+      "deployed": true
+    }
+  }
+}

@@ -1,0 +1,20 @@
+/* Homepage spacing from the current reference; keep the project's own name. */
+.parity-shell .hw-home{padding:94px 60px 40px!important;background:radial-gradient(ellipse 430px 180px at 50% 0,#d8e8f8a3,transparent);min-height:100dvh}
+.parity-shell .hw-home h1{font-size:28px!important;line-height:38px!important;text-align:center;margin:0!important;font-weight:600!important;letter-spacing:0}
+.parity-shell .hw-composer{width:min(840px,100%);margin:63px auto 47px;min-height:143px;border-radius:20px;padding:20px 20px 10px;background:#fff;border:1px solid #f3f3f3;box-shadow:0 8px 25px #00000006}
+.parity-shell .hw-input{min-height:70px;gap:36px}
+.parity-shell .hw-input textarea{background:transparent;min-height:70px;font-size:13px!important;line-height:1.8}
+.parity-shell .hw-composer-bottom{margin-top:12px}
+.parity-shell .hw-add{background:linear-gradient(135deg,#f2f8ff,#e1f5f8);border-radius:12px!important}
+.parity-shell .hw-send{width:32px;height:32px}
+.parity-shell .hw-send:disabled{background:#a9a9a9!important;color:white!important}
+.parity-shell .hw-quick{margin:0 auto 60px;height:84px;padding:0 34px}
+.parity-shell .hw-quick>button>span{background:#fcfcfc;border:1px solid #ededed;border-radius:16px;box-shadow:0 3px 12px #00000005}
+.parity-shell .hw-scenes>div{gap:24px}
+.parity-shell .hw-scenes>div>button{background:#fcfcfc}
+.parity-shell .hw-scenes>div>button>div{background:#fcfcfc}
+.parity-shell .hw-discover>div[role=tablist]{gap:4px;height:26px;margin-bottom:24px}
+.parity-shell .hw-discover [role=tab]{padding:6px 14px;font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"PingFang SC","Microsoft YaHei","Hiragino Sans GB","WenQuanYi Micro Hei",Helvetica,Arial,sans-serif;font-size:14px!important;font-weight:500;line-height:14px;border-radius:9999px;flex-shrink:0}
+.parity-shell .hw-discover [aria-selected=true]{background:#ebebeb;color:#1a1a1a!important;font-weight:500}
+@media(max-width:900px){.parity-shell .hw-home{padding:55px 24px 40px!important}.parity-shell .hw-home h1{font-size:22px!important;line-height:1.7!important}.parity-shell .hw-composer{margin-top:36px;margin-bottom:30px}.parity-shell .hw-quick{height:auto;gap:16px;padding:0;margin-bottom:38px}.parity-shell .hw-input{gap:15px}}
+@media(max-width:480px){.parity-shell .hw-home{padding:34px 18px 30px!important}.parity-shell .hw-home h1{font-size:20px!important}.parity-shell .hw-scenes>div{gap:14px}}

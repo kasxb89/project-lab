@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "updates": [
+    {
+      "modelId": "gpt-5.4-nano",
+      "oldLaneId": "gpt-5.4-nano@example:demo-085",
+      "laneId": "gpt-5.4-nano@example:demo-025",
+      "rates": {
+        "input": 0.49965,
+        "output": 3.1224
+      },
+      "rateVerifiedAt": "2026-10-30T04:12:13.411Z",
+      "reason": "示例渠道切换，采购成本仅供本地测试。",
+      "evidence": "公开示例没有供应商核价凭证，请在部署前独立核价。"
+    }
+  ]
+}

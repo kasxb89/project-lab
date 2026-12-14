@@ -1,0 +1,21 @@
+<view class="page tasks-page motion-page {{reduceMotion ? 'motion-reduced' : ''}}">
+  <view class="row"><view><view class="title">任务中心</view></view><button class="refresh" bindtap="refresh" disabled="{{!authenticated || loading}}">刷新</button></view>
+  
+  <view wx:if="{{!authenticated}}" class="card empty">
+    <view class="empty-title">{{checking ? '正在检查账号…' : '登录后查看你的任务'}}</view>
+    <button class="primary spaced" bindtap="login" disabled="{{checking}}">登录 / 注册</button>
+  </view>
+  <block wx:else>
+    <scroll-view class="filters" scroll-x="true"><view class="filter-row"><view wx:for="{{filters}}" wx:key="id" class="filter {{filter === item.id ? 'selected' : ''}}" data-filter="{{item.id}}" bindtap="selectFilter">{{item.name}}</view></view></scroll-view>
+    <view wx:if="{{loading && !total}}" class="muted status-note">正在读取创作记录…</view>
+    <view wx:if="{{!loading && !tasks.length}}" class="card empty"><view class="empty-title">{{total ? '暂无这类记录' : '暂无创作记录'}}</view><button wx:if="{{!total}}" class="primary spaced" bindtap="create">开始创作</button></view>
+    <view wx:for="{{tasks}}" wx:key="id" class="task-card" data-id="{{item.id}}" bindtap="open">
+      <view class="row"><view class="task-tool">{{item.title}}</view><text class="status {{item.status}}">{{item.statusLabel}}</text></view>
+      <view class="task-prompt">{{item.prompt}}</view>
+      <view class="progress-track"><view class="progress-fill {{item.status}}" style="width: {{item.progress}}%;"></view></view>
+      <view class="row task-meta"><text>{{item.stage || item.statusLabel}}</text><text>{{item.progress}}%</text></view>
+      <view class="row footer"><text>{{item.time}}</text><text class="mode {{item.modeLabel === '模拟结果' ? 'mock' : ''}}">{{item.modeLabel}}</text></view>
+    </view>
+  </block>
+  <view wx:if="{{error}}" class="error">{{error}}</view>
+</view>

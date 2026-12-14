@@ -1,0 +1,31 @@
+{
+  "cases": [
+    {
+      "name": "native image settings survive the embedded JS engine",
+      "hook": "native",
+      "member": "decodeSubmit",
+      "args": [{"body":{"kind":"json","value":{"model":"yunshu-internal-gpt-image-2","prompt":"product board","n":1,"resolution":"2k","size":"9:16","reference_images":["https://images.example.com/reference.png"]}}}],
+      "expected": {"kind":"submit","model":"yunshu-internal-gpt-image-2","action":"generate","requestBody":{"model":"yunshu-internal-gpt-image-2","prompt":"product board","n":1,"resolution":"2k","response_format":"url","size":"9:16","reference_images":["https://images.example.com/reference.png"]}}
+    },
+    {
+      "name": "multiple images are rejected before submit",
+      "hook": "native",
+      "member": "decodeSubmit",
+      "args": [{"body":{"kind":"json","value":{"model":"yunshu-internal-gpt-image-2","prompt":"board","n":2}}}],
+      "expectedError": "only one image per task"
+    },
+    {
+      "name": "unknown upstream outcome remains nonterminal",
+      "hook": "parseTaskResult",
+      "args": [{"taskId":"vendor-1"},{"object":"generation.task","id":"vendor-1","status":"unexpected"}],
+      "expected": {"status":"UNKNOWN","reason":"unrecognized image status"}
+    },
+    {
+      "name": "public task response does not leak raw metadata",
+      "hook": "native",
+      "member": "renderTask",
+      "args": [{},{"task_id":"local-1","status":"UNKNOWN","progress":"20%","data":{"status":"unexpected","debug":"fixture-metadata"}}],
+      "expected": {"id":"local-1","object":"generation.task","model":"gpt-image-2","status":"unknown","progress":20,"created_at":0}
+    }
+  ]
+}

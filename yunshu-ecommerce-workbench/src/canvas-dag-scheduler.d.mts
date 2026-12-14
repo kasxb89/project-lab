@@ -1,0 +1,1 @@
+export function runCanvasDag(options:{nodes:{id:string;dependencies?:string[]}[];selectedIds?:string[];concurrency?:number;execute:(id:string)=>Promise<unknown>;isStopped?:()=>boolean;onFailure?:(error:Error)=>void}):Promise<string[]>;

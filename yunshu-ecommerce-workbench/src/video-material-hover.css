@@ -1,0 +1,24 @@
+.creation-workspace .creation-video-material-slots{position:relative;isolation:isolate}
+.creation-workspace .creation-video-material-slots:has(.vm-hover-panel){z-index:8}
+.creation-workspace .vm-slot-expanded>.vm-slot-picture{opacity:0;pointer-events:none}
+.creation-workspace .vm-hover-panel{position:absolute;z-index:12;top:-6px;left:-6px;right:-6px;max-height:min(320px,50dvh);overflow:auto;padding:8px;background:#f3f3f5;border-radius:12px;box-shadow:0 2px 5px #00000003;scrollbar-width:thin}
+.creation-workspace .vm-hover-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px;align-items:start}
+.creation-workspace .vm-hover-tile,.creation-workspace .vm-hover-add{position:relative;width:100%;height:auto;aspect-ratio:1;min-width:0;border:1px solid #e5e5e7;border-radius:11px;overflow:hidden;box-sizing:border-box;background:#fafafa}
+.creation-workspace .vm-hover-preview{position:absolute;inset:0;display:grid;place-items:center;width:100%;height:100%;padding:0;border:0;border-radius:inherit;overflow:hidden}
+.creation-workspace .vm-hover-preview :is(img,video){width:100%;height:100%;display:block;object-fit:cover;pointer-events:none}
+.creation-workspace .vm-hover-number{position:absolute;left:3px;top:3px;display:grid;place-items:center;min-width:17px;height:17px;border-radius:50%;padding:0 4px;box-sizing:border-box;color:#fff;background:#313131b8;font-size:10px;line-height:17px;pointer-events:none}
+.creation-workspace .vm-hover-actions{position:absolute;left:0;top:0;right:0;display:flex;justify-content:space-between;pointer-events:none;opacity:0;visibility:hidden}
+.creation-workspace .vm-hover-actions button{display:grid;place-items:center;width:25px;height:25px;padding:0;border:0;border-radius:0;background:#242424b3;color:#fff;pointer-events:auto}
+.creation-workspace .vm-hover-actions button:first-child{border-bottom-right-radius:8px}
+.creation-workspace .vm-hover-actions button:last-child{margin-left:auto;border-bottom-left-radius:8px}
+.creation-workspace .vm-hover-actions button:hover:not(:disabled){background:#242424d9}
+.creation-workspace .vm-hover-tile:is(:hover,:focus-within) .vm-hover-actions{opacity:1;visibility:visible}
+.creation-workspace .vm-hover-frame{position:absolute;bottom:0;left:0;right:0;text-align:center;background:#24242491;color:#fff;font-size:10px;line-height:17px;pointer-events:none}
+.creation-workspace button.vm-hover-add{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;color:#8e8e91;padding:0;background:#fafafa}
+.creation-workspace .vm-hover-add span{font-size:11px;line-height:17px}
+.creation-workspace .vm-hover-footer{display:flex;justify-content:flex-end;gap:12px;margin-top:6px;min-height:16px}
+.creation-workspace .vm-hover-footer button{padding:0;font-size:10px;line-height:16px;color:#999;background:transparent}
+.creation-workspace .vm-hover-footer button:hover:not(:disabled){background:transparent;color:#333}
+.creation-workspace .vm-hover-preview:focus-visible,.creation-workspace .vm-hover-actions button:focus-visible{outline:2px solid #4a86c6;outline-offset:-2px}
+@media(max-width:760px){.creation-workspace .vm-hover-grid{grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:8px}}
+@media(hover:none){.creation-workspace .vm-hover-actions{opacity:1;visibility:visible}}

@@ -1,0 +1,11 @@
+import type { ModelCapabilities, ModelDescriptor } from './types';
+export const H3_MAX_TARGET_DURATION:240;
+export const DEFAULT_VIDEO_MAX_TARGET_DURATION:60;
+export function videoModelMaxTargetDuration(modelOrId?:string|Pick<ModelDescriptor,'id'> & Partial<Pick<ModelDescriptor,'protocol'>>):number;
+export const H3_GENERATION_DURATION_LIMITS:Readonly<Record<string,Readonly<{min:number;max:number}>>>;
+export function h3GenerationDurationLimit(resolution:string):Readonly<{min:number;max:number}>|undefined;
+export function videoTargetDurationRange(capabilities?:Pick<ModelCapabilities,'durations'|'staged'>):{min:number;max:number};
+export function validVideoTargetDuration(duration:number,capabilities?:ModelCapabilities):boolean;
+export function stagedVideoTargetDurationRange(model?:ModelDescriptor):{min:number;max:number}|undefined;
+export function validStagedVideoTargetDuration(duration:unknown,model?:ModelDescriptor):boolean;
+export function videoDurationHint(model:ModelDescriptor|undefined,resolution:string):string;
