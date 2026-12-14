@@ -2,6 +2,16 @@
 
 这里收集我在做产品、课程和动画时用到的独立工具与练习。每个目录都有自己的源码、依赖说明和可复现的例子。涉及业务的项目保留可独立使用的模块，用示例数据演示。
 
+## 云枢 AI · 电商创作工作台
+
+[打开完整项目与 24 张操作截图](./yunshu-ecommerce-workbench/) · [安装说明](./yunshu-ecommerce-workbench/docs/SETUP.md) · [独立电商后台](./yunshu-ecommerce-workbench/backend/ecommerce-api/) · [微信小程序](./yunshu-ecommerce-workbench/miniprogram/)
+
+用一只陶瓷杯走完选图、商详套图、带货视频和后期剪辑。项目包含 Web、Node、Go 管理后台、微信小程序、声音与媒体服务，以及约 730 MB 静态素材。只需要一个项目时，建议使用下方的按目录下载方式。
+
+![云枢视频工作台首页](./yunshu-ecommerce-workbench/docs/screenshots/home.png)
+
+## 其他项目
+
 **想先试一个？** 打开 [极简个人主页](./minimal-personal-site/) 的 `index.html`，无需安装依赖。也可以从 [剧本转分镜](./wan22-creative-nodes/) 的 `example.txt` 开始，看看一段文字怎样变成镜头清单。
 
 ## 只下载一个项目
