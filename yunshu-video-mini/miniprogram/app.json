@@ -1,0 +1,8 @@
+{
+  "pages": [
+    "pages/picker/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "分镜素材选择"
+  }
+}

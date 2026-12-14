@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>点击计分 · 原创练习</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b111d;color:#eaf0fc;font:17px/1.7 system-ui;display:grid;place-items:center;min-height:100svh;padding:24px}main{width:min(640px,100%)}h1{font-size:32px}button{font:inherit;cursor:pointer;border:1px solid #647da5;border-radius:8px;background:#1c3154;color:white;padding:12px 22px;min-height:48px}button:focus-visible{outline:3px solid #a6c9ff;outline-offset:4px}button:disabled{opacity:.45;cursor:default}.stats{display:flex;justify-content:space-between;gap:20px}#field{height:330px;border:1px solid #395071;background:#101e34;position:relative;margin:24px 0;border-radius:12px}#target{position:absolute;width:70px;height:70px;border-radius:50%;background:#305dda;padding:0;left:40%;top:40%}#state{min-height:30px;color:#bccde8}small{display:block;color:#aec0da;margin-top:20px}
+</style>
+<main><h1>点击计分</h1><p>30 秒内点击目标。开始后每次命中加一分。</p><div class="stats"><span>剩余 <strong id="time">30</strong> 秒</span><span>得分 <strong id="score">0</strong></span></div><div id="field"><button id="target" disabled aria-label="点击目标加一分">+1</button></div><button id="start">开始游戏</button><p id="state" role="status">准备好后开始。</p><small>AI 工具实操手册原创练习。可自行修改和检查。</small></main>
+<script>
+const target=document.querySelector('#target'),start=document.querySelector('#start'),scoreEl=document.querySelector('#score'),timeEl=document.querySelector('#time'),state=document.querySelector('#state'),field=document.querySelector('#field');
+let score=0,deadline=0,timer=null;
+function finish(){clearInterval(timer);timer=null;target.disabled=true;timeEl.textContent='0';state.textContent=`本局结束，得分 ${score}。可以重新开始。`;start.textContent='重新开始';}
+function tick(){const remaining=Math.max(0,Math.ceil((deadline-Date.now())/1000));timeEl.textContent=String(remaining);if(!remaining)finish();}
+start.addEventListener('click',()=>{clearInterval(timer);score=0;scoreEl.textContent='0';deadline=Date.now()+30000;target.disabled=false;state.textContent='进行中：点击目标计分。';start.textContent='重新开始';tick();timer=setInterval(tick,200);});
+target.addEventListener('click',()=>{if(Date.now()>=deadline){finish();return;}scoreEl.textContent=String(++score);target.style.left=Math.round(Math.random()*Math.max(0,field.clientWidth-74))+'px';target.style.top=Math.round(Math.random()*Math.max(0,field.clientHeight-74))+'px';});
+</script>
+</html>

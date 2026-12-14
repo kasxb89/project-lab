@@ -1,0 +1,11 @@
+<view class="box">
+  <view class="title">分镜素材 · 已选 {{count}} 项</view>
+  <input value="{{query}}" placeholder="搜索示例素材" bindinput="search" />
+  <view wx:for="{{rows}}" wx:key="id" class="item" data-id="{{item.id}}" bindtap="toggle">
+    <text>{{item.name}} · {{item.role}}</text>
+    <text>{{item.picked ? '✓ 已选' : '选择'}}</text>
+  </view>
+  <view wx:if="{{!rows.length}}">没有匹配的素材</view>
+  <button type="primary" bindtap="confirm">保存选择</button>
+  <button bindtap="clear">清空</button>
+</view>

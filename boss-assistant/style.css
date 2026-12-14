@@ -1,0 +1,8 @@
+body{margin:0;min-width:320px;background:#f4f7f6;color:#172d31;font:15px/1.6 system-ui}
+main{max-width:36rem;padding:1.4rem;margin:auto}
+h1{font-size:1.4rem;margin:0}
+textarea,button{font:inherit;display:block;width:100%;box-sizing:border-box;border-radius:8px;padding:.7rem}
+textarea{border:1px solid #b3c1c2;resize:vertical;margin:.4rem 0 1rem}
+button{border:0;color:white;background:#006754;cursor:pointer}
+output{display:block;margin-top:1rem;font-weight:600}
+p{font-size:.85rem;color:#496467}

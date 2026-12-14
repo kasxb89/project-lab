@@ -1,0 +1,11 @@
+{
+  "name": "yunshu-video-mini",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "test": "npm run build && node --test selection.test.cjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3"
+  }
+}

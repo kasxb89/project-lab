@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>本地音频工作台</title>
+</head>
+<body>
+<style>
+body{max-width:760px;padding:1.2rem;margin:5vh auto;background:#11272e;color:#e8f3ef;font:16px/1.6 system-ui}
+h1{font-size:1.8rem;margin:0}p,output{color:#badad6}audio,canvas{width:100%;display:block;margin:1.5rem 0}canvas{background:#0a1c22;border-radius:12px;height:150px;cursor:pointer}input{accent-color:#83e7bb;vertical-align:middle}output{display:block;margin-top:1rem}
+</style>
+<h1>本地音频工作台</h1>
+<p>选择一段短音频，在波形上点击定位。文件只在当前标签页处理。</p>
+<input type="file" accept="audio/*" id="file" aria-label="选择音频">
+<canvas width="1024" height="260" aria-label="音频波形"></canvas>
+<audio controls></audio>
+<label>试听音量 <input type="range" min="0" max="200" value="75" id="gain"> <span>75%</span></label>
+<output aria-live="polite">请选择不超过 24 MiB、5 分钟的本地音频。</output>
+<script type="module" src="./studio.mjs"></script>
+</body>
+</html>

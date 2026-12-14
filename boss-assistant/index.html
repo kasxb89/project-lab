@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>招聘回复草稿检查</title>
+</head>
+<body>
+<link rel="stylesheet" href="./style.css">
+<main>
+<h1>招聘回复草稿检查</h1>
+<p>只在此处检查手动输入的文字。无需打开招聘网站，关闭窗口即清空。</p>
+<label for="draft">回复草稿</label>
+<textarea id="draft" rows="5" placeholder="例如：明天上午可以在线沟通吗？"></textarea>
+<button id="check">检查文字</button>
+<output id="result" aria-live="polite"></output>
+<p>请人工核实岗位事实和表达。此工具没有发送功能。</p>
+</main>
+<script type="module" src="./popup.mjs"></script>
+</body>
+</html>

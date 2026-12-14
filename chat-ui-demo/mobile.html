@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#EDEDED" />
+<title>聊聊演示</title>
+<link rel="stylesheet" href="mobile.css" />
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-search" viewBox="0 0 24 24">
+      <circle cx="10.8" cy="10.8" r="6.3" /><path d="m15.5 15.5 4.2 4.2" />
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24">
+      <path d="M12 4.5v15M4.5 12h15" />
+    </symbol>
+    <symbol id="i-back" viewBox="0 0 24 24">
+      <path d="m15.5 4.5-8 7.5 8 7.5" />
+    </symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24">
+      <path d="m9.5 5 7 7-7 7" />
+    </symbol>
+    <symbol id="i-more" viewBox="0 0 24 24">
+      <path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="2.8" />
+    </symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24">
+      <path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z" />
+      <path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1" />
+    </symbol>
+    <symbol id="i-contacts" viewBox="0 0 24 24">
+      <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+      <circle cx="12" cy="10" r="2" />
+      <path d="M8.5 16.5c.5-1.6 1.8-2.5 3.5-2.5s3 .9 3.5 2.5" />
+    </symbol>
+    <symbol id="i-discover" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" />
+      <polygon points="16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9 16.2 7.8" />
+    </symbol>
+    <symbol id="i-me" viewBox="0 0 24 24">
+      <circle cx="12" cy="8" r="3.6" />
+      <path d="M4.5 20c.9-3.8 3.9-6 7.5-6s6.6 2.2 7.5 6" />
+    </symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24">
+      <path d="M18 8a6 6 0 0 0-9.3-5" />
+      <path d="M6.3 6.3A6 6 0 0 0 6 8c0 7-3 7-3 9h13" />
+      <path d="M10.3 21a2 2 0 0 0 3.4 0" />
+      <path d="m2 2 20 20" />
+    </symbol>
+    <symbol id="i-voice" viewBox="0 0 24 24">
+      <rect x="9" y="2.5" width="6" height="11" rx="3" />
+      <path d="M5.5 11a6.5 6.5 0 0 0 13 0" />
+      <path d="M12 17.5V21" />
+    </symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24">
+      <rect x="2.5" y="6" width="19" height="12" rx="2.6" />
+      <path d="M6.5 10h.01M10 10h.01M13.5 10h.01M17 10h.01M7.5 14h9" />
+    </symbol>
+    <symbol id="i-smile" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.6" />
+      <path d="M8.3 14.2a4.3 4.3 0 0 0 7.4 0" />
+      <path d="M9.2 9.8h.01M14.8 9.8h.01" />
+    </symbol>
+    <symbol id="i-group" viewBox="0 0 24 24">
+      <circle cx="9" cy="8" r="3.2" />
+      <path d="M2.8 19.5c.6-3.2 3-5.1 6.2-5.1s5.6 1.9 6.2 5.1" />
+      <circle cx="17" cy="8.8" r="2.4" />
+      <path d="M16.5 13.9c2.6.1 4.3 1.7 4.8 4.1" />
+    </symbol>
+    <symbol id="i-person-add" viewBox="0 0 24 24">
+      <circle cx="9" cy="8" r="3.2" />
+      <path d="M2.8 20c.7-3.4 3.2-5.4 6.2-5.4 1.4 0 2.7.4 3.7 1.2" />
+      <path d="M18 8v6M15 11h6" />
+    </symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24">
+      <path d="M3.5 8V5.5a2 2 0 0 1 2-2H8M16 3.5h2.5a2 2 0 0 1 2 2V8M20.5 16v2.5a2 2 0 0 1-2 2H16M8 20.5H5.5a2 2 0 0 1-2-2V16" />
+      <path d="M3.5 12h17" />
+    </symbol>
+    <symbol id="i-pay" viewBox="0 0 24 24">
+      <rect x="2.5" y="5.5" width="19" height="13" rx="3" />
+      <path d="M2.5 10h19M15.5 15h2" />
+    </symbol>
+    <symbol id="i-channels" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" />
+      <path d="m10 8.2 5.8 3.8-5.8 3.8z" fill="currentColor" stroke="none" />
+    </symbol>
+    <symbol id="i-live" viewBox="0 0 24 24">
+      <rect x="3" y="6.5" width="18" height="13" rx="3" />
+      <path d="m10.5 10.3 4.2 2.2-4.2 2.2z" fill="currentColor" stroke="none" />
+      <path d="M8.2 3.4 6 6.5M15.8 3.4 18 6.5" />
+    </symbol>
+    <symbol id="i-shake" viewBox="0 0 24 24">
+      <rect x="7" y="2.5" width="10" height="19" rx="2.6" />
+      <path d="M10.5 5.5h3" />
+      <path d="M3 9c-.7 2-.7 4 0 6M21 9c.7 2 .7 4 0 6" />
+    </symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24">
+      <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" />
+      <circle cx="12" cy="12" r="3.2" />
+    </symbol>
+    <symbol id="i-location" viewBox="0 0 24 24">
+      <path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z" />
+      <circle cx="12" cy="10" r="2.6" />
+    </symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24">
+      <path d="M5 7.5h14l1 13H4z" />
+      <path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10" />
+    </symbol>
+    <symbol id="i-game" viewBox="0 0 24 24">
+      <path d="M7.5 7.5h9a5 5 0 0 1 4.8 6.4l-.8 3.3a2.7 2.7 0 0 1-4.6 1.2l-1.6-1.7h-4.6l-1.6 1.7a2.7 2.7 0 0 1-4.6-1.2l-.8-3.3a5 5 0 0 1 4.8-6.4z" />
+      <path d="M8 10.5v4M6 12.5h4" />
+      <circle cx="16" cy="11.5" r=".9" fill="currentColor" stroke="none" />
+      <circle cx="18" cy="13.5" r=".9" fill="currentColor" stroke="none" />
+    </symbol>
+    <symbol id="i-mini" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M8.8 14.6c.9.8 2 1.2 3.2 1.2 2.8 0 4.6-2 4.6-5.2" />
+      <circle cx="9" cy="9.5" r="1.1" fill="currentColor" stroke="none" />
+    </symbol>
+    <symbol id="i-service" viewBox="0 0 24 24">
+      <rect x="2.5" y="5" width="19" height="14" rx="3" />
+      <path d="M2.5 9.5h19M6 15h3" />
+    </symbol>
+    <symbol id="i-star" viewBox="0 0 24 24">
+      <path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" />
+    </symbol>
+    <symbol id="i-card" viewBox="0 0 24 24">
+      <rect x="3" y="5" width="18" height="14" rx="2.5" />
+      <circle cx="9" cy="11" r="2" />
+      <path d="M6 16c.4-1.5 1.6-2.4 3-2.4s2.6.9 3 2.4" />
+      <path d="M15 10h4M15 14h4" />
+    </symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24">
+      <path d="M3 12.5V5a2 2 0 0 1 2-2h7.5L21 11.5a2 2 0 0 1 0 2.8l-6.7 6.7a2 2 0 0 1-2.8 0z" />
+      <circle cx="8" cy="8" r="1.4" fill="currentColor" stroke="none" />
+    </symbol>
+    <symbol id="i-article" viewBox="0 0 24 24">
+      <rect x="4" y="3.5" width="16" height="17" rx="2.5" />
+      <path d="M8 8h8M8 12h8M8 16h5" />
+    </symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24">
+      <rect x="3.5" y="3.5" width="6" height="6" rx="1" />
+      <rect x="14.5" y="3.5" width="6" height="6" rx="1" />
+      <rect x="3.5" y="14.5" width="6" height="6" rx="1" />
+      <path d="M14.5 14.5h2v2h-2zM19.5 14.5h1M20.5 19.5h-2M16 17.5h1v3" />
+    </symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="3.3" />
+      <path d="M19.2 14.8a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5v.2a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1.1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1.1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z" />
+    </symbol>
+    <symbol id="i-image" viewBox="0 0 24 24">
+      <rect x="3" y="4" width="18" height="16" rx="2.5" />
+      <circle cx="8.5" cy="9.5" r="1.6" />
+      <path d="m4 17 5-5 4 4 3-3 4 4" />
+    </symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24">
+      <path d="M4 7.5h3l1.5-2h7L17 7.5h3a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5z" />
+      <circle cx="12" cy="13" r="3.2" />
+    </symbol>
+    <symbol id="i-video" viewBox="0 0 24 24">
+      <rect x="2.5" y="6" width="13" height="12" rx="2.5" />
+      <path d="m15.5 10.5 6-3.2v9.4l-6-3.2z" />
+    </symbol>
+    <symbol id="i-redpacket" viewBox="0 0 24 24">
+      <rect x="3.5" y="3.5" width="17" height="17" rx="2.5" />
+      <path d="M3.5 8c2.5 2.6 5.3 3.9 8.5 3.9s6-1.3 8.5-3.9" />
+      <path d="M12 11.9v4.8M9.6 14.4h4.8" />
+    </symbol>
+    <symbol id="i-transfer" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M8.5 15.5 15.5 8.5M9.5 8.5h6v6" />
+    </symbol>
+    <symbol id="i-file" viewBox="0 0 24 24">
+      <path d="M6 2.5h8l4 4V21a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1z" />
+      <path d="M14 2.5v4h4" />
+    </symbol>
+    <symbol id="i-music" viewBox="0 0 24 24">
+      <path d="M9 18V5l10-2v13" />
+      <circle cx="6.5" cy="18" r="2.5" />
+      <circle cx="16.5" cy="16" r="2.5" />
+    </symbol>
+    <symbol id="i-ticket" viewBox="0 0 24 24">
+      <path d="M3 8.5V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2.5a2.2 2.2 0 0 0 0 4.4V15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2.1a2.2 2.2 0 0 0 0-4.4z" />
+      <path d="M14 4.5v2M14 10v2M14 15.5v2" />
+    </symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24">
+      <path d="M12 20s-7.5-4.7-7.5-10A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 3c0 5.3-7.5 10-7.5 10z" />
+    </symbol>
+    <symbol id="i-comment" viewBox="0 0 24 24">
+      <path d="M20.5 11.5a8.5 8.5 0 0 1-12.3 7.6L3.5 20.5l1.4-4.6A8.5 8.5 0 1 1 20.5 11.5z" />
+    </symbol>
+  </defs>
+</svg>
+
+<div class="device">
+  <div class="phone" id="phone">
+
+    <div class="status-bar" aria-hidden="true">
+      <span class="status-time">9:41</span>
+      <span class="dynamic-island"></span>
+      <span class="status-icons">
+        <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+        <svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor"><path d="M8.5 10.5 6.2 8.2a3.3 3.3 0 0 1 4.6 0z"/><path d="M8.5 6.2c-1.5 0-2.9.6-4 1.6L3 6.3a8.4 8.4 0 0 1 11 0l-1.5 1.5a5.6 5.6 0 0 0-4-1.6z"/><path d="M8.5 2c-2.6 0-5 1-6.8 2.8L0 3.1A12 12 0 0 1 8.5 0 12 12 0 0 1 17 3.1l-1.7 1.7A9.5 9.5 0 0 0 8.5 2z"/></svg>
+        <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".5" y=".5" width="21" height="11" rx="3.2" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="2" fill="currentColor"/><path d="M23 4.2v3.6c.9-.3 1.5-1 1.5-1.8S23.9 4.5 23 4.2z" fill="currentColor" opacity=".45"/></svg>
+      </span>
+    </div>
+
+    <div class="app">
+
+      <!-- ================= 聊聊演示 ================= -->
+      <section class="tab-page active" id="page-chats" data-page="chats">
+        <header class="nav">
+          <div class="nav-bar">
+            <div class="nav-side"></div>
+            <h1 class="nav-title">聊聊演示</h1>
+            <div class="nav-side nav-actions">
+              <button class="icon-btn" id="btnSearch" aria-label="搜索">
+                <svg class="icon"><use href="#i-search"/></svg>
+              </button>
+              <button class="icon-btn" id="btnPlus" aria-label="更多">
+                <svg class="icon"><use href="#i-plus"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="search-wrap">
+            <button class="search-field" id="searchEntry">
+              <svg class="icon"><use href="#i-search"/></svg>
+              <span>搜索</span>
+            </button>
+          </div>
+        </header>
+        <div class="page-body" id="chatList"></div>
+
+        <div class="popover" id="plusPopover">
+          <button data-action="发起群聊"><svg class="icon"><use href="#i-group"/></svg><span>发起群聊</span></button>
+          <button data-action="添加朋友"><svg class="icon"><use href="#i-person-add"/></svg><span>添加朋友</span></button>
+          <button data-action="扫一扫"><svg class="icon"><use href="#i-scan"/></svg><span>扫一扫</span></button>
+          <button data-action="更多工具"><svg class="icon"><use href="#i-pay"/></svg><span>更多工具</span></button>
+        </div>
+      </section>
+
+      <!-- ================= 通讯录 ================= -->
+      <section class="tab-page" id="page-contacts" data-page="contacts">
+        <header class="nav">
+          <div class="nav-bar">
+            <div class="nav-side"></div>
+            <h1 class="nav-title">通讯录</h1>
+            <div class="nav-side nav-actions">
+              <button class="icon-btn" id="btnAddFriend" aria-label="添加朋友">
+                <svg class="icon"><use href="#i-person-add"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="search-wrap">
+            <button class="search-field" id="searchEntryContacts">
+              <svg class="icon"><use href="#i-search"/></svg>
+              <span>搜索</span>
+            </button>
+          </div>
+        </header>
+        <div class="page-body contacts-body" id="contactsBody"></div>
+        <div class="letter-index" id="letterIndex"></div>
+      </section>
+
+      <!-- ================= 发现 ================= -->
+      <section class="tab-page" id="page-discover" data-page="discover">
+        <header class="nav">
+          <div class="nav-bar">
+            <div class="nav-side"></div>
+            <h1 class="nav-title">发现</h1>
+            <div class="nav-side nav-actions"></div>
+          </div>
+        </header>
+        <div class="page-body discover-body">
+          <div class="group">
+            <button class="cell dcell" data-open-moments>
+              <span class="d-ic moments-ring"></span>
+              <span class="cell-label">朋友圈</span>
+              <span class="friend-dot"></span>
+              <svg class="chev"><use href="#i-chevron"/></svg>
+            </button>
+            <button class="cell dcell" data-action="视频号">
+              <span class="d-ic" style="color:#FA9D3B"><svg class="icon"><use href="#i-channels"/></svg></span>
+              <span class="cell-label">视频号</span>
+              <span class="mini-avatar">乔</span>
+              <svg class="chev"><use href="#i-chevron"/></svg>
+            </button>
+            <button class="cell dcell" data-action="直播">
+              <span class="d-ic" style="color:#FA5151"><svg class="icon"><use href="#i-live"/></svg></span>
+              <span class="cell-label">直播</span>
+              <svg class="chev"><use href="#i-chevron"/></svg>
+            </button>
+          </div>
+
+          <div class="group">
+            <button class="cell dcell" data-action="扫一扫">
+              <span class="d-ic" style="color:#3D6EDB"><svg class="icon"><use href="#i-scan"/></svg></span>
+              <span class="cell-label">扫一扫</span>
+              <svg class="chev"><use href="#i-chevron"/></svg>
+            </button>
+            <button class="cell dcell" data-action="摇一摇">
+              <span class="d-ic" style="color:#3D6EDB"><svg class="icon"><use href="#i-shake"/></svg></span>
+              <span class="cell-label">摇一摇</span>
+              <svg class="chev"><use href="#i-chevron"/></svg>
+            </button>
+          </div>
+
+          <div class="group">
+            <button class="cell dcell" data-action="看一看">
+              <span class="d-ic" style="color:#F2A23A"><svg class="icon"><use href="#i-eye"/></svg></span>
+              <span class="cell-label">看一看</span>
+              <svg class="chev"><use href="#i-chevron"/></svg>
+            </button>
+            <button class="cell dcell" data-action="搜一搜">
+              <span class="d-ic" style="color:#7A5AF8"><svg class="icon"><use href="#i-search"/></svg></span>
+              <span class="cell-label">搜一搜</span>
+              <svg class="chev"><use href="#i-chevron"/></svg>
+            </button>
+          </div>
+
+          <div class="group">
+            <button class="cell dcell" data-action="附近">
+              <span class="d-ic" style="color:#3D6EDB"><svg class="icon"><use href="#i-location"/></svg></span>
+              <span class="cell-label">附近</span>
+              <svg class="chev"><use href="#i-chevron"/></svg>
+            </button>
+          </div>
+
+          <div class="group">
+            <button class="cell dcell" data-action="购物">
+              <span class="d-ic" style="color:#FA5151"><svg class="icon"><use href="#i-bag"/></svg></span>
+              <span class="cell-label">购物</span>
+              <svg class="chev"><use href="#i-chevron"/></svg>
+            </button>
+            <button class="cell dcell" data-action="游戏">
+              <span class="d-ic" style="color:#07C160"><svg class="icon"><use href="#i-game"/></svg></span>
+              <span class="cell-label">游戏</span>
+              <svg class="chev"><use href="#i-chevron"/></svg>
+            </button>
+          </div>
+
+          <div class="group">
+            <button class="cell dcell" data-action="小程序">
+              <span class="d-ic" style="color:#7A5AF8"><svg class="icon"><use href="#i-mini"/></svg></span>
+              <span class="cell-label">小程序</span>
+              <svg class="chev"><use href="#i-chevron"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 我 ================= -->
+      <section class="tab-page" id="page-me" data-page="me">
+        <header class="nav">
+          <div class="nav-bar">
+            <div class="nav-side"></div>
+            <h1 class="nav-title">我</h1>
+            <div class="nav-side nav-actions"></div>
+          </div>
+        </header>
+        <div class="page-body me-body">
+          <button class="me-header" data-action="个人信息">
+            <span class="me-user">
+              <span class="avatar me-avatar">林</span>
+              <span class="me-meta">
+                <span class="me-name">林小满</span>
+                <span class="me-id">演示 ID：demo-user</span>
+              </span>
+            </span>
+            <span class="me-right">
+              <svg class="icon"><use href="#i-qr"/></svg>
+              <svg class="chev"><use href="#i-chevron"/></svg>
+            </span>
+          </button>
+
+          <div class="group">
+            <button class="cell" data-action="服务">
+              <span class="tile tile-green"><svg class="icon"><use href="#i-service"/></svg></span>
+              <span class="cell-label">服务</span>
+              <svg class="chev"><use href="#i-chevron"/></svg>
+            </button>
+          </div>
+
+          <div class="group">
+            <button class="cell" data-action="收藏">
+              <span class="tile tile-orange"><svg class="icon"><use href="#i-star"/></svg></span>
+              <span class="cell-label">收藏</span>
+              <svg class="chev"><use href="#i-chevron"/></svg>
+            </button>
+            <button class="cell" data-action="朋友圈">
+              <span class="tile tile-plain"><span class="moments-ring"></span></span>
+              <span class="cell-label">朋友圈</span>
+              <svg class="chev"><use href="#i-chevron"/></svg>
+            </button>
+            <button class="cell" data-action="卡包">
+              <span class="tile tile-blue"><svg class="icon"><use href="#i-card"/></svg></span>
+              <span class="cell-label">卡包</span>
+              <svg class="chev"><use href="#i-chevron"/></svg>
+            </button>
+            <button class="cell" data-action="表情">
+              <span class="tile tile-amber"><svg class="icon"><use href="#i-smile"/></svg></span>
+              <span class="cell-label">表情</span>
+              <svg class="chev"><use href="#i-chevron"/></svg>
+            </button>
+          </div>
+
+          <div class="group">
+            <button class="cell" data-action="设置">
+              <span class="tile tile-plain"><svg class="icon" style="color:#8A8A8A"><use href="#i-settings"/></svg></span>
+              <span class="cell-label">设置</span>
+              <svg class="chev"><use href="#i-chevron"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 底部标签栏 ================= -->
+      <nav class="tabbar" aria-label="主导航">
+        <button class="tab-item active" data-tab="chats">
+          <span class="tab-ic"><svg class="icon"><use href="#i-chat"/></svg><span class="tab-badge" id="tabBadge">8</span></span>
+          <span class="tab-label">聊聊演示</span>
+        </button>
+        <button class="tab-item" data-tab="contacts">
+          <span class="tab-ic"><svg class="icon"><use href="#i-contacts"/></svg></span>
+          <span class="tab-label">通讯录</span>
+        </button>
+        <button class="tab-item" data-tab="discover">
+          <span class="tab-ic"><svg class="icon"><use href="#i-discover"/></svg></span>
+          <span class="tab-label">发现</span>
+        </button>
+        <button class="tab-item" data-tab="me">
+          <span class="tab-ic"><svg class="icon"><use href="#i-me"/></svg></span>
+          <span class="tab-label">我</span>
+        </button>
+      </nav>
+
+      <!-- ================= 聊天页 ================= -->
+      <section class="screen chat-screen" id="chatScreen" aria-hidden="true">
+        <header class="nav chat-nav">
+          <div class="nav-bar">
+            <div class="nav-side">
+              <button class="icon-btn" id="chatBack" aria-label="返回">
+                <svg class="icon"><use href="#i-back"/></svg>
+              </button>
+            </div>
+            <div class="chat-title-wrap" id="chatTitleWrap">
+              <div class="chat-title" id="chatTitle">张伟</div>
+              <div class="chat-typing">对方正在输入…</div>
+            </div>
+            <div class="nav-side nav-actions">
+              <button class="icon-btn" id="chatMore" aria-label="聊天信息">
+                <svg class="icon"><use href="#i-more"/></svg>
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <div class="msg-list" id="msgList"></div>
+
+        <div class="chat-footer">
+          <div class="chat-input-bar">
+            <button class="input-icon" id="voiceToggle" aria-label="语音">
+              <svg class="icon"><use href="#i-voice"/></svg>
+            </button>
+            <textarea class="chat-input" id="chatInput" rows="1" placeholder=""></textarea>
+            <button class="hold-talk is-hidden" id="holdTalk">按住 说话</button>
+            <button class="input-icon" id="emojiToggle" aria-label="表情">
+              <svg class="icon"><use href="#i-smile"/></svg>
+            </button>
+            <button class="input-icon plus-composer" id="plusToggle" aria-label="更多">
+              <svg class="icon"><use href="#i-plus"/></svg>
+            </button>
+            <button class="send-btn is-hidden" id="sendBtn">发送</button>
+          </div>
+
+          <div class="chat-panel emoji-panel" id="emojiPanel">
+            <div class="emoji-grid" id="emojiGrid"></div>
+          </div>
+
+          <div class="chat-panel plus-panel" id="plusPanel">
+            <div class="plus-grid" id="plusGrid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 朋友圈 ================= -->
+      <section class="screen moments-screen" id="momentsScreen" aria-hidden="true">
+        <div class="moments-scroll" id="momentsScroll">
+          <div class="moments-cover">
+            <svg viewBox="0 0 390 360" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#7FB9DC" />
+                  <stop offset=".5" stop-color="#C4DFE9" />
+                  <stop offset="1" stop-color="#F3DCBB" />
+                </linearGradient>
+                <linearGradient id="mt1" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#A5C4CD" /><stop offset="1" stop-color="#7E9FA9" />
+                </linearGradient>
+                <linearGradient id="mt2" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#7FA3AE" /><stop offset="1" stop-color="#5A7C86" />
+                </linearGradient>
+              </defs>
+              <rect width="390" height="360" fill="url(#sky)" />
+              <circle cx="296" cy="120" r="34" fill="#FFE6AE" opacity=".92" />
+              <path d="M0 262 78 172 150 252 238 142 328 252 390 192v168H0z" fill="url(#mt1)" opacity=".72" />
+              <path d="M0 302 72 240 162 302 262 218 342 286 390 252v108H0z" fill="url(#mt2)" opacity=".82" />
+              <path d="M0 330c78-20 132-8 202 6s132 10 188-4v28H0z" fill="#4E6C74" opacity=".9" />
+            </svg>
+            <div class="cover-shade"></div>
+          </div>
+
+          <div class="moments-profile">
+            <span class="moments-nickname">林小满</span>
+            <span class="avatar moments-avatar">林</span>
+          </div>
+
+          <div class="moments-feed" id="momentsFeed"></div>
+          <div class="moments-end">— 没有更多了 —</div>
+        </div>
+
+        <div class="moments-nav">
+          <button id="momentsBack" aria-label="返回"><svg class="icon"><use href="#i-back"/></svg></button>
+          <button id="momentsCamera" aria-label="拍摄"><svg class="icon"><use href="#i-camera"/></svg></button>
+        </div>
+      </section>
+
+      <!-- ================= 搜索 ================= -->
+      <section class="screen search-screen" id="searchScreen" aria-hidden="true">
+        <header class="nav search-head">
+          <div class="nav-bar search-bar-row">
+            <div class="search-input-wrap">
+              <svg class="icon"><use href="#i-search"/></svg>
+              <input id="searchInput" type="search" placeholder="搜索" autocomplete="off" spellcheck="false" />
+            </div>
+            <button class="search-cancel" id="searchCancel">取消</button>
+          </div>
+        </header>
+        <div class="page-body search-content">
+          <div class="search-suggest" id="searchSuggest">
+            <div class="suggest-title">搜索指定内容</div>
+            <div class="suggest-grid">
+              <button data-cat="朋友圈">朋友圈</button>
+              <button data-cat="文章">文章</button>
+              <button data-cat="公众号">公众号</button>
+              <button data-cat="小程序">小程序</button>
+              <button data-cat="音乐">音乐</button>
+              <button data-cat="表情">表情</button>
+            </div>
+            <div class="suggest-title">最近搜索</div>
+            <div class="recent-chips">
+              <button data-query="张伟">张伟</button>
+              <button data-query="川菜馆">川菜馆</button>
+              <button data-query="评审">评审</button>
+            </div>
+          </div>
+          <div class="search-results" id="searchResults" hidden></div>
+        </div>
+      </section>
+
+    </div>
+
+    <div class="home-indicator" aria-hidden="true"></div>
+    <div class="toast" id="toast" role="status"></div>
+  </div>
+
+  <p class="demo-caption">聊聊演示 UI · 纯前端交互演示</p>
+</div>
+
+<script src="mobile.js"></script>
+</body>
+</html>

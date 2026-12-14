@@ -1,0 +1,9 @@
+{
+  "name": "招聘回复草稿检查",
+  "description": "仅检查手动输入的草稿，提醒人工核实。",
+  "version": "1.0.0",
+  "manifest_version": 3,
+  "action": {
+    "default_popup": "index.html"
+  }
+}

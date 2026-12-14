@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>你的名字 · 个人主页</title>
+<meta name="description" content="一句话介绍你自己。" />
+
+<!-- Open Graph：分享到微信 / 社交平台时的卡片信息 -->
+<meta property="og:title" content="你的名字 · 个人主页" />
+<meta property="og:description" content="一句话介绍你自己。" />
+<meta property="og:type" content="website" />
+
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🙂</text></svg>" />
+</head>
+<body>
+
+  <!-- 背景：两团极淡的光晕，营造层次，不抢内容 -->
+  <div class="aurora" aria-hidden="true">
+    <span class="aurora__blob aurora__blob--a"></span>
+    <span class="aurora__blob aurora__blob--b"></span>
+  </div>
+
+  <header class="nav">
+    <a class="nav__mark" href="#top">你的名字</a>
+    <nav class="nav__links" aria-label="快捷链接">
+      <a href="mailto:hello@example.com">邮箱</a>
+      <a href="#top">回到顶部</a>
+    </nav>
+  </header>
+
+  <main id="top" class="hero">
+    <p class="hero__eyebrow reveal">你好，我在这里 👋</p>
+
+    <h1 class="hero__title reveal">
+      你的名字
+      <span class="hero__title-en">Your&nbsp;Name</span>
+    </h1>
+
+    <!-- ✏️ 只需替换下面这一行，就是你的「一句话介绍」 -->
+    <p class="hero__intro reveal">
+      一句话介绍你自己 —— 例如：独立设计师 / 前端工程师，专注于把复杂的问题做得简单好用。
+    </p>
+
+    <div class="hero__actions reveal">
+      <a class="btn btn--primary" href="mailto:hello@example.com">
+        发邮件给我
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h10M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <button class="btn btn--ghost" type="button" data-copy="hello@example.com">
+        <span data-copy-label>复制邮箱</span>
+      </button>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>© <span data-year>2026</span> 你的名字</p>
+    <p class="footer__links">
+      <a href="mailto:hello@example.com">hello@example.com</a>
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
